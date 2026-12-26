@@ -170,7 +170,7 @@ export default function Home() {
             <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">Free tools</h2>
             <p className="mt-5 text-lg text-neutral-400">Try them now. No sign up.</p>
             <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {["ai-video-prompt-generator", "youtube-monetization-checker", "hook-generator", "beat-maker"].map((id) => {
+              {["text-to-speech", "ai-video-prompt-generator", "youtube-monetization-checker", "hook-generator"].map((id) => {
                 const tool = tools.find((t) => t.id === id)
                 return (
                   <a

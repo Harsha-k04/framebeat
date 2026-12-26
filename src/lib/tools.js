@@ -1,6 +1,15 @@
 // Tools with a group belong to a blog topic. All others are for creators.
 export const tools = [
   {
+    id: "text-to-speech",
+    name: "Framebeat Voice: free text to speech",
+    title: "Free Text to Speech for Videos: AI Voice, No Sign Up",
+    short: "Turn text into a natural AI voice for Reels, YouTube and stories. Download the sound and the subtitles.",
+    scene: "podcast",
+    color: "#fb7147",
+    read: ["/tools/script-timer", "Script timer: how long your text takes to say"],
+  },
+  {
     id: "youtube-monetization-checker",
     name: "YouTube monetization checker",
     title: "YouTube Monetization Checker: Rules Before and After Feb 2027",
@@ -150,6 +159,16 @@ export const tools = [
     name: "Net run rate calculator",
     title: "Net Run Rate Calculator for T20, ODI and T10 Cricket",
     short: "Add your matches and get the net run rate, with the all-out rule already included.",
+    scene: "sports",
+    group: "Sports",
+    color: "#fbbf24",
+    read: ["/blog/sports-list-a-to-z", "Sports list A to Z with rules in one line"],
+  },
+  {
+    id: "darts-checkout-calculator",
+    name: "Darts checkout calculator",
+    title: "Darts Checkout Calculator & Chart: Every Finish 170 to 2",
+    short: "Type in what you have left and see a good way to finish, with one, two or three darts.",
     scene: "sports",
     group: "Sports",
     color: "#fbbf24",

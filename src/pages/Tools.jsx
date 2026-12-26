@@ -8,7 +8,7 @@ export default function Tools() {
     <>
       <SEO
         title={`${tools.length} Free Online Tools for Creators, Sports & Money | Framebeat`}
-        description="Free AI video prompt generator, YouTube checkers, net run rate and fixture tools, compound interest, loan EMI and running pace calculators."
+        description="Free text to speech, AI video prompt generator, YouTube checkers, net run rate and fixture tools, compound interest, loan EMI and running pace calculators."
         path="/tools"
         crumbs={[["Free Tools", "/tools"]]}
       />

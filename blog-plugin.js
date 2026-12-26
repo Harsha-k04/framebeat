@@ -62,6 +62,7 @@ function read(file) {
       title: meta.title,
       description: meta.description,
       category: meta.category,
+      language: meta.language ?? "en",
       updated: meta.updated,
       minutes: Math.max(1, Math.round(body.split(/\s+/).length / 200)),
     },

@@ -24,3 +24,10 @@ share one date. New topics also need a line in `topics` and `looks` in src/lib/b
 Never: adult or sexual topics, politics, religion against others, terror, war, violence, weapons, drugs, gambling or betting,
 hate, celebrity gossip, medical treatment, medicine doses, diets for fast weight loss, stock or crypto tips.
 Health and Money: only basics, only with official sources (WHO, CDC, NHS, government sites).
+
+Languages: English is the normal language. For a German article add `language: de` at the top. It then appears at
+/de/blog/page-address and on /de/blog, not in the English blog. Use German for title, description, text and address.
+
+Readers: advertisers pay most for visitors from the USA, then Australia, Canada, the UK, New Zealand, Switzerland, Germany,
+Austria and Norway (lists differ, checked in December 2026). English articles reach the first group, so give US dollars first and
+mention the UK, Canada or Australia where rules differ. German articles are for Germany, Austria and Switzerland.

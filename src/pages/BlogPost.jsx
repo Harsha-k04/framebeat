@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { OwnLanguage } from "../components/LanguageMenu"
 import SEO from "../components/SEO"
-import { loadText, look, niceDate, posts, texts, topics } from "../lib/blog"
+import { address, german, loadText, look, nameOf, niceDate, posts, texts, topics } from "../lib/blog"
 import { SITE } from "../lib/company"
 import { track } from "../lib/track"
 import { PostCard } from "./Blog"
@@ -23,7 +23,7 @@ function ReadBar({ color }) {
   return <div ref={ref} className="read-bar" style={{ background: color }} />
 }
 
-function Share({ title, url }) {
+function Share({ title, url, t }) {
   const [copied, setCopied] = useState(false)
   const button = "px-5 py-3 rounded-xl bg-neutral-900 border border-neutral-700 hover:border-neutral-400 transition"
 
@@ -35,17 +35,41 @@ function Share({ title, url }) {
         target="_blank"
         rel="noopener noreferrer"
       >
-        Share on WhatsApp
+        {t.whatsapp}
       </a>
       <button
         type="button"
         className={button}
         onClick={() => navigator.clipboard?.writeText(url).then(() => setCopied(true))}
       >
-        {copied ? "Link copied" : "Copy link"}
+        {copied ? t.copied : t.copy}
       </button>
     </div>
   )
+}
+
+const words = {
+  en: {
+    whatsapp: "Share on WhatsApp", copy: "Copy link", copied: "Link copied", all: "← All articles", inside: "In this article",
+    next: "Read next", loading: "Loading the article…", failed: "The article could not load. Please refresh the page.",
+    updated: "Updated", minutes: "min read", brand: "Need videos, ads or social media for your brand?",
+    offer: "Framebeat Labs makes AI videos, UGC, podcasts and brand films for clients worldwide.",
+    services: "See our services", write: "Write to us",
+    by: "Written by Framebeat Labs with the help of AI and checked against the linked sources. Found a mistake?", tell: "Tell us",
+  },
+  de: {
+    whatsapp: "Per WhatsApp teilen", copy: "Link kopieren", copied: "Link kopiert", all: "← Alle Artikel", inside: "In diesem Artikel",
+    next: "Weiterlesen", loading: "Der Artikel wird geladen …", failed: "Der Artikel konnte nicht geladen werden. Bitte lade die Seite neu.",
+    updated: "Aktualisiert am", minutes: "Min. Lesezeit", brand: "Du brauchst Videos, Werbung oder Social Media für deine Marke?",
+    offer: "Framebeat Labs macht KI-Videos, UGC, Podcasts und Markenfilme für Kunden weltweit.",
+    services: "Unsere Leistungen (Englisch)", write: "Schreib uns",
+    by: "Geschrieben von Framebeat Labs mit Hilfe von KI und mit den verlinkten Quellen geprüft. Fehler gefunden?", tell: "Sag uns Bescheid",
+  },
+}
+
+const germanNotes = {
+  Health: "Dieser Artikel gibt allgemeine Informationen und ersetzt keinen Arztbesuch. Wenn du dich krank fühlst oder eine Erkrankung hast, frag eine Ärztin oder einen Arzt.",
+  Money: "Dieser Artikel gibt allgemeine Informationen und ist keine Finanzberatung. Regeln und Zinsen können sich ändern.",
 }
 
 const notes = {
@@ -57,8 +81,12 @@ function Article({ post }) {
   const [html, setHtml] = useState(texts[post.slug])
   const [failed, setFailed] = useState(false)
   const [, color] = look(post.category)
-  const topic = topics.find((t) => t.name === post.category)
-  const url = `${SITE}/blog/${post.slug}`
+  const de = post.language === "de"
+  const t = words[post.language]
+  const list = de ? german : posts
+  const note = (de ? germanNotes : notes)[post.category]
+  const topic = !de && topics.find((t) => t.name === post.category)
+  const url = `${SITE}${address(post)}`
   const end = useRef(null)
 
   useEffect(() => {
@@ -79,8 +107,8 @@ function Article({ post }) {
 
   const sections = [...(html ?? "").matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)]
   const more = [
-    ...posts.filter((p) => p !== post && p.category === post.category),
-    ...posts.filter((p) => p.category !== post.category),
+    ...list.filter((p) => p !== post && p.category === post.category),
+    ...list.filter((p) => p.category !== post.category),
   ].slice(0, 3)
 
   return (
@@ -88,16 +116,17 @@ function Article({ post }) {
       <SEO
         title={post.title}
         description={post.description}
-        path={`/blog/${post.slug}`}
+        path={address(post)}
         type="article"
         crumbs={[
-          ["Blog", "/blog"],
-          [post.title, `/blog/${post.slug}`],
+          de ? ["Blog auf Deutsch", "/de/blog"] : ["Blog", "/blog"],
+          [post.title, address(post)],
         ]}
         schema={[
           {
             "@type": "BlogPosting",
             headline: post.title,
+            inLanguage: post.language,
             description: post.description,
             datePublished: post.date,
             dateModified: post.updated ?? post.date,
@@ -111,9 +140,9 @@ function Article({ post }) {
 
       <ReadBar color={color} />
 
-      <article className="max-w-3xl mx-auto px-6 pt-32 pb-16" style={{ "--a": color }}>
-        <Link to="/blog" className="text-sm text-neutral-400 hover:text-white transition">
-          ← All articles
+      <article lang={post.language} className="max-w-3xl mx-auto px-6 pt-32 pb-16" style={{ "--a": color }}>
+        <Link to={de ? "/de/blog" : "/blog"} className="text-sm text-neutral-400 hover:text-white transition">
+          {t.all}
         </Link>
         <p className="mt-10" style={{ color }}>
           {topic ? (
@@ -121,20 +150,20 @@ function Article({ post }) {
               {post.category}
             </Link>
           ) : (
-            post.category
+            nameOf(post)
           )}
         </p>
         <h1 className="mt-3 text-4xl md:text-5xl leading-tight">{post.title}</h1>
         <p className="mt-6 text-neutral-500">
-          {post.updated ? `Updated ${niceDate(post.updated)}` : niceDate(post.date)}, {post.minutes} min read
+          {post.updated ? `${t.updated} ${niceDate(post.updated, post.language)}` : niceDate(post.date, post.language)}, {post.minutes} {t.minutes}
         </p>
         <div className="mt-6">
           <OwnLanguage />
         </div>
 
         {sections.length > 2 && (
-          <nav aria-label="In this article" className="mt-10 rounded-2xl bg-neutral-900 border border-neutral-800 p-6">
-            <p className="text-white font-medium">In this article</p>
+          <nav aria-label={t.inside} className="mt-10 rounded-2xl bg-neutral-900 border border-neutral-800 p-6">
+            <p className="text-white font-medium">{t.inside}</p>
             <ul className="mt-3 space-y-2 text-neutral-300">
               {sections.map(([, to, name]) => (
                 <li key={to}>
@@ -149,29 +178,29 @@ function Article({ post }) {
           <div className="article mt-10" dangerouslySetInnerHTML={{ __html: html }} />
         ) : (
           <p className="mt-10 text-neutral-400">
-            {failed ? "The article could not load. Please refresh the page." : "Loading the article…"}
+            {failed ? t.failed : t.loading}
           </p>
         )}
 
         <div ref={end} />
-        {notes[post.category] && <p className="mt-10 text-sm text-neutral-400">{notes[post.category]}</p>}
-        <Share title={post.title} url={url} />
+        {note && <p className="mt-10 text-sm text-neutral-400">{note}</p>}
+        <Share title={post.title} url={url} t={t} />
         <aside className="mt-12 rounded-2xl border border-neutral-800 bg-neutral-900 p-7">
-          <p className="text-xl text-white">Need videos, ads or social media for your brand?</p>
-          <p className="mt-2 text-neutral-400">Framebeat Labs makes AI videos, UGC, podcasts and brand films for clients worldwide.</p>
+          <p className="text-xl text-white">{t.brand}</p>
+          <p className="mt-2 text-neutral-400">{t.offer}</p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link to="/services" className="px-5 py-3 rounded-xl bg-white text-black font-medium">
-              See our services
+              {t.services}
             </Link>
             <Link to="/contact" className="px-5 py-3 rounded-xl border border-neutral-600 hover:border-white transition">
-              Write to us
+              {t.write}
             </Link>
           </div>
         </aside>
         <p className="mt-10 text-sm text-neutral-500">
-          Written by Framebeat Labs with the help of AI and checked against the linked sources. Found a mistake?{" "}
+          {t.by}{" "}
           <Link to="/contact" className="underline">
-            Tell us
+            {t.tell}
           </Link>
           .
         </p>
@@ -179,7 +208,7 @@ function Article({ post }) {
 
       {more.length > 0 && (
         <section className="max-w-7xl mx-auto px-6 pb-24">
-          <h2 className="text-2xl md:text-3xl">Read next</h2>
+          <h2 className="text-2xl md:text-3xl" lang={post.language}>{t.next}</h2>
           <div className="mt-8 grid md:grid-cols-3 gap-7">
             {more.map((p) => (
               <PostCard key={p.slug} post={p} />
@@ -191,9 +220,9 @@ function Article({ post }) {
   )
 }
 
-export default function BlogPost() {
+export default function BlogPost({ language = "en" }) {
   const { slug } = useParams()
-  const post = posts.find((p) => p.slug === slug)
+  const post = (language === "de" ? german : posts).find((p) => p.slug === slug)
 
   if (post) return <Article key={slug} post={post} />
 

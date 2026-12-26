@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import SEO from "../components/SEO"
 import { ServiceIcon } from "../components/ServiceMotion"
-import { inTopic, look, niceDate, posts, topics } from "../lib/blog"
+import { address, german, inTopic, look, nameOf, niceDate, posts, topics } from "../lib/blog"
 import { tools } from "../lib/tools"
 import "./blog.css"
 
@@ -10,10 +10,11 @@ const STEP = 12
 
 export function PostCard({ post, big }) {
   const [scene, color] = look(post.category)
+  const de = post.language === "de"
 
   return (
     <Link
-      to={`/blog/${post.slug}`}
+      to={address(post)}
       className={`group overflow-hidden rounded-3xl border border-neutral-800 bg-neutral-900 hover:border-neutral-600 transition ${
         big ? "grid md:grid-cols-2" : "flex flex-col"
       }`}
@@ -25,12 +26,13 @@ export function PostCard({ post, big }) {
 
       <div className={big ? "p-7 md:p-12" : "p-7 flex-1 flex flex-col"}>
         <span className="text-sm" style={{ color }}>
-          {post.category}
+          {nameOf(post)}
         </span>
         <h2 className={`mt-3 leading-tight ${big ? "text-3xl md:text-4xl" : "text-xl"}`}>{post.title}</h2>
         <p className="mt-4 text-neutral-400">{post.description}</p>
         <p className={`text-sm text-neutral-500 ${big ? "mt-8" : "mt-auto pt-6"}`}>
-          {post.updated ? `Updated ${niceDate(post.updated)}` : niceDate(post.date)}, {post.minutes} min read
+          {post.updated ? `${de ? "Aktualisiert am" : "Updated"} ${niceDate(post.updated, post.language)}` : niceDate(post.date, post.language)}, {post.minutes}{" "}
+          {de ? "Min. Lesezeit" : "min read"}
         </p>
       </div>
     </Link>
@@ -65,6 +67,11 @@ export default function Blog() {
         <p className="mt-5 text-lg text-neutral-400 max-w-2xl">
           Clear answers about sports, health, money, films, games and making videos. New articles every day.
         </p>
+        {german.length > 0 && (
+          <Link to="/de/blog" lang="de" translate="no" className="mt-5 inline-block underline text-neutral-300 hover:text-white">
+            Artikel auf Deutsch lesen
+          </Link>
+        )}
 
         <nav aria-label="Topics" className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {topics
@@ -203,5 +210,32 @@ export function Topic() {
         </div>
       </div>
     </>
+  )
+}
+
+export function GermanBlog() {
+  return (
+    <div lang="de">
+      <SEO
+        title="Blog: Sport, Geld, Gesundheit, Filme & YouTube | Framebeat"
+        description="Einfache Antworten zu Sportregeln, Geld, Gesundheit, Filmen, Spielen und YouTube. Mit Beispielen und Quellen, jede Woche neu."
+        path="/de/blog"
+        crumbs={[["Blog auf Deutsch", "/de/blog"]]}
+      />
+      <div className="max-w-7xl mx-auto px-6 pt-32 pb-24">
+        <Link to="/blog" lang="en" className="text-sm text-neutral-400 hover:text-white transition">
+          ← Blog in English
+        </Link>
+        <h1 className="mt-8 text-4xl md:text-6xl tracking-tight">Der Framebeat-Blog</h1>
+        <p className="mt-5 text-lg text-neutral-400 max-w-2xl">
+          Klare Antworten zu Sport, Geld, Gesundheit, Filmen, Spielen und Videos. Mit Beispielen und Quellen.
+        </p>
+        <div className="mt-12 grid md:grid-cols-2 xl:grid-cols-3 gap-7">
+          {german.map((post) => (
+            <PostCard key={post.slug} post={post} />
+          ))}
+        </div>
+      </div>
+    </div>
   )
 }

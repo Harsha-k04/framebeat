@@ -33,12 +33,18 @@ export const languages = [
 
 export const translated = () => location.hostname === HOST
 
+// Pages under /de/ are written in German. All others are written in English.
+const written = (path) => (path.startsWith("/de/") ? "de" : "en")
+
 export function currentLanguage() {
-  return (translated() && new URLSearchParams(location.search).get("_x_tr_tl")) || "en"
+  return (translated() && new URLSearchParams(location.search).get("_x_tr_tl")) || written(location.pathname)
 }
 
 export function addressIn(code, path = location.pathname) {
-  return code === "en" ? `${HOME}${path}` : `https://${HOST}${path}?_x_tr_sl=en&_x_tr_tl=${code}&_x_tr_hl=${code}`
+  if (code === "de" && path === "/blog") return `${HOME}/de/blog`
+  if (code === "en" && path === "/de/blog") return `${HOME}/blog`
+  const from = written(path)
+  return code === from ? `${HOME}${path}` : `https://${HOST}${path}?_x_tr_sl=${from}&_x_tr_tl=${code}&_x_tr_hl=${code}`
 }
 
 // The visitor's own language, when it is one of ours and not English.

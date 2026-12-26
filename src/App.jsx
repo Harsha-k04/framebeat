@@ -4,6 +4,7 @@ import { Routes, Route, useLocation, useNavigationType } from "react-router-dom"
 import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
 import SEO from "./components/SEO"
+import { translated } from "./lib/language"
 
 import Home from "./pages/Home"
 import Services from "./pages/Services"
@@ -13,11 +14,12 @@ import Apps from "./pages/Apps"
 import AppPage from "./pages/AppPage"
 import Contact from "./pages/Contact"
 import Careers from "./pages/Careers"
-import Blog, { Topic } from "./pages/Blog"
+import Blog, { GermanBlog, Topic } from "./pages/Blog"
 import BlogPost from "./pages/BlogPost"
 import Tools from "./pages/Tools"
 import Tool from "./pages/Tool"
 import Privacy from "./pages/Privacy"
+import OpenSource from "./pages/OpenSource"
 
 // Service pages
 import BrandVideoProduction from "./pages/services/BrandVideoProduction"
@@ -40,6 +42,10 @@ export function AppRoutes() {
     }
   }, [pathname, hash, action])
 
+  useEffect(() => {
+    if (!translated()) document.documentElement.lang = pathname.startsWith("/de/") ? "de" : "en"
+  }, [pathname])
+
   return (
     <div className="bg-black text-white min-h-screen overflow-x-hidden">
       <Navbar />
@@ -58,6 +64,8 @@ export function AppRoutes() {
 
           {/* Blog pages */}
           <Route path="/blog" element={<Blog />} />
+          <Route path="/de/blog" element={<GermanBlog />} />
+          <Route path="/de/blog/:slug" element={<BlogPost language="de" />} />
           <Route path="/blog/topic/:id" element={<Topic />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
 
@@ -65,6 +73,7 @@ export function AppRoutes() {
           <Route path="/tools" element={<Tools />} />
           <Route path="/tools/:id" element={<Tool />} />
           <Route path="/privacy-policy" element={<Privacy />} />
+          <Route path="/open-source" element={<OpenSource />} />
 
           {/* Service detail pages */}
           <Route

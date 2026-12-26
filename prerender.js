@@ -31,7 +31,7 @@ export default function prerender() {
       const template = fs.readFileSync(path.join(dist, "index.html"), "utf8")
       const save = (route, file) => {
         const { html, head } = render(route)
-        const page = template
+        const page = (route.startsWith("/de/") ? template.replace('<html lang="en">', '<html lang="de">') : template)
           .replace(/<title>[^]*?<\/title>/, () => head)
           .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`)
         fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true })
@@ -40,13 +40,16 @@ export default function prerender() {
       }
 
       const blog = articles().map(
-        ({ meta }) => `  <url><loc>https://www.framebeatlabs.com/blog/${meta.slug}</loc><lastmod>${meta.updated ?? meta.date}</lastmod></url>\n`
+        ({ meta }) => `  <url><loc>https://www.framebeatlabs.com${meta.language === "de" ? "/de" : ""}/blog/${meta.slug}</loc><lastmod>${meta.updated ?? meta.date}</lastmod></url>\n`
       )
       // A topic gets its own page as soon as it has an article.
-      const used = new Set(articles().map(({ meta }) => meta.category))
+      const used = new Set(articles().flatMap(({ meta }) => (meta.language === "de" ? [] : meta.category)))
       const topicPages = [...fs.readFileSync(path.join(root, "src/lib/blog.js"), "utf8").matchAll(/^ {2}\["([a-z-]+)", "([^"]+)", "/gm)]
         .filter(([, , name]) => used.has(name))
         .map(([, id]) => `  <url><loc>https://www.framebeatlabs.com/blog/topic/${id}</loc></url>\n`)
+      if (articles().some(({ meta }) => meta.language === "de")) {
+        topicPages.push("  <url><loc>https://www.framebeatlabs.com/de/blog</loc></url>\n")
+      }
       const sitemap = fs
         .readFileSync(path.join(root, "public/sitemap.xml"), "utf8")
         .replace("</urlset>", () => `${blog.join("")}${topicPages.join("")}</urlset>`)
@@ -58,6 +61,7 @@ export default function prerender() {
           throw new Error(`${route} is in sitemap.xml but has no page`)
         }
       }
+      save("/open-source", "open-source/index.html")
       save("/404", "404.html")
       config.logger.info(`Prerendered ${routes.length} pages`)
     },

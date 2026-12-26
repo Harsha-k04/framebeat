@@ -25,6 +25,11 @@ export default function Privacy() {
             Pictures, videos, scripts and numbers you put into our free tools stay on your own device. They are not sent
             to us.
           </p>
+          <p>
+            The text to speech tool makes the voice on your device. The first time, your browser downloads the voice files
+            from two public file services, jsDelivr and Hugging Face. They receive your IP address, but not your text. See
+            the <a href="/open-source">open-source software</a> we use.
+          </p>
           <h2>Visitor statistics</h2>
           <p>
             We use Google Analytics to count visits and see which pages and tools people use, from which country and on

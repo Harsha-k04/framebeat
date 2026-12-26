@@ -5,6 +5,8 @@ import { TryIt } from "../components/ServiceExtra"
 import ServiceMotion from "../components/ServiceMotion"
 import { SITE } from "../lib/company"
 import { tools } from "../lib/tools"
+import Voice from "./Voice"
+import Darts from "./Darts"
 import { Compound, Fixtures, Loan, Pace, RunRate } from "./Calculators"
 import "./blog.css"
 
@@ -315,11 +317,13 @@ const views = {
   "thumbnail-preview": Thumbnails,
   "reels-size-checker": ReelsSize,
   "script-timer": Script,
+  "text-to-speech": Voice,
   "beat-maker": () => <ServiceMotion scene="music" />,
   "compound-interest-calculator": Compound,
   "loan-emi-calculator": Loan,
   "net-run-rate-calculator": RunRate,
   "fixture-generator": Fixtures,
+  "darts-checkout-calculator": Darts,
   "running-pace-calculator": Pace,
 }
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { addressIn, currentLanguage, languages, ownLanguage } from "../lib/language"
+import { addressIn, currentLanguage, languages, ownLanguage, translated } from "../lib/language"
 import { track } from "../lib/track"
 
 function open(code) {
@@ -45,7 +45,7 @@ export function OwnLanguage() {
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (currentLanguage() === "en") setOwn(ownLanguage())
+    if (currentLanguage() === "en" && !translated()) setOwn(ownLanguage())
   }, [])
 
   if (!own) return null
