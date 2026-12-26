@@ -95,7 +95,7 @@ const apps = [
       },
     ],
     storeNote: "Coming soon to Google Play.",
-    note: "Free, contains ads. Google sign-in required. Scary scenes, not for young children.",
+    note: "Free, contains ads. Sign in with Google or play as a guest. Scary scenes, not for young children.",
     privacy: "/privacy.html",
   },
   {
