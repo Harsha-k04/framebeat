@@ -1,7 +1,11 @@
 import { motion } from "framer-motion"
 import SEO from "../components/SEO"
 import ReviewsCarousel from "../components/ReviewsCarousel"
+import { ServiceIcon } from "../components/ServiceMotion"
+import { posts } from "../lib/blog"
 import { SITE } from "../lib/company"
+import { tools } from "../lib/tools"
+import { PostCard } from "./Blog"
 
 const services = [
   {
@@ -157,6 +161,45 @@ export default function Home() {
                 <p className="mt-3 text-neutral-400">{stat.label}</p>
               </motion.div>
             ))}
+          </div>
+        </section>
+
+        {/* TOOLS AND BLOG */}
+        <section className="px-6 md:px-20 py-24 border-t border-neutral-900">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">Free tools for creators</h2>
+            <p className="mt-5 text-lg text-neutral-400">Try them now. No sign up.</p>
+            <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {["ai-video-prompt-generator", "youtube-monetization-checker", "hook-generator", "beat-maker"].map((id) => {
+                const tool = tools.find((t) => t.id === id)
+                return (
+                  <a
+                    key={id}
+                    href={`/tools/${id}`}
+                    className="rounded-3xl border border-neutral-800 bg-neutral-900 hover:border-neutral-600 transition p-7"
+                  >
+                    <span style={{ color: tool.color }}>
+                      <ServiceIcon scene={tool.scene} />
+                    </span>
+                    <h3 className="mt-5 text-xl">{tool.name}</h3>
+                    <p className="mt-3 text-neutral-400">{tool.short}</p>
+                  </a>
+                )
+              })}
+            </div>
+            <a href="/tools" className="mt-8 inline-block underline text-neutral-300 hover:text-white">
+              See all {tools.length} tools
+            </a>
+
+            <h2 className="mt-24 text-4xl md:text-5xl font-semibold tracking-tight">New on the blog</h2>
+            <div className="mt-10 grid md:grid-cols-3 gap-7">
+              {posts.slice(0, 3).map((post) => (
+                <PostCard key={post.slug} post={post} />
+              ))}
+            </div>
+            <a href="/blog" className="mt-8 inline-block underline text-neutral-300 hover:text-white">
+              All articles
+            </a>
           </div>
         </section>
 

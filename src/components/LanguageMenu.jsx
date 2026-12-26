@@ -8,7 +8,7 @@ function open(code) {
 }
 
 export default function LanguageMenu({ className = "" }) {
-  const [now, setNow] = useState("en")
+  const [now, setNow] = useState("")
 
   useEffect(() => {
     // The address is known only in the browser, not while the site is built.
@@ -24,7 +24,8 @@ export default function LanguageMenu({ className = "" }) {
       </svg>
       <select
         aria-label="Language"
-        value={now}
+        value={now || "en"}
+        disabled={!now}
         onChange={(e) => open(e.target.value)}
         className="max-w-[5.6rem] sm:max-w-[8.5rem] bg-black text-inherit py-2 rounded-lg cursor-pointer"
       >
