@@ -1,0 +1,248 @@
+import { motion } from "framer-motion"
+import { Link } from "react-router-dom"
+import SEO from "../components/SEO"
+
+function GhostArt() {
+  return (
+    <svg viewBox="0 0 800 450" role="img" aria-label="Ghost Hunter artwork: a ghost with glowing red eyes" className="w-full rounded-3xl border border-neutral-800">
+      <defs>
+        <radialGradient id="gh-bg" cx="50%" cy="110%" r="95%">
+          <stop offset="0" stopColor="#8a1538" />
+          <stop offset="0.5" stopColor="#2a1230" />
+          <stop offset="1" stopColor="#0a0c18" />
+        </radialGradient>
+        <linearGradient id="gh-body" x1="0" x2="1">
+          <stop offset="0.45" stopColor="#dbe4f5" />
+          <stop offset="0.75" stopColor="#8f9bb8" />
+        </linearGradient>
+        <linearGradient id="gh-beam" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffd9a8" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#ffd9a8" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <rect width="800" height="450" fill="url(#gh-bg)" />
+      <path d="M350 210 L60 380 L150 450 L370 290Z" fill="url(#gh-beam)" />
+      <path d="M300 180a100 100 0 0 1 200 0v170a25 28 0 0 1-50 0a25 28 0 0 1-50 0a25 28 0 0 1-50 0a25 28 0 0 1-50 0z" fill="url(#gh-body)" />
+      <ellipse cx="360" cy="185" rx="27" ry="32" fill="#0a0a12" />
+      <ellipse cx="440" cy="185" rx="27" ry="32" fill="#0a0a12" />
+      <circle cx="360" cy="187" r="14" fill="#ff3b26" />
+      <circle cx="440" cy="187" r="14" fill="#ff3b26" />
+      <ellipse cx="400" cy="265" rx="24" ry="38" fill="#0a0a12" />
+    </svg>
+  )
+}
+
+function StormArt() {
+  return (
+    <svg viewBox="0 0 800 450" role="img" aria-label="Stormbreak artwork: a lighthouse on a floating island" className="w-full rounded-3xl border border-neutral-800">
+      <defs>
+        <linearGradient id="sb-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2f2a63" />
+          <stop offset="0.65" stopColor="#5f4a9a" />
+          <stop offset="1" stopColor="#8d83b5" />
+        </linearGradient>
+        <linearGradient id="sb-left" x1="1" x2="0">
+          <stop offset="0" stopColor="#ffd98a" stopOpacity="0.95" />
+          <stop offset="1" stopColor="#ff9a7a" stopOpacity="0.1" />
+        </linearGradient>
+        <linearGradient id="sb-right" x1="0" x2="1">
+          <stop offset="0" stopColor="#ffd98a" stopOpacity="0.95" />
+          <stop offset="1" stopColor="#ff9a7a" stopOpacity="0.1" />
+        </linearGradient>
+      </defs>
+      <rect width="800" height="450" fill="url(#sb-sky)" />
+      <path d="M390 108 L0 30 V190Z" fill="url(#sb-left)" />
+      <path d="M410 108 L800 10 V180Z" fill="url(#sb-right)" />
+      <path d="M90 330 L230 330 L175 400 L150 415Z" fill="#4a3a63" />
+      <ellipse cx="160" cy="330" rx="70" ry="13" fill="#7a6ab0" />
+      <path d="M590 350 L730 350 L670 425 L640 410Z" fill="#6b4a3a" />
+      <ellipse cx="660" cy="350" rx="70" ry="13" fill="#c9a266" />
+      <path d="M270 300 L530 300 L460 385 L405 440 L340 390Z" fill="#6b4a45" />
+      <path d="M400 300 L530 300 L460 385 L405 440Z" fill="#4c3440" />
+      <ellipse cx="400" cy="300" rx="130" ry="24" fill="#6fa858" />
+      <path d="M368 135 H432 L444 300 H356Z" fill="#f3f1ec" />
+      <path d="M365 170 H435 L438 205 H362Z M360 240 H440 L442 272 H358Z" fill="#e2452f" />
+      <rect x="390" y="272" width="20" height="28" fill="#241a22" />
+      <rect x="360" y="127" width="80" height="9" rx="3" fill="#3b4a3c" />
+      <rect x="376" y="92" width="48" height="35" fill="#fff4cf" />
+      <path d="M366 92 L400 62 L434 92Z" fill="#e8823a" />
+      <path d="M310 235 L332 290 H288Z M492 240 L512 292 H472Z" fill="#2f8a57" />
+    </svg>
+  )
+}
+
+// To add an app, add an entry here. To add a store button, add to `stores`.
+const apps = [
+  {
+    id: "ghost-hunter",
+    name: "Ghost Hunter: The Last Survivor",
+    genre: "First-person horror survival",
+    Art: GhostArt,
+    status: "Available now",
+    live: true,
+    description:
+      "Search haunted villages, hospitals and forests with a flashlight and a spirit gun. Find the keys, face the bosses and stay alive until the end.",
+    features: [
+      "100 levels across 10 haunted places",
+      "20 kinds of ghosts, plus boss fights",
+      "On-foot escapes and car chases",
+      "Weapons and gear you upgrade as you play",
+    ],
+    stores: [
+      {
+        label: "Get it on Xiaomi GetApps",
+        url: "https://global.app.mi.com/details?id=com.ghosthunter.lastsurvivor",
+      },
+    ],
+    storeNote: "Coming soon to Google Play.",
+    note: "Free, contains ads. Google sign-in required. Scary scenes, not for young children.",
+    privacy: "/privacy.html",
+  },
+  {
+    id: "stormbreak",
+    name: "Last Light: Stormbreak",
+    genre: "Floating-island survival",
+    Art: StormArt,
+    status: "Coming soon",
+    live: false,
+    description:
+      "Glide onto a chain of floating islands as a supernatural storm closes in. Bridges fall, new routes open, and only the last light is safe.",
+    features: [
+      "32-survivor matches against computer-controlled rivals",
+      "Solo, duos, squads and a 4v4 arena",
+      "Build bridges, raise shield walls, drop decoys",
+      "Outfits and emotes to earn, no paid weapon advantages",
+    ],
+    stores: [],
+    storeNote: "Coming soon to Google Play.",
+    note: "For ages 13 and up.",
+  },
+]
+
+function AppShowcase({ app, flip }) {
+  const { Art } = app
+
+  return (
+    <section
+      id={app.id}
+      className="max-w-7xl mx-auto px-6 py-20 border-t border-neutral-900 scroll-mt-20"
+    >
+      <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
+          <Art />
+        </div>
+
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-4">
+            <span
+              className={`px-3 py-1 rounded-full text-xs font-medium ${
+                app.live
+                  ? "bg-white text-black"
+                  : "border border-neutral-700 text-neutral-300"
+              }`}
+            >
+              {app.status}
+            </span>
+            <span className="text-neutral-400">{app.genre}</span>
+          </div>
+
+          <h2 className="mt-6 text-3xl md:text-5xl leading-tight">
+            {app.name}
+          </h2>
+
+          <p className="mt-5 text-lg text-neutral-400">{app.description}</p>
+
+          <ul className="mt-6 space-y-3 text-neutral-300">
+            {app.features.map((feature) => (
+              <li key={feature} className="flex gap-3">
+                <span aria-hidden="true" className="text-neutral-500">
+                  –
+                </span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            {app.stores.map((store) => (
+              <a
+                key={store.url}
+                href={store.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-8 py-4 bg-white text-black hover:text-black rounded-xl font-medium hover:bg-neutral-200 transition"
+              >
+                {store.label}
+              </a>
+            ))}
+            <span className="text-neutral-300">{app.storeNote}</span>
+          </div>
+
+          <p className="mt-6 text-neutral-400">
+            {app.note}
+            {app.privacy && (
+              <>
+                {" "}
+                <a href={app.privacy} className="underline">
+                  Privacy policy
+                </a>
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default function Apps() {
+  return (
+    <>
+      <SEO
+        title="Apps & Games | Framebeat Labs"
+        description="Android games by Framebeat Labs & Media LLP: Ghost Hunter: The Last Survivor and Last Light: Stormbreak."
+        keywords="Framebeat Labs apps, Ghost Hunter The Last Survivor, Last Light Stormbreak, Android horror game, Android survival game"
+        url="https://www.framebeatlabs.com/apps"
+      />
+
+      <div className="bg-black text-white min-h-screen overflow-hidden">
+        <section className="max-w-7xl mx-auto px-6 pt-20 pb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <h1 className="text-5xl md:text-7xl leading-[1.05]">
+              Our Apps
+              <span className="block text-neutral-300">
+                Android Games We Make
+              </span>
+            </h1>
+            <p className="mt-8 text-lg md:text-xl text-neutral-400 max-w-3xl">
+              Framebeat Labs also builds and publishes its own mobile games.
+            </p>
+          </motion.div>
+        </section>
+
+        {apps.map((app, index) => (
+          <AppShowcase key={app.id} app={app} flip={index % 2 === 1} />
+        ))}
+
+        <section className="max-w-7xl mx-auto px-6 py-20 border-t border-neutral-900">
+          <h2 className="text-3xl md:text-4xl">Need help with a game?</h2>
+          <p className="mt-4 text-neutral-400">
+            Email{" "}
+            <a href="mailto:framebeatlabs@gmail.com" className="underline">
+              framebeatlabs@gmail.com
+            </a>{" "}
+            or use our{" "}
+            <Link to="/contact" className="underline">
+              contact page
+            </Link>
+            .
+          </p>
+        </section>
+      </div>
+    </>
+  )
+}
