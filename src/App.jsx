@@ -15,6 +15,9 @@ import Contact from "./pages/Contact"
 import Careers from "./pages/Careers"
 import Blog from "./pages/Blog"
 import BlogPost from "./pages/BlogPost"
+import Tools from "./pages/Tools"
+import Tool from "./pages/Tool"
+import Privacy from "./pages/Privacy"
 
 // Service pages
 import BrandVideoProduction from "./pages/services/BrandVideoProduction"
@@ -56,6 +59,11 @@ export function AppRoutes() {
           {/* Blog pages */}
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+
+          {/* Free tools */}
+          <Route path="/tools" element={<Tools />} />
+          <Route path="/tools/:id" element={<Tool />} />
+          <Route path="/privacy-policy" element={<Privacy />} />
 
           {/* Service detail pages */}
           <Route

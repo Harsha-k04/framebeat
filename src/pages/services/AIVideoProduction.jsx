@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import ServiceMotion from "../../components/ServiceMotion"
 import { service } from "../../lib/company"
 
 const benefits = [
@@ -109,6 +110,8 @@ export default function AIVideoProduction() {
               </a>
             </div>
           </motion.div>
+
+          <ServiceMotion scene="ai" />
         </section>
 
         {/* WHO THIS IS FOR */}

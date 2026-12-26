@@ -1,156 +1,129 @@
+import { useState } from "react"
 import { Link } from "react-router-dom"
-import { motion } from "framer-motion"
 import SEO from "../components/SEO"
+import { ServiceIcon } from "../components/ServiceMotion"
+import { look, niceDate, posts } from "../lib/blog"
+import "./blog.css"
 
-const blogs = [
-  {
-    title: "How to Grow a YouTube Channel in 2026",
-    slug: "grow-youtube-channel-2026",
-    category: "YouTube Growth",
-    description:
-      "Discover modern YouTube growth strategies including Shorts, SEO optimization, audience retention, and scalable content systems.",
-    date: "May 2026",
-  },
-  {
-    title: "AI Video Production vs Traditional Video Production",
-    slug: "ai-video-production-vs-traditional",
-    category: "AI Video Production",
-    description:
-      "Explore the differences between AI-powered video workflows and traditional production methods for modern brands.",
-    date: "May 2026",
-  },
-  {
-    title: "Why Short-Form Content Dominates Social Media",
-    slug: "short-form-content-social-media",
-    category: "Content Creation",
-    description:
-      "Learn why short-form videos are transforming audience engagement across Instagram Reels, TikTok, and YouTube Shorts.",
-    date: "May 2026",
-  },
-]
+const STEP = 12
+
+export function PostCard({ post, big }) {
+  const [scene, color] = look(post.category)
+
+  return (
+    <Link
+      to={`/blog/${post.slug}`}
+      className={`group overflow-hidden rounded-3xl border border-neutral-800 bg-neutral-900 hover:border-neutral-600 transition ${
+        big ? "grid md:grid-cols-2" : "flex flex-col"
+      }`}
+      style={{ "--a": color }}
+    >
+      <div className={`cover ${big ? "md:aspect-auto md:h-full" : ""}`}>
+        <ServiceIcon scene={scene} />
+      </div>
+
+      <div className={big ? "p-7 md:p-12" : "p-7 flex-1 flex flex-col"}>
+        <span className="text-sm" style={{ color }}>
+          {post.category}
+        </span>
+        <h2 className={`mt-3 leading-tight ${big ? "text-3xl md:text-4xl" : "text-xl"}`}>{post.title}</h2>
+        <p className="mt-4 text-neutral-400">{post.description}</p>
+        <p className={`text-sm text-neutral-500 ${big ? "mt-8" : "mt-auto pt-6"}`}>
+          {post.updated ? `Updated ${niceDate(post.updated)}` : niceDate(post.date)}, {post.minutes} min read
+        </p>
+      </div>
+    </Link>
+  )
+}
 
 export default function Blog() {
+  const [category, setCategory] = useState("All")
+  const [search, setSearch] = useState("")
+  const [shown, setShown] = useState(STEP)
+
+  const words = search.toLowerCase().split(/\s+/).filter(Boolean)
+  const found = posts.filter(
+    (p) =>
+      (category === "All" || p.category === category) &&
+      words.every((w) => `${p.title} ${p.description} ${p.category}`.toLowerCase().includes(w))
+  )
+  const plain = category === "All" && !words.length
+  const list = plain ? found.slice(1) : found
+
   return (
     <>
       <SEO
-        title="Marketing & AI Content Blog | Framebeat Labs"
-        description="Explore insights on AI video production, influencer marketing, YouTube growth, social media strategy, and modern content creation."
+        title="Creator Blog: YouTube, Instagram & AI Video Tips | Framebeat Labs"
+        description="A new article every day on YouTube, Instagram, AI video, UGC and podcasts. Clear answers for creators and small businesses, with sources."
         path="/blog"
         crumbs={[["Blog", "/blog"]]}
       />
 
-      <div className="bg-black text-white min-h-screen overflow-hidden">
-        {/* HERO */}
-        <section className="relative max-w-7xl mx-auto px-6 pt-28 pb-24">
-          <div className="absolute inset-0 -z-10 bg-gradient-to-br from-neutral-950 via-black to-neutral-900" />
+      <div className="max-w-7xl mx-auto px-6 pt-32 pb-24">
+        <h1 className="text-4xl md:text-6xl tracking-tight">The creator blog</h1>
+        <p className="mt-5 text-lg text-neutral-400 max-w-2xl">
+          Clear answers about YouTube, Instagram, AI video and earning as a creator. New article every day.
+        </p>
 
-          <div className="absolute top-0 right-0 w-96 h-96 bg-neutral-800 opacity-20 blur-3xl rounded-full" />
+        {plain && posts[0] && (
+          <div className="mt-12">
+            <PostCard post={posts[0]} big />
+          </div>
+        )}
 
-          <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+        <div className="mt-14 flex flex-wrap gap-3 items-center">
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search articles"
+            aria-label="Search articles"
+            className="w-full md:w-72 rounded-xl bg-neutral-900 border border-neutral-700 px-4 py-3"
+          />
+          {["All", ...new Set(posts.map((p) => p.category))].map((c) => (
+            <button
+              key={c}
+              type="button"
+              aria-pressed={c === category}
+              onClick={() => {
+                setCategory(c)
+                setShown(STEP)
+              }}
+              className={`rounded-xl px-4 py-3 text-sm transition ${
+                c === category ? "bg-white text-black" : "bg-neutral-900 text-neutral-300 hover:bg-neutral-800"
+              }`}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-10 grid md:grid-cols-2 xl:grid-cols-3 gap-7">
+          {list.slice(0, shown).map((post) => (
+            <PostCard key={post.slug} post={post} />
+          ))}
+        </div>
+        {!found.length && <p className="mt-6 text-neutral-400">No article found. Try another word.</p>}
+
+        {list.length > shown && (
+          <button
+            type="button"
+            onClick={() => setShown(shown + STEP)}
+            className="mt-12 px-8 py-4 border border-neutral-700 rounded-xl hover:border-neutral-400 transition"
           >
-            <span className="inline-block px-4 py-2 rounded-full border border-neutral-700 text-sm text-neutral-300">
-              Insights, Trends & Strategies
-            </span>
+            Show more articles
+          </button>
+        )}
 
-            <h1 className="mt-8 text-5xl md:text-7xl font-semibold tracking-tight leading-[1.05] max-w-5xl">
-              The Framebeat Labs
-              <span className="block text-neutral-300">
-                Marketing & Content Blog
-              </span>
-            </h1>
-
-            <p className="mt-8 text-lg md:text-xl text-neutral-400 max-w-3xl leading-relaxed">
-              Explore modern strategies for AI video production, YouTube growth,
-              influencer marketing, social media management, and digital
-              storytelling built for modern brands and creators.
-            </p>
-          </motion.div>
-        </section>
-
-        {/* FEATURED ARTICLE */}
-        <section className="max-w-7xl mx-auto px-6 py-16 border-t border-neutral-900">
-          <div className="relative overflow-hidden rounded-[2rem] border border-neutral-800 bg-gradient-to-br from-neutral-900 to-neutral-950 p-10 md:p-16">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-neutral-700 opacity-10 blur-3xl rounded-full" />
-
-            <div className="relative z-10 max-w-4xl">
-              <span className="text-sm uppercase tracking-[0.2em] text-neutral-500">
-                Featured Article
-              </span>
-
-              <h2 className="mt-6 text-4xl md:text-5xl font-semibold tracking-tight leading-tight">
-                How to Grow a YouTube Channel in 2026
-              </h2>
-
-              <p className="mt-6 text-neutral-400 text-lg leading-relaxed max-w-3xl">
-                Learn how creators and brands are scaling YouTube channels using
-                Shorts, audience retention strategies, SEO optimization, and
-                consistent content systems.
-              </p>
-
-              <Link
-                to="/blog/grow-youtube-channel-2026"
-                className="inline-flex items-center gap-2 mt-10 px-8 py-4 bg-white text-black rounded-xl font-medium hover:bg-neutral-200 transition"
-              >
-                Read Article
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* BLOG GRID */}
-        <section className="max-w-7xl mx-auto px-6 py-24 border-t border-neutral-900">
-          <div className="max-w-4xl">
-            <p className="text-sm uppercase tracking-[0.2em] text-neutral-500">
-              Latest Articles
-            </p>
-
-            <h2 className="mt-4 text-4xl md:text-5xl font-semibold tracking-tight">
-              Insights For Modern Digital Growth
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8 mt-20">
-            {blogs.map((blog, index) => (
-              <motion.div
-                key={blog.slug}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.08 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -6 }}
-              >
-                <Link to={`/blog/${blog.slug}`}>
-                  <div className="group h-full overflow-hidden rounded-[2rem] border border-neutral-800 bg-gradient-to-br from-neutral-900 to-neutral-950 p-8 hover:border-neutral-700 transition duration-300">
-                    <span className="inline-block rounded-full border border-neutral-700 px-3 py-1 text-xs uppercase tracking-[0.15em] text-neutral-400">
-                      {blog.category}
-                    </span>
-
-                    <h3 className="mt-6 text-3xl font-semibold tracking-tight leading-tight group-hover:text-white transition">
-                      {blog.title}
-                    </h3>
-
-                    <p className="mt-5 text-neutral-400 leading-relaxed">
-                      {blog.description}
-                    </p>
-
-                    <div className="mt-8 flex items-center justify-between">
-                      <span className="text-sm text-neutral-500">
-                        {blog.date}
-                      </span>
-
-                      <span className="text-sm text-white">
-                        Read More →
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+        <Link
+          to="/tools"
+          className="mt-16 block rounded-3xl border border-neutral-800 bg-neutral-900 hover:border-neutral-600 transition p-8 md:p-12"
+        >
+          <h2 className="text-2xl md:text-3xl">Free tools for creators</h2>
+          <p className="mt-3 text-neutral-400">
+            Check your YouTube monetization, test a thumbnail, time a script or make a beat. No sign up.
+          </p>
+        </Link>
       </div>
     </>
   )

@@ -1,10 +1,12 @@
 import fs from "node:fs"
 import path from "node:path"
 import { build } from "vite"
+import { articles } from "./blog-plugin.js"
 
 // After the normal build, saves every page listed in public/sitemap.xml as its
 // own HTML file, so Google and social apps can read it without JavaScript.
 // New page: add its route in src/App.jsx and its address in public/sitemap.xml.
+// Blog articles are added here by themselves.
 export default function prerender() {
   let config
   return {
@@ -37,7 +39,13 @@ export default function prerender() {
         return page
       }
 
-      const sitemap = fs.readFileSync(path.join(root, "public/sitemap.xml"), "utf8")
+      const blog = articles().map(
+        ({ meta }) => `  <url><loc>https://www.framebeatlabs.com/blog/${meta.slug}</loc><lastmod>${meta.updated ?? meta.date}</lastmod></url>\n`
+      )
+      const sitemap = fs
+        .readFileSync(path.join(root, "public/sitemap.xml"), "utf8")
+        .replace("</urlset>", () => `${blog.join("")}</urlset>`)
+      fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap)
       const routes = [...sitemap.matchAll(/<loc>https:\/\/www\.framebeatlabs\.com(.*?)<\/loc>/g)].map((m) => m[1])
       for (const route of routes) {
         const page = save(route, path.join(route, "index.html"))

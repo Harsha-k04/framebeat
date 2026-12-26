@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import ServiceMotion from "../../components/ServiceMotion"
 import { service } from "../../lib/company"
 
 const services = [
@@ -125,6 +126,8 @@ export default function ContentCreation() {
               </a>
             </div>
           </motion.div>
+
+          <ServiceMotion scene="content" />
         </section>
 
         {/* INTRO */}

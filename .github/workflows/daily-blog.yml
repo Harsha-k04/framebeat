@@ -1,0 +1,31 @@
+name: Daily blog
+
+# Every morning at about 6:37 Indian time. If an article in content/blog has
+# today's date, this saves a small note, and the website builds itself again
+# with the new article in it.
+on:
+  schedule:
+    - cron: "7 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          today=$(TZ=Asia/Kolkata date +%F)
+          if ! ls content/blog/$today-*.md >/dev/null 2>&1; then
+            echo "No article for $today"
+            exit 0
+          fi
+          echo "$today" > content/blog/last-published.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/blog/last-published.txt
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish the blog article for $today"
+          git push
