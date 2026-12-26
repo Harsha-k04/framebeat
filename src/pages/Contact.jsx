@@ -1,6 +1,6 @@
 import { useState } from "react"
 import SEO from "../components/SEO"
-import { PHONE } from "../lib/company"
+import { track } from "../lib/track"
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -38,6 +38,7 @@ export default function Contact() {
       }
 
       setSuccess(true)
+      track("generate_lead", { method: "contact form" })
       setFormData({ name: "", email: "", message: "" })
     } catch (err) {
       setError("Something went wrong. Please try again.")
@@ -132,9 +133,9 @@ export default function Contact() {
           </p>
 
           <p className="mt-4 text-neutral-400">
-            Phone:{" "}
-            <a href={`tel:${PHONE.replace(/ /g, "")}`} className="hover:text-white">
-              {PHONE}
+            Email:{" "}
+            <a href="mailto:contact@framebeatlabs.com" className="hover:text-white">
+              contact@framebeatlabs.com
             </a>
           </p>
 

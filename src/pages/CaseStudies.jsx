@@ -57,7 +57,7 @@ export default function CaseStudies() {
   return (
     <>
       <SEO
-        title="Case Studies | Framebeat Labs"
+        title="Video & Influencer Marketing Case Studies | Framebeat Labs"
         description="Explore how Framebeat Labs helps brands grow through AI video production, influencer marketing, YouTube management, social media strategy, and content systems."
         path="/case-studies"
         crumbs={[["Case Studies", "/case-studies"]]}

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import ServiceExtra from "../../components/ServiceExtra"
 import ServiceMotion from "../../components/ServiceMotion"
 import { service } from "../../lib/company"
 
@@ -61,8 +62,8 @@ export default function SocialMediaManagement() {
   return (
     <>
       <SEO
-        title="Social Media Management in Kerala, India | Framebeat Labs"
-        description="Framebeat Labs helps brands grow through strategic social media management, reels content, short-form video strategy, audience engagement, and platform-focused growth."
+        title="Social Media Management Agency in India | Framebeat Labs"
+        description="Planning, Reels, posting and replies for Instagram, Facebook and YouTube. Get a free 30 day social media content calendar for your business."
         path="/services/social-media-management"
         crumbs={[["Services", "/services"], ["Social Media Management", "/services/social-media-management"]]}
         schema={[
@@ -74,7 +75,7 @@ export default function SocialMediaManagement() {
         ]}
       />
 
-      <div className="bg-black text-white min-h-screen overflow-hidden">
+      <div className="svc svc-social min-h-screen overflow-hidden">
         {/* HERO */}
         <section className="relative max-w-7xl mx-auto px-6 pt-28 pb-24">
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-neutral-950 via-black to-neutral-900" />
@@ -129,6 +130,8 @@ export default function SocialMediaManagement() {
 
           <ServiceMotion scene="social" />
         </section>
+
+        <ServiceExtra scene="social" />
 
         {/* INTRO */}
         <section className="max-w-7xl mx-auto px-6 py-24 border-t border-neutral-900">

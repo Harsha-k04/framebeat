@@ -49,7 +49,7 @@ export default function Home() {
     <>
       <SEO
         title="Framebeat Labs | AI Video & Influencer Marketing Agency, Kerala"
-        description="Framebeat Labs & Media LLP in Kozhikode, Kerala: AI video production, UGC, influencer marketing, YouTube management and our own Android games."
+        description="Framebeat Labs & Media LLP in Kozhikode, Kerala: AI video production, UGC videos, influencer marketing, YouTube channel management and free tools for creators."
         path="/"
         schema={[introVideo]}
       />

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router-dom"
+import { OwnLanguage } from "../components/LanguageMenu"
 import SEO from "../components/SEO"
 import { loadText, look, niceDate, posts, texts } from "../lib/blog"
 import { SITE } from "../lib/company"
+import { track } from "../lib/track"
 import { PostCard } from "./Blog"
 import "./blog.css"
 
@@ -51,10 +53,23 @@ function Article({ post }) {
   const [failed, setFailed] = useState(false)
   const [, color] = look(post.category)
   const url = `${SITE}/blog/${post.slug}`
+  const end = useRef(null)
 
   useEffect(() => {
     if (!html) loadText(post.slug).then(setHtml, () => setFailed(true))
   }, [html, post.slug])
+
+  // Counts an article as read when its last line was on the screen.
+  useEffect(() => {
+    const start = Date.now()
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || Date.now() - start < 20000) return
+      seen.disconnect()
+      track("article_read", { article: post.slug, category: post.category, seconds: Math.round((Date.now() - start) / 1000) })
+    })
+    seen.observe(end.current)
+    return () => seen.disconnect()
+  }, [post])
 
   const sections = [...(html ?? "").matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)]
   const more = [
@@ -101,6 +116,9 @@ function Article({ post }) {
         <p className="mt-6 text-neutral-500">
           {post.updated ? `Updated ${niceDate(post.updated)}` : niceDate(post.date)}, {post.minutes} min read
         </p>
+        <div className="mt-6">
+          <OwnLanguage />
+        </div>
 
         {sections.length > 2 && (
           <nav aria-label="In this article" className="mt-10 rounded-2xl bg-neutral-900 border border-neutral-800 p-6">
@@ -123,6 +141,7 @@ function Article({ post }) {
           </p>
         )}
 
+        <div ref={end} />
         <Share title={post.title} url={url} />
         <p className="mt-10 text-sm text-neutral-500">
           Written by Framebeat Labs with the help of AI and checked against the linked sources. Found a mistake?{" "}

@@ -1,7 +1,7 @@
 export const SITE = "https://www.framebeatlabs.com"
 
-// Same name, address and phone as the Google Business Profile. Keep them equal.
-export const PHONE = "+91 90746 05511"
+// Same name and address as the Google Business Profile. Keep them equal.
+// No phone number on the website (owner's wish, December 2026).
 
 export const organization = {
   "@type": "ProfessionalService",
@@ -14,7 +14,6 @@ export const organization = {
   description:
     "AI video production, influencer marketing, content creation and mobile games studio in Kozhikode, Kerala, India.",
   email: "contact@framebeatlabs.com",
-  telephone: PHONE.replace(/ /g, "-"),
   address: {
     "@type": "PostalAddress",
     streetAddress:

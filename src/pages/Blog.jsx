@@ -121,7 +121,7 @@ export default function Blog() {
         >
           <h2 className="text-2xl md:text-3xl">Free tools for creators</h2>
           <p className="mt-3 text-neutral-400">
-            Check your YouTube monetization, test a thumbnail, time a script or make a beat. No sign up.
+            Check your YouTube monetization, test a thumbnail or title, write a hook or an AI video prompt. No sign up.
           </p>
         </Link>
       </div>

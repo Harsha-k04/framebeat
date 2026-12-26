@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import ServiceExtra from "../../components/ServiceExtra"
 import ServiceMotion from "../../components/ServiceMotion"
 import { service } from "../../lib/company"
 
@@ -54,8 +55,8 @@ export default function AIMusicAudioProduction() {
   return (
     <>
       <SEO
-        title="AI Music & Audio Production in Kerala, India | Framebeat Labs"
-        description="Framebeat Labs provides AI-powered music and audio production services including sound design, audio branding, jingles, podcast audio, and cinematic soundtracks."
+        title="AI Music & Audio Production for Videos | Framebeat Labs"
+        description="Background music, jingles, voice-over and sound design for videos, ads and podcasts. Make your own beat and find the BPM of any song on this page."
         path="/services/ai-music-audio"
         crumbs={[["Services", "/services"], ["AI Music & Audio Production", "/services/ai-music-audio"]]}
         schema={[
@@ -67,7 +68,7 @@ export default function AIMusicAudioProduction() {
         ]}
       />
 
-      <div className="bg-black text-white min-h-screen overflow-hidden">
+      <div className="svc svc-music min-h-screen overflow-hidden">
         {/* HERO */}
         <section className="relative max-w-7xl mx-auto px-6 pt-28 pb-24">
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-neutral-950 via-black to-neutral-900" />
@@ -122,6 +123,8 @@ export default function AIMusicAudioProduction() {
 
           <ServiceMotion scene="music" />
         </section>
+
+        <ServiceExtra scene="music" />
 
         {/* INTRO */}
         <section className="max-w-7xl mx-auto px-6 py-24 border-t border-neutral-900">

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import ServiceExtra from "../../components/ServiceExtra"
 import ServiceMotion from "../../components/ServiceMotion"
 import { service } from "../../lib/company"
 
@@ -61,8 +62,8 @@ export default function PodcastProduction() {
   return (
     <>
       <SEO
-        title="Podcast Production in Kerala, India | Framebeat Labs"
-        description="Framebeat Labs provides professional podcast production services including recording, editing, audio branding, video podcasts, and distribution support."
+        title="Podcast Production Company in India | Framebeat Labs"
+        description="Podcast recording, editing, video podcasts and short clips for YouTube and Instagram. Includes free podcast questions to ask your next guest."
         path="/services/podcast-production"
         crumbs={[["Services", "/services"], ["Podcast Production", "/services/podcast-production"]]}
         schema={[
@@ -74,7 +75,7 @@ export default function PodcastProduction() {
         ]}
       />
 
-      <div className="bg-black text-white min-h-screen overflow-hidden">
+      <div className="svc svc-podcast min-h-screen overflow-hidden">
         {/* HERO */}
         <section className="relative max-w-7xl mx-auto px-6 pt-28 pb-24">
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-neutral-950 via-black to-neutral-900" />
@@ -129,6 +130,8 @@ export default function PodcastProduction() {
 
           <ServiceMotion scene="podcast" />
         </section>
+
+        <ServiceExtra scene="podcast" />
 
         {/* INTRO */}
         <section className="max-w-7xl mx-auto px-6 py-24 border-t border-neutral-900">

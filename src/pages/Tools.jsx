@@ -7,8 +7,8 @@ export default function Tools() {
   return (
     <>
       <SEO
-        title="Free Tools for YouTube & Instagram Creators | Framebeat Labs"
-        description="Free online tools: YouTube monetization checker, thumbnail tester, Reels size checker, script timer with teleprompter, and a beat maker. No sign up."
+        title="13 Free Tools for YouTube & Instagram Creators | Framebeat Labs"
+        description="Free AI video prompt generator, hook generator, YouTube title and monetization checker, thumbnail tester, teleprompter, content calendar and more."
         path="/tools"
         crumbs={[["Free Tools", "/tools"]]}
       />

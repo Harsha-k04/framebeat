@@ -1,6 +1,5 @@
 import { FaInstagram, FaYoutube, FaFacebook, FaLinkedin } from "react-icons/fa"
 import { Link } from "react-router-dom"
-import { PHONE } from "../lib/company"
 
 const links = [
   {
@@ -126,16 +125,6 @@ export default function Footer() {
               className="hover:text-white transition"
             >
               contact@framebeatlabs.com
-            </a>
-          </p>
-
-          <p className="mt-2 text-neutral-400 text-sm">
-            Phone:{" "}
-            <a
-              href={`tel:${PHONE.replace(/ /g, "")}`}
-              className="hover:text-white transition"
-            >
-              {PHONE}
             </a>
           </p>
         </div>

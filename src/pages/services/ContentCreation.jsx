@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import ServiceExtra from "../../components/ServiceExtra"
 import ServiceMotion from "../../components/ServiceMotion"
 import { service } from "../../lib/company"
 
@@ -61,8 +62,8 @@ export default function ContentCreation() {
   return (
     <>
       <SEO
-        title="Content Creation in Kerala, India | Framebeat Labs"
-        description="Framebeat Labs creates short-form videos, branded content, reels, visual campaigns, and digital storytelling content designed for modern platforms and audience engagement."
+        title="UGC Agency in India: UGC Videos for Brands | Framebeat Labs"
+        description="UGC videos, Reels and product videos that look real and fit every platform. Try our free hook generator for Instagram Reels and YouTube Shorts."
         path="/services/content-creation"
         crumbs={[["Services", "/services"], ["Content Creation", "/services/content-creation"]]}
         schema={[
@@ -74,7 +75,7 @@ export default function ContentCreation() {
         ]}
       />
 
-      <div className="bg-black text-white min-h-screen overflow-hidden">
+      <div className="svc svc-content min-h-screen overflow-hidden">
         {/* HERO */}
         <section className="relative max-w-7xl mx-auto px-6 pt-28 pb-24">
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-neutral-950 via-black to-neutral-900" />
@@ -129,6 +130,8 @@ export default function ContentCreation() {
 
           <ServiceMotion scene="content" />
         </section>
+
+        <ServiceExtra scene="content" />
 
         {/* INTRO */}
         <section className="max-w-7xl mx-auto px-6 py-24 border-t border-neutral-900">

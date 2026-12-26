@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import ServiceExtra from "../../components/ServiceExtra"
 import ServiceMotion from "../../components/ServiceMotion"
 import { service } from "../../lib/company"
 
@@ -61,8 +62,8 @@ export default function YouTubeChannelManagement() {
   return (
     <>
       <SEO
-        title="YouTube Channel Management in Kerala, India | Framebeat Labs"
-        description="Framebeat Labs helps creators and brands grow through YouTube channel management, SEO optimization, YouTube Shorts strategy, content systems, and audience growth."
+        title="YouTube Channel Management Agency in India | Framebeat Labs"
+        description="YouTube channel management: titles, thumbnails, YouTube SEO, Shorts, editing and uploads. Check your next video title here for free."
         path="/services/youtube-management"
         crumbs={[["Services", "/services"], ["YouTube Channel Management", "/services/youtube-management"]]}
         schema={[
@@ -74,7 +75,7 @@ export default function YouTubeChannelManagement() {
         ]}
       />
 
-      <div className="bg-black text-white min-h-screen overflow-hidden">
+      <div className="svc svc-youtube min-h-screen overflow-hidden">
         {/* HERO */}
         <section className="relative max-w-7xl mx-auto px-6 pt-28 pb-24">
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-neutral-950 via-black to-neutral-900" />
@@ -129,6 +130,8 @@ export default function YouTubeChannelManagement() {
 
           <ServiceMotion scene="youtube" />
         </section>
+
+        <ServiceExtra scene="youtube" />
 
         {/* INTRO */}
         <section className="max-w-7xl mx-auto px-6 py-24 border-t border-neutral-900">
