@@ -1,6 +1,9 @@
+import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import { Link } from "react-router-dom"
 import SEO from "../components/SEO"
+import ghostIcon from "../assets/ghost-hunter-icon.webp"
+import stormIcon from "../assets/stormbreak-icon.webp"
 
 function GhostArt() {
   return (
@@ -78,6 +81,8 @@ const apps = [
     name: "Ghost Hunter: The Last Survivor",
     genre: "First-person horror survival",
     Art: GhostArt,
+    icon: ghostIcon,
+    video: "LUGj1RwwRMo",
     status: "Available now",
     live: true,
     description:
@@ -103,6 +108,8 @@ const apps = [
     name: "Last Light: Stormbreak",
     genre: "Floating-island survival",
     Art: StormArt,
+    icon: stormIcon,
+    video: "cP3KnY6NTAg",
     status: "Coming soon",
     live: false,
     description:
@@ -119,6 +126,68 @@ const apps = [
   },
 ]
 
+// Plays the YouTube trailer, muted, while it is on screen. Browsers only allow
+// autoplay without sound; viewers can turn the sound on in the player.
+function AutoVideo({ id, title, children }) {
+  const box = useRef(null)
+  const frame = useRef(null)
+  const [loaded, setLoaded] = useState(false)
+  const [autoplay] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setLoaded(true)
+        if (!autoplay || !frame.current) return
+        frame.current.contentWindow.postMessage(
+          JSON.stringify({
+            event: "command",
+            func: entry.isIntersecting ? "playVideo" : "pauseVideo",
+            args: [],
+          }),
+          "*"
+        )
+      },
+      { threshold: 0.4 }
+    )
+    observer.observe(box.current)
+    return () => observer.disconnect()
+  }, [autoplay])
+
+  const params = new URLSearchParams({
+    autoplay: autoplay ? "1" : "0",
+    mute: "1",
+    loop: "1",
+    playlist: id,
+    playsinline: "1",
+    rel: "0",
+    enablejsapi: "1",
+  })
+
+  return (
+    <div
+      ref={box}
+      className="relative aspect-video overflow-hidden rounded-3xl border border-neutral-800 bg-neutral-950"
+    >
+      {loaded ? (
+        <iframe
+          ref={frame}
+          src={`https://www.youtube-nocookie.com/embed/${id}?${params}`}
+          title={title}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          className="absolute inset-0 h-full w-full"
+        />
+      ) : (
+        children
+      )}
+    </div>
+  )
+}
+
 function AppShowcase({ app, flip }) {
   const { Art } = app
 
@@ -129,7 +198,9 @@ function AppShowcase({ app, flip }) {
     >
       <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
-          <Art />
+          <AutoVideo id={app.video} title={`${app.name} trailer`}>
+            <Art />
+          </AutoVideo>
         </div>
 
         <div className="min-w-0">
@@ -146,9 +217,18 @@ function AppShowcase({ app, flip }) {
             <span className="text-neutral-400">{app.genre}</span>
           </div>
 
-          <h2 className="mt-6 text-3xl md:text-5xl leading-tight">
-            {app.name}
-          </h2>
+          <div className="mt-6 flex items-center gap-5">
+            <img
+              src={app.icon}
+              alt={`${app.name} app icon`}
+              width="144"
+              height="144"
+              className="h-16 w-16 shrink-0 rounded-2xl border border-neutral-800 md:h-24 md:w-24"
+            />
+            <h2 className="min-w-0 text-3xl md:text-5xl leading-tight">
+              {app.name}
+            </h2>
+          </div>
 
           <p className="mt-5 text-lg text-neutral-400">{app.description}</p>
 
