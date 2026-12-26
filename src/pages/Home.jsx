@@ -1,6 +1,7 @@
 import { motion } from "framer-motion"
 import SEO from "../components/SEO"
 import ReviewsCarousel from "../components/ReviewsCarousel"
+import { SITE } from "../lib/company"
 
 const services = [
   {
@@ -32,6 +33,17 @@ const stats = [
   { number: "95%", label: "Client Satisfaction" },
 ]
 
+const introVideo = {
+  "@type": "VideoObject",
+  name: "Welcome to Framebeat Labs & Media LLP",
+  description:
+    "Ananya, our AI presenter, introduces our AI videos, UGC, influencer campaigns, YouTube management and Android games.",
+  thumbnailUrl: `${SITE}/video/framebeat-intro.jpg`,
+  contentUrl: `${SITE}/video/framebeat-intro.mp4`,
+  uploadDate: "2026-12-26T17:00:00+05:30",
+  duration: "PT30S",
+}
+
 export default function Home() {
   return (
     <>
@@ -39,6 +51,7 @@ export default function Home() {
         title="Framebeat Labs | AI Video & Influencer Marketing Agency, Kerala"
         description="Framebeat Labs & Media LLP in Kozhikode, Kerala: AI video production, UGC, influencer marketing, YouTube management and our own Android games."
         path="/"
+        schema={[introVideo]}
       />
 
       <div className="bg-black text-white overflow-hidden">
@@ -89,6 +102,20 @@ export default function Home() {
                 </a>
               </div>
             </motion.div>
+
+            {/* INTRO VIDEO */}
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster="/video/framebeat-intro.jpg"
+              width="1920"
+              height="1080"
+              aria-label="Ananya, our AI presenter, introduces Framebeat Labs & Media LLP"
+              className="mt-16 w-full max-w-5xl h-auto aspect-video rounded-2xl border border-neutral-800 bg-neutral-900"
+            >
+              <source src="/video/framebeat-intro.mp4" type="video/mp4" />
+            </video>
 
             {/* QUICK POINTS */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-16 max-w-4xl">
