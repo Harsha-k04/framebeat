@@ -126,8 +126,8 @@ const apps = [
     ],
     stores: [],
     download: {
-      url: "https://github.com/Harsha-k04/framebeat/releases/download/games/Stormbreak-1.0.3.apk",
-      details: "Version 1.0.3, 4.5 MB, Android 8 or newer",
+      url: "https://github.com/Harsha-k04/framebeat/releases/download/games/Stormbreak-1.0.4.apk",
+      details: "Version 1.0.4, 4.5 MB, Android 8 or newer",
     },
     storeNote: "Coming soon to Google Play.",
     note: "Free, contains ads. For ages 13 and up.",
