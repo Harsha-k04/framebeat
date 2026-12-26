@@ -131,7 +131,7 @@ const apps = [
     },
     storeNote: "Coming soon to Google Play.",
     note: "Free, contains ads. For ages 13 and up.",
-    privacy: "https://sites.google.com/view/last-light-stormbreak-privacy",
+    privacy: "/stormbreak-privacy.html",
   },
 ]
 
