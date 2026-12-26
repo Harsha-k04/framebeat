@@ -66,12 +66,12 @@ export default function Navbar() {
             <img
               src={logo}
               alt="Framebeat Labs"
-              className="h-10 w-auto transition duration-300 group-hover:opacity-90"
+              className="h-10 w-auto max-w-none transition duration-300 group-hover:opacity-90"
             />
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-8 text-sm">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-8 text-sm whitespace-nowrap">
             <Link
               to="/"
               className="text-neutral-400 hover:text-white transition"
@@ -145,6 +145,13 @@ export default function Navbar() {
             </Link>
 
             <Link
+              to="/apps"
+              className="text-neutral-400 hover:text-white transition"
+            >
+              Apps
+            </Link>
+
+            <Link
               to="/blog"
               className="text-neutral-400 hover:text-white transition"
             >
@@ -176,7 +183,7 @@ export default function Navbar() {
           {/* Mobile Button */}
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden text-neutral-300"
+            className="lg:hidden text-neutral-300"
             aria-label="Toggle Menu"
           >
             <svg
@@ -213,7 +220,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden border-t border-neutral-800 bg-black/95 backdrop-blur-xl"
+            className="lg:hidden border-t border-neutral-800 bg-black/95 backdrop-blur-xl"
           >
             <div className="px-6 py-8 space-y-6">
               <Link
@@ -253,6 +260,13 @@ export default function Navbar() {
                 className="block text-neutral-300 hover:text-white transition"
               >
                 Case Studies
+              </Link>
+
+              <Link
+                to="/apps"
+                className="block text-neutral-300 hover:text-white transition"
+              >
+                Apps
               </Link>
 
               <Link
