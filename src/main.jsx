@@ -23,7 +23,7 @@ prepareTranslation()
 startTracking(currentLanguage())
 
 // An article needs its text before the page starts.
-const article = location.pathname.match(/^\/blog\/([^/]+)/)
+const article = location.pathname.match(/^(?:\/de)?\/blog\/([^/]+)/)
 if (article) await loadText(article[1]).catch(() => {})
 
 // Built pages already contain their HTML. The dev server starts empty.

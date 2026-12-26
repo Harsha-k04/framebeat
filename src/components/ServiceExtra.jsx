@@ -1,5 +1,6 @@
 import { useRef, useState } from "react"
 import { Link } from "react-router-dom"
+import { ToolNotice } from "../pages/Terms"
 import { track } from "../lib/track"
 import "./ServiceExtra.css"
 
@@ -495,6 +496,7 @@ export default function ServiceExtra({ scene }) {
       <div className="xt-box">
         <Try />
       </div>
+      <ToolNotice />
       <h2 className="mt-16 text-3xl md:text-4xl tracking-tight">Tips from our work</h2>
       <div className="xt-tips">
         {tips.map(([q, a]) => (

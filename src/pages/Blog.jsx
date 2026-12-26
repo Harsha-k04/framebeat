@@ -198,7 +198,7 @@ export function Topic() {
           <div className="mt-8 flex flex-wrap gap-3">
             {help.map((t) => (
               <Link key={t.id} to={`/tools/${t.id}`} className="rounded-xl bg-neutral-900 border border-neutral-700 px-5 py-3 hover:border-neutral-400 transition">
-                {t.name}
+                {t.what}
               </Link>
             ))}
           </div>

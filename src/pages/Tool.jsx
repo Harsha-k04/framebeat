@@ -5,6 +5,7 @@ import { TryIt } from "../components/ServiceExtra"
 import ServiceMotion from "../components/ServiceMotion"
 import { SITE } from "../lib/company"
 import { tools } from "../lib/tools"
+import { ToolNotice } from "./Terms"
 import Voice from "./Voice"
 import Darts from "./Darts"
 import { Compound, Fixtures, Loan, Pace, RunRate } from "./Calculators"
@@ -358,6 +359,7 @@ export default function Tool() {
           {
             "@type": "WebApplication",
             name: tool.name,
+            alternateName: tool.what,
             description: tool.short,
             url: `${SITE}/tools/${id}`,
             applicationCategory: tool.group ? "UtilitiesApplication" : "MultimediaApplication",
@@ -370,9 +372,15 @@ export default function Tool() {
         <Link to="/tools" className="text-sm text-neutral-400 hover:text-white transition">
           ← All free tools
         </Link>
-        <h1 className="mt-8 text-4xl md:text-5xl">{tool.name}</h1>
+        <h1 className="mt-8 text-4xl md:text-5xl">
+          <span translate="no">{tool.name}</span>
+          <span className="block mt-3 text-xl md:text-2xl" style={{ color: tool.color }}>
+            {tool.what}
+          </span>
+        </h1>
         <p className="mt-4 mb-10 text-lg text-neutral-400">{tool.short}</p>
         <View key={id} scene={tool.scene} />
+        <ToolNotice />
         <p className="mt-10">
           Read more:{" "}
           <Link to={tool.read[0]} className="underline text-white">
@@ -385,7 +393,7 @@ export default function Tool() {
             .filter((t) => t !== tool)
             .map((t) => (
               <Link key={t.id} to={`/tools/${t.id}`} className="rounded-xl bg-neutral-900 border border-neutral-800 px-5 py-3 hover:border-neutral-500 transition">
-                {t.name}
+                {t.what}
               </Link>
             ))}
         </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { track } from "../lib/track"
-import { join, LIMIT, pieces, subtitles, voices, wav } from "../lib/voice"
+import { join, languages, LIMIT, pieces, subtitles, wav } from "../lib/voice"
 
 const starts = [
   ["Reel or Short", "am_puck", 1.1, 0.1, "Stop scrolling. Your first three seconds decide everything. Here are three hooks that work for any product."],
@@ -21,6 +21,7 @@ function save(blob, name) {
 }
 
 export default function Voice() {
+  const [code, setCode] = useState("en")
   const [text, setText] = useState(starts[0][4])
   const [voice, setVoice] = useState(starts[0][1])
   const [speed, setSpeed] = useState(starts[0][2])
@@ -31,6 +32,20 @@ export default function Voice() {
   const [result, setResult] = useState(null)
   const worker = useRef(null)
   const list = pieces(text)
+  const language = languages.find((l) => l.code === code)
+  const chosen = language.voices.find((v) => v.id === voice) ?? language.voices[0]
+
+  const choose = (to) => {
+    const next = languages.find((l) => l.code === to)
+    if (!next) return
+    const example = (t) => !t.trim() || starts.some((s) => s[4] === t) || languages.some((l) => l.sample === t)
+    setCode(to)
+    setVoice(to === "en" ? starts[0][1] : next.voices[0].id)
+    setSpeed(1)
+    setPause(0.25)
+    setText((now) => (example(now) ? next.sample ?? starts[0][4] : now))
+    setResult(null)
+  }
   const busy = ["loading", "speaking"].includes(state.step)
 
   useEffect(() => {
@@ -38,6 +53,8 @@ export default function Voice() {
     if (navigator.gpu && !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) {
       navigator.gpu.requestAdapter().then((a) => setCanFast(Boolean(a)), () => {})
     }
+    // A link such as /tools/text-to-speech#de opens the tool in German.
+    if (location.hash) choose(location.hash.slice(1))
     return () => worker.current?.terminate()
   }, [])
 
@@ -78,17 +95,34 @@ export default function Voice() {
         const blob = wav(all, rate)
         setResult({ blob, url: URL.createObjectURL(blob), seconds: all.length / rate, srt: subtitles(list, times) })
         setState({ step: "idle" })
-        track("voice_made", { method: voice, seconds: Math.round(all.length / rate) })
+        track("voice_made", { method: chosen.id, reading_language: code, seconds: Math.round(all.length / rate) })
       }
     }
-    w.postMessage({ type: "make", parts: list, voice, speed, fast })
+    w.postMessage({ type: "make", parts: list, voice: chosen, speed, fast })
   }
 
   return (
     <>
       <div className="tool">
-        <p className="text-neutral-400">What is it for?</p>
-        <div className="mt-3 flex flex-wrap gap-3">
+        <label>
+          Language
+          <select
+            className="mt-2 w-full rounded-xl bg-neutral-800 border border-neutral-600 px-4 py-3 text-white"
+            translate="no"
+            value={code}
+            disabled={busy}
+            onChange={(e) => choose(e.target.value)}
+          >
+            {languages.map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.name === l.own ? l.name : `${l.name} – ${l.own}`}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <p className={`mt-7 text-neutral-400 ${code === "en" ? "" : "hidden"}`}>What is it for?</p>
+        <div className={`mt-3 flex-wrap gap-3 ${code === "en" ? "flex" : "hidden"}`}>
           {starts.map(([name, v, s, p, sample]) => (
             <button
               key={name}
@@ -108,8 +142,8 @@ export default function Voice() {
         </div>
 
         <label className="mt-7">
-          Your text, in English
-          <textarea rows={7} maxLength={LIMIT} value={text} disabled={busy} onChange={(e) => setText(e.target.value)} placeholder="Type or paste your text" />
+          Your text in {language.name}
+          <textarea rows={7} dir="auto" lang={code} maxLength={LIMIT} value={text} disabled={busy} onChange={(e) => setText(e.target.value)} placeholder="Type or paste your text" />
         </label>
         <p className="mt-2 text-sm text-neutral-500">
           {text.length} of {LIMIT} letters
@@ -118,20 +152,20 @@ export default function Voice() {
         <fieldset className="mt-6" disabled={busy}>
           <legend className="text-neutral-300">Voice</legend>
           <div className="mt-3 grid sm:grid-cols-2 gap-3">
-            {voices.map((v) => (
+            {language.voices.map((v) => (
               <label
                 key={v.id}
                 className={`!flex items-center gap-3 rounded-2xl border p-4 cursor-pointer ${
-                  v.id === voice ? "border-white bg-neutral-800" : "border-neutral-800 bg-neutral-900 hover:border-neutral-600"
+                  v.id === chosen.id ? "border-white bg-neutral-800" : "border-neutral-800 bg-neutral-900 hover:border-neutral-600"
                 }`}
               >
-                <input type="radio" name="voice" checked={v.id === voice} onChange={() => setVoice(v.id)} />
+                <input type="radio" name="voice" checked={v.id === chosen.id} onChange={() => setVoice(v.id)} />
                 <span>
                   <span className="text-white" translate="no">
                     {v.name}
                   </span>
                   <span className="block text-sm text-neutral-400">
-                    {v.kind}, {v.mood}
+                    {v.mood ? `${v.kind}, ${v.mood}` : v.kind}
                   </span>
                 </span>
               </label>
@@ -150,7 +184,7 @@ export default function Voice() {
           </label>
         </div>
 
-        {canFast && (
+        {canFast && !chosen.file && (
           <label className="mt-6 !flex items-start gap-3">
             <input type="checkbox" className="w-5 h-5 mt-0.5" checked={fast} disabled={busy} onChange={(e) => setFast(e.target.checked)} />
             <span>
@@ -256,13 +290,22 @@ export default function Voice() {
         <h2>Common questions</h2>
         <h3>Is it really free, and can I use it on YouTube?</h3>
         <p>
-          Yes. There is no sign up and no watermark, and you may use the sound in videos that earn money. YouTube does not
+          Yes. There is no sign up and no watermark, and you may use the sound in videos that earn money. A few voices ask for a
+          credit line, see <a href="/open-source">this list</a>. YouTube does not
           pay for mass-produced videos that all look the same, so add your own idea, pictures and editing.
         </p>
         <h3>Do you save my text?</h3>
         <p>No. The voice is made on your own phone or computer. Your text and the sound are never sent to us.</p>
         <h3>Which languages work?</h3>
-        <p>English for now, with American and British voices.</p>
+        <p>
+          {languages.length} languages: {languages.map((l) => l.name).join(", ")}. English has the most natural voices. The
+          others are simpler, so listen before you publish. Write in the alphabet of the language.
+        </p>
+        <h3>Which languages are missing?</h3>
+        <p>
+          Japanese, Korean, Turkish, Thai, Danish and Indonesian, for example. We only add voices whose owners allow use on a
+          website like ours.
+        </p>
         <h3>Why is it slow on my phone?</h3>
         <p>
           Your phone does all the work. Start with a short text of two or three sentences. On a computer it is much faster.

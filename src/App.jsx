@@ -20,6 +20,7 @@ import Tools from "./pages/Tools"
 import Tool from "./pages/Tool"
 import Privacy from "./pages/Privacy"
 import OpenSource from "./pages/OpenSource"
+import Terms from "./pages/Terms"
 
 // Service pages
 import BrandVideoProduction from "./pages/services/BrandVideoProduction"
@@ -74,6 +75,7 @@ export function AppRoutes() {
           <Route path="/tools/:id" element={<Tool />} />
           <Route path="/privacy-policy" element={<Privacy />} />
           <Route path="/open-source" element={<OpenSource />} />
+          <Route path="/terms" element={<Terms />} />
 
           {/* Service detail pages */}
           <Route

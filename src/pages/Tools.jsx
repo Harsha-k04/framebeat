@@ -27,7 +27,12 @@ export default function Tools() {
               <span style={{ color: t.color }}>
                 <ServiceIcon scene={t.scene} />
               </span>
-              <h2 className="mt-6 text-2xl">{t.name}</h2>
+              <h2 className="mt-6 text-2xl">
+                <span translate="no">{t.name}</span>
+                <span className="block mt-2 text-base" style={{ color: t.color }}>
+                  {t.what}
+                </span>
+              </h2>
               <p className="mt-3 text-neutral-400">{t.short}</p>
             </Link>
           ))}

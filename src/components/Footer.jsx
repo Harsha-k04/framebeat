@@ -33,6 +33,7 @@ const links = [
       ["Careers", "/careers"],
       ["Contact", "/contact"],
       ["Privacy Policy", "/privacy-policy"],
+      ["Terms of Use", "/terms"],
     ],
   },
 ]

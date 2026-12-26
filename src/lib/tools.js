@@ -1,17 +1,20 @@
+// name: our own name for the tool. what: the words people search for.
 // Tools with a group belong to a blog topic. All others are for creators.
 export const tools = [
   {
     id: "text-to-speech",
-    name: "Framebeat Voice: free text to speech",
-    title: "Free Text to Speech for Videos: AI Voice, No Sign Up",
-    short: "Turn text into a natural AI voice for Reels, YouTube and stories. Download the sound and the subtitles.",
+    name: "Framebeat Voice",
+    what: "Free text to speech",
+    title: "Free Text to Speech in 44 Languages: AI Voice, No Sign Up",
+    short: "Turn text into an AI voice in 44 languages, for Reels, YouTube and stories. Download the sound and the subtitles.",
     scene: "podcast",
     color: "#fb7147",
     read: ["/tools/script-timer", "Script timer: how long your text takes to say"],
   },
   {
     id: "youtube-monetization-checker",
-    name: "YouTube monetization checker",
+    name: "Framebeat Monetization Checker",
+    what: "YouTube monetization checker",
     title: "YouTube Monetization Checker: Rules Before and After Feb 2027",
     short: "Type in your numbers and see if you qualify today, and after the rules change on 1 February 2027.",
     scene: "youtube",
@@ -20,7 +23,8 @@ export const tools = [
   },
   {
     id: "thumbnail-preview",
-    name: "Thumbnail tester",
+    name: "Framebeat Thumbnail Tester",
+    what: "YouTube thumbnail tester",
     title: "YouTube Thumbnail Tester: Preview Two Thumbnails Free",
     short: "See two thumbnails side by side at the real small size people see on a phone.",
     scene: "brand",
@@ -29,7 +33,8 @@ export const tools = [
   },
   {
     id: "reels-size-checker",
-    name: "Reels and Shorts size checker",
+    name: "Framebeat Size Checker",
+    what: "Reels and Shorts size checker",
     title: "Instagram Reels Size Checker: Safe Zone and Ratio Test",
     short: "Drop in a picture or video to check its size, and see what the app buttons will cover.",
     scene: "content",
@@ -38,7 +43,8 @@ export const tools = [
   },
   {
     id: "script-timer",
-    name: "Script timer and teleprompter",
+    name: "Framebeat Teleprompter",
+    what: "Script timer and teleprompter",
     title: "Script Timer & Free Online Teleprompter for Reels",
     short: "Paste your script to see how long it takes to say, then read it from the screen.",
     scene: "podcast",
@@ -47,7 +53,8 @@ export const tools = [
   },
   {
     id: "beat-maker",
-    name: "Beat maker",
+    name: "Framebeat Beat Maker",
+    what: "Online beat maker",
     title: "Free Online Beat Maker: Make Music in Your Browser",
     short: "Tap the squares and make your own beat. Nothing to install.",
     scene: "music",
@@ -56,7 +63,8 @@ export const tools = [
   },
   {
     id: "ai-video-prompt-generator",
-    name: "AI video prompt generator",
+    name: "Framebeat Prompt Maker",
+    what: "AI video prompt generator",
     title: "AI Video Prompt Generator: Free, for Any AI Video Tool",
     short: "Choose the person, place, camera and light, and copy a ready prompt for your AI video.",
     scene: "ai",
@@ -66,7 +74,8 @@ export const tools = [
   },
   {
     id: "hook-generator",
-    name: "Hook generator",
+    name: "Framebeat Hook Maker",
+    what: "Hook generator for Reels and Shorts",
     title: "Hook Generator for Instagram Reels, Shorts & TikTok (Free)",
     short: "Type in a product and a problem, and get first lines that stop the scroll.",
     scene: "content",
@@ -76,7 +85,8 @@ export const tools = [
   },
   {
     id: "content-calendar",
-    name: "Content calendar",
+    name: "Framebeat Calendar",
+    what: "Content calendar for social media",
     title: "Content Calendar for Social Media: 30 Free Post Ideas",
     short: "Choose your kind of business and get a post idea for every day of the month.",
     scene: "social",
@@ -86,7 +96,8 @@ export const tools = [
   },
   {
     id: "youtube-title-checker",
-    name: "YouTube title checker",
+    name: "Framebeat Title Checker",
+    what: "YouTube title checker",
     title: "YouTube Title Checker: Free Title and SEO Test",
     short: "Type your video title and see at once what to improve. With a checklist before you publish.",
     scene: "youtube",
@@ -96,7 +107,8 @@ export const tools = [
   },
   {
     id: "podcast-questions",
-    name: "Podcast questions",
+    name: "Framebeat Podcast Questions",
+    what: "Podcast question generator",
     title: "Podcast Questions to Ask Any Guest: Free Generator",
     short: "Good questions for guests and friends, one at a time. Keep the ones you like.",
     scene: "podcast",
@@ -106,7 +118,8 @@ export const tools = [
   },
   {
     id: "bpm-tapper",
-    name: "BPM tapper",
+    name: "Framebeat Tempo",
+    what: "BPM tapper",
     title: "BPM Tapper: Tap Tempo and Find the Speed of Any Song",
     short: "Tap along with a song to find its beats per minute, and which videos it fits.",
     scene: "music",
@@ -116,7 +129,8 @@ export const tools = [
   },
   {
     id: "influencer-calculator",
-    name: "Influencer calculator",
+    name: "Framebeat Influencer Calculator",
+    what: "Influencer price calculator",
     title: "Influencer Price & Engagement Rate Calculator (Free)",
     short: "Compare two creators by price for each view and by how many viewers react.",
     scene: "influencer",
@@ -126,7 +140,8 @@ export const tools = [
   },
   {
     id: "shot-list-maker",
-    name: "Shot list maker",
+    name: "Framebeat Shot List",
+    what: "Shot list maker",
     title: "Shot List Maker: Free Video Shot List in One Minute",
     short: "Choose the goal and length of your video, and get a shot list with times.",
     scene: "brand",
@@ -136,7 +151,8 @@ export const tools = [
   },
   {
     id: "compound-interest-calculator",
-    name: "Compound interest calculator",
+    name: "Framebeat Savings",
+    what: "Compound interest calculator",
     title: "Compound Interest Calculator with Monthly Deposits (Free)",
     short: "See how savings grow year by year, with a monthly deposit. Any currency.",
     scene: "money",
@@ -146,7 +162,8 @@ export const tools = [
   },
   {
     id: "loan-emi-calculator",
-    name: "Loan and EMI calculator",
+    name: "Framebeat Loans",
+    what: "Loan and EMI calculator",
     title: "Loan EMI Calculator with Extra Payments (Any Currency)",
     short: "Find the monthly payment and total interest, and see what a small extra payment saves.",
     scene: "money",
@@ -156,7 +173,8 @@ export const tools = [
   },
   {
     id: "net-run-rate-calculator",
-    name: "Net run rate calculator",
+    name: "Framebeat Run Rate",
+    what: "Net run rate calculator",
     title: "Net Run Rate Calculator for T20, ODI and T10 Cricket",
     short: "Add your matches and get the net run rate, with the all-out rule already included.",
     scene: "sports",
@@ -166,7 +184,8 @@ export const tools = [
   },
   {
     id: "darts-checkout-calculator",
-    name: "Darts checkout calculator",
+    name: "Framebeat Darts",
+    what: "Darts checkout calculator",
     title: "Darts Checkout Calculator & Chart: Every Finish 170 to 2",
     short: "Type in what you have left and see a good way to finish, with one, two or three darts.",
     scene: "sports",
@@ -176,7 +195,8 @@ export const tools = [
   },
   {
     id: "fixture-generator",
-    name: "Fixture generator",
+    name: "Framebeat Fixtures",
+    what: "Fixture generator",
     title: "Fixture Generator: Free Round Robin Schedule Maker",
     short: "Type in the teams and get a fair match list where everyone plays everyone.",
     scene: "sports",
@@ -186,7 +206,8 @@ export const tools = [
   },
   {
     id: "running-pace-calculator",
-    name: "Running pace calculator",
+    name: "Framebeat Pace",
+    what: "Running pace calculator",
     title: "Running Pace Calculator: 5K, 10K, Half and Marathon",
     short: "Turn a distance and time into pace per kilometre and mile, and see your time for longer runs.",
     scene: "health",

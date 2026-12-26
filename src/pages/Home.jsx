@@ -181,7 +181,12 @@ export default function Home() {
                     <span style={{ color: tool.color }}>
                       <ServiceIcon scene={tool.scene} />
                     </span>
-                    <h3 className="mt-5 text-xl">{tool.name}</h3>
+                    <h3 className="mt-5 text-xl">
+                      <span translate="no">{tool.name}</span>
+                      <span className="block mt-1 text-base" style={{ color: tool.color }}>
+                        {tool.what}
+                      </span>
+                    </h3>
                     <p className="mt-3 text-neutral-400">{tool.short}</p>
                   </a>
                 )
