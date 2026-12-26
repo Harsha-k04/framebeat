@@ -60,6 +60,11 @@ export default function Terms() {
             <Link to="/open-source">open-source page</Link>. Some of them ask for credit when you publish the sound, and that page
             says which. The voices can say words wrongly, so listen before you publish.
           </p>
+          <h2>Free photos</h2>
+          <p>
+            The photo search shows photos that Openverse lists as public domain. We don&apos;t check them. Make sure yourself that
+            you may use a photo, above all when it shows a person, a brand or a work of art.
+          </p>
           <h2>Articles and calculators are not advice</h2>
           <p>
             Our articles and calculators give general information. They are not medical, legal, tax or financial advice. Ask a

@@ -6,6 +6,7 @@ import ServiceMotion from "../components/ServiceMotion"
 import { SITE } from "../lib/company"
 import { tools } from "../lib/tools"
 import { ToolNotice } from "./Terms"
+import ImageCreator from "./ImageCreator"
 import PhotoVideo from "./PhotoVideo"
 import Voice from "./Voice"
 import Darts from "./Darts"
@@ -321,6 +322,8 @@ const views = {
   "script-timer": Script,
   "text-to-speech": Voice,
   "photo-to-video-maker": PhotoVideo,
+  "text-to-video-maker": () => <PhotoVideo story />,
+  "free-image-creator": ImageCreator,
   "beat-maker": () => <ServiceMotion scene="music" />,
   "compound-interest-calculator": Compound,
   "loan-emi-calculator": Loan,

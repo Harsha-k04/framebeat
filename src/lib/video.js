@@ -27,6 +27,19 @@ export async function openPhoto(file) {
   return { image, soft }
 }
 
+// A plain background for a scene without a photo.
+export function plainPhoto(i) {
+  const [from, to] = [["#1e1b4b", "#7c3aed"], ["#083344", "#0ea5e9"], ["#831843", "#fb923c"], ["#052e16", "#22a35a"]][i % 4]
+  const image = sheet(1080, 1080)
+  const pen = image.getContext("2d")
+  const wash = pen.createLinearGradient(0, 0, 1080, 1080)
+  wash.addColorStop(0, from)
+  wash.addColorStop(1, to)
+  pen.fillStyle = wash
+  pen.fillRect(0, 0, 1080, 1080)
+  return new Promise((done) => image.toBlob(done, "image/jpeg", 0.9))
+}
+
 function sheet(width, height) {
   const c = document.createElement("canvas")
   c.width = Math.round(width)
@@ -57,7 +70,7 @@ export function plan(counts, lengths, quiet) {
   return { scenes, starts, seconds: at }
 }
 
-function cover(pen, image, width, height, zoom, whole) {
+export function cover(pen, image, width, height, zoom, whole) {
   const fit = whole ? Math.min : Math.max
   const scale = fit(width / image.width, height / image.height) * zoom
   const w = image.width * scale

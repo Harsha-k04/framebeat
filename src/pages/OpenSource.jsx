@@ -11,6 +11,7 @@ const parts = [
   ["Reads Chinese signs", "pinyin-pro", "https://github.com/zh-lx/pinyin-pro", "MIT", "https://github.com/zh-lx/pinyin-pro/blob/main/LICENSE"],
   ["Writes the video file", "Mediabunny by Vanilagy", "https://github.com/Vanilagy/mediabunny", "MPL 2.0", "https://www.mozilla.org/MPL/2.0/"],
   ["Writes the sound in some browsers", "AAC encoder of FFmpeg, in Mediabunny", "https://github.com/Vanilagy/mediabunny/tree/main/packages/aac-encoder", "LGPL 2.1", "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html"],
+  ["Finds public domain photos", "Openverse by WordPress", "https://openverse.org", "Terms", "https://docs.openverse.org/terms_of_service.html"],
   ["Turns text into sounds", "eSpeak NG", "https://github.com/espeak-ng/espeak-ng", "GPL 3.0", "https://www.gnu.org/licenses/gpl-3.0.html"],
 ]
 
@@ -51,7 +52,7 @@ export default function OpenSource() {
       <div className="max-w-3xl mx-auto px-6 pt-32 pb-24">
         <h1 className="text-4xl md:text-5xl">Open-source software</h1>
         <div className="article mt-10">
-          <p>Framebeat Voice and Framebeat Video Maker use these open-source parts. Thank you to the people who make them.</p>
+          <p>Our voice, video and image tools use these open-source parts. Thank you to the people who make them.</p>
           <div className="table">
             <table>
               <thead>

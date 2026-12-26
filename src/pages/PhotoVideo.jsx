@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from "react"
+import PhotoFinder from "../components/PhotoFinder"
+import { findPhotos, getPhoto, photoWords } from "../lib/photos"
 import { track } from "../lib/track"
-import { draw, makeVideo, openPhoto, plan, shapes } from "../lib/video"
+import { draw, makeVideo, openPhoto, plainPhoto, plan, shapes } from "../lib/video"
 import { clock, cues, join, languages, pieces, save, subtitles } from "../lib/voice"
 
 const MOST = 20
 const LETTERS = 600
+const SCENES = 10
+const example = "The old house had been empty for years. One night, a light was burning in the window. A cat sat on the stairs and waited. In the kitchen, the coffee was still hot."
 const box = "mt-2 w-full rounded-xl bg-neutral-800 border border-neutral-600 px-4 py-3 text-white"
 
 function Choice({ label, value, set, options, busy }) {
@@ -22,7 +26,28 @@ function Choice({ label, value, set, options, busy }) {
   )
 }
 
-export default function PhotoVideo() {
+const card = async (blob, name, text, term = "") => ({
+  ...(await openPhoto(blob)),
+  id: crypto.randomUUID(),
+  url: URL.createObjectURL(blob),
+  name,
+  text,
+  term,
+})
+
+// Cuts a story into scenes of one or two sentences.
+function cut(story) {
+  let max = 60
+  let list = pieces(story, max)
+  while (list.length > SCENES && max < LETTERS) list = pieces(story.replace(/\n+/g, " "), (max += 30))
+  return list.slice(0, SCENES)
+}
+
+// story: the page where people start with a text, not with their own photos.
+export default function PhotoVideo({ story = false }) {
+  const [tale, setTale] = useState(example)
+  const [topics, setTopics] = useState("")
+  const [finding, setFinding] = useState(null)
   const [photos, setPhotos] = useState([])
   const [open, setOpen] = useState(0)
   const [kind, setKind] = useState("tall")
@@ -76,7 +101,7 @@ export default function PhotoVideo() {
     let missed = 0
     for (const file of all.slice(0, room)) {
       try {
-        fresh.push({ ...(await openPhoto(file)), id: crypto.randomUUID(), url: URL.createObjectURL(file), name: file.name, text: "" })
+        fresh.push(await card(file, file.name, ""))
       } catch {
         missed++
       }
@@ -89,6 +114,64 @@ export default function PhotoVideo() {
           ? `You can use up to ${MOST} photos.`
           : ""
     )
+  }
+
+  // Finds a photo for each scene of the story.
+  const fill = async () => {
+    const scenes = cut(tale)
+    const terms = topics.split(/[,\n]/).map((t) => t.trim()).filter(Boolean)
+    if (!terms.length && !scenes.some(photoWords)) return setNote("Please also write a few English words for the photos, such as: house, night, cat.")
+    stop.current = false
+    setNote("")
+    setResult(null)
+    const used = new Set()
+    const fresh = []
+    let plain = 0
+    let busyLine = false
+    for (const [i, text] of scenes.entries()) {
+      setState({ step: "finding", done: i, of: scenes.length })
+      let term = terms.length ? terms[i % terms.length] : photoWords(text)
+      let blob
+      // Two words can be too special, so each one is tried alone as well.
+      for (const q of new Set([term, ...(terms.length ? [] : term.split(" ").reverse())])) {
+        if (blob || busyLine || !q) continue
+        try {
+          const found = (await findPhotos(q)).find((p) => !used.has(p.id))
+          if (found) {
+            used.add(found.id)
+            term = q
+            blob = await getPhoto(found)
+          }
+        } catch (e) {
+          busyLine ||= e.message === "busy"
+        }
+      }
+      if (stop.current) return setState({ step: "idle" })
+      if (!blob) plain++
+      fresh.push(await card(blob ?? (await plainPhoto(i)), "", text, term))
+    }
+    setPhotos((old) => {
+      old.forEach((p) => URL.revokeObjectURL(p.url))
+      return fresh
+    })
+    setOpen(0)
+    setState({ step: "idle" })
+    setNote(
+      plain
+        ? `${plain} scene${plain > 1 ? "s have" : " has"} a plain colour, because no photo was found${busyLine ? " in time" : ""}. Press Change photo to choose one.`
+        : ""
+    )
+  }
+  const replace = async (id, blob, term) => {
+    const next = await card(blob, "", "", term)
+    setPhotos((p) =>
+      p.map((x) => {
+        if (x.id !== id) return x
+        URL.revokeObjectURL(x.url)
+        return { ...next, id, text: x.text }
+      })
+    )
+    setFinding(null)
   }
   const change = (id, text) => setPhotos((p) => p.map((x) => (x.id === id ? { ...x, text } : x)))
   const swap = (i, j) =>
@@ -163,7 +246,7 @@ export default function PhotoVideo() {
       setState({ step: "idle" })
       if (!blob) return
       setResult({ blob, url: URL.createObjectURL(blob), seconds, srt: list.length ? subtitles(list, times) : "" })
-      track("video_made", { method: kind, reading_language: said ? code : "none", seconds: Math.round(seconds) })
+      track("video_made", { method: story ? `story_${kind}` : kind, reading_language: said ? code : "none", seconds: Math.round(seconds) })
     } catch (e) {
       console.error(e)
       worker.current?.terminate()
@@ -179,12 +262,37 @@ export default function PhotoVideo() {
         : 0.04
       : state.step === "speaking"
         ? state.done / list.length
-        : (state.part ?? 0)
+        : state.step === "finding"
+          ? state.done / state.of
+          : (state.part ?? 0)
 
   return (
     <>
       <div className="tool">
-        <h2 className="text-2xl">1. Add your photos</h2>
+        {story && (
+          <div className="mb-10">
+            <h2 className="text-2xl">Write your story</h2>
+            <label className="mt-4">
+              Your text. Each scene gets one or two sentences
+              <textarea rows={6} dir="auto" maxLength={1500} value={tale} disabled={busy} onChange={(e) => setTale(e.target.value)} />
+            </label>
+            <label className="mt-5">
+              What should the photos show? English words with commas. Leave it empty and we choose from an English text
+              <input type="text" maxLength={300} value={topics} disabled={busy} onChange={(e) => setTopics(e.target.value)} placeholder="old house, night, cat, coffee" />
+            </label>
+            <button type="button" className="btn mt-5 disabled:opacity-40" disabled={busy || !tale.trim()} onClick={fill}>
+              {photos.length ? "Find new photos" : "Find photos for my story"}
+            </button>
+            <p className="mt-3 text-sm text-neutral-400">
+              Free public domain photos, found using{" "}
+              <a className="underline" href="https://openverse.org" target="_blank" rel="noreferrer">
+                Openverse
+              </a>
+              , which does not endorse this tool.
+            </p>
+          </div>
+        )}
+        <h2 className="text-2xl">{story ? "Or add your own photos" : "1. Add your photos"}</h2>
         <label
           className="mt-4 !flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-neutral-600 px-5 py-9 text-center cursor-pointer hover:border-white focus-within:border-white"
           onDragOver={(e) => e.preventDefault()}
@@ -207,13 +315,25 @@ export default function PhotoVideo() {
           <span className="text-lg text-white">Choose photos</span>
           <span className="mt-1 text-sm text-neutral-400">or drop them here. Up to {MOST}. They stay on your device.</span>
         </label>
+        <button type="button" className="btn dim mt-4 disabled:opacity-40" disabled={busy || photos.length >= MOST} onClick={() => setFinding("new")}>
+          Search free photos
+        </button>
+        {finding === "new" && (
+          <PhotoFinder
+            close={() => setFinding(null)}
+            pick={async (blob, title, words) => {
+              const next = await card(blob, title, "", words)
+              setPhotos((p) => (p.length < MOST ? [...p, next] : p))
+            }}
+          />
+        )}
         <p className={`mt-3 text-amber-300 ${note ? "" : "hidden"}`} role="status" key={note}>
           {note}
         </p>
 
         {photos.length > 0 && (
           <>
-            <h2 className="mt-10 text-2xl">2. Write a line for each photo</h2>
+            <h2 className="mt-10 text-2xl">{story ? "Check your scenes" : "2. Write a line for each photo"}</h2>
             <p className="mt-2 text-neutral-400">The voice says it, and it shows as a caption. Leave it empty for a photo without words.</p>
             <ol className="mt-5 grid gap-4">
               {photos.map((p, i) => (
@@ -248,16 +368,22 @@ export default function PhotoVideo() {
                       >
                         Move down
                       </button>
+                      <button type="button" className="py-2 underline disabled:opacity-30" disabled={busy} onClick={() => setFinding(p.id)}>
+                        Change photo
+                      </button>
                       <button type="button" className="py-2 underline disabled:opacity-30" disabled={busy} onClick={() => remove(p)}>
                         Remove
                       </button>
                     </div>
+                    {finding === p.id && (
+                      <PhotoFinder start={p.term} close={() => setFinding(null)} pick={(blob, title, words) => replace(p.id, blob, words)} />
+                    )}
                   </div>
                 </li>
               ))}
             </ol>
 
-            <h2 className="mt-10 text-2xl">3. Choose the look and the voice</h2>
+            <h2 className="mt-10 text-2xl">{story ? "Choose the look and the voice" : "3. Choose the look and the voice"}</h2>
             <div className="mt-5 grid md:grid-cols-[1fr_minmax(0,15rem)] gap-8">
               <div className="grid gap-5 content-start">
                 <Choice label="Shape" value={kind} set={setKind} busy={busy} options={Object.entries(shapes).map(([k, s]) => [k, s.name])} />
@@ -352,7 +478,7 @@ export default function PhotoVideo() {
               className="btn dim"
               onClick={() => {
                 stop.current = true
-                if (state.step === "drawing") return
+                if (["drawing", "finding"].includes(state.step)) return
                 // Also ends a download that is still running.
                 worker.current?.terminate()
                 worker.current = null
@@ -372,6 +498,7 @@ export default function PhotoVideo() {
                   (state.all
                     ? `Getting the voice ready: ${Math.round(state.have / 1e6)} of ${Math.round(state.all / 1e6)} MB. Only the first time.`
                     : "Getting ready…")}
+                {state.step === "finding" && `Finding photos: scene ${state.done + 1} of ${state.of}`}
                 {state.step === "speaking" && `Step 1 of 2: making the voice, part ${state.done} of ${list.length}`}
                 {state.step === "drawing" && `Step 2 of 2: making the video, ${Math.round(state.part * 100)}%`}
               </p>
@@ -410,6 +537,75 @@ export default function PhotoVideo() {
         )}
       </div>
 
+      {story ? <StoryHelp /> : <PhotoHelp />}
+    </>
+  )
+}
+
+function StoryHelp() {
+  return (
+    <div className="article mt-14">
+      <h2>How to turn a text into a video</h2>
+      <ol>
+        <li>Paste your story, tip or script. Short sentences work best</li>
+        <li>Press Find photos for my story. Every scene gets a free photo</li>
+        <li>Change a photo that does not fit, and choose a voice</li>
+        <li>Press Make the video, watch it, and download the MP4</li>
+      </ol>
+      <h2>What length works?</h2>
+      <div className="table">
+        <table>
+          <thead>
+            <tr>
+              <th>Video</th>
+              <th>Words in your text</th>
+              <th>Scenes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>15 seconds</td>
+              <td>about 35</td>
+              <td>3 to 4</td>
+            </tr>
+            <tr>
+              <td>30 seconds</td>
+              <td>about 75</td>
+              <td>5 to 7</td>
+            </tr>
+            <tr>
+              <td>60 seconds</td>
+              <td>about 150</td>
+              <td>8 to 10</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Common questions</h2>
+      <h3>Is it an AI video generator?</h3>
+      <p>
+        The voice is made with AI. The pictures are real photos with a slow zoom, not AI film scenes with moving people. That is why
+        it is free, without credits or a watermark.
+      </p>
+      <h3>Can I use the video on YouTube?</h3>
+      <p>
+        Yes. The photos in the search are marked as public domain. YouTube does not pay for mass-produced videos that all look the
+        same, so tell your own story and choose the photos yourself.
+      </p>
+      <h3>My text is not in English. Does it work?</h3>
+      <p>
+        Yes, the voice speaks {languages.length} languages. The photo search only understands English, so write a few English words for
+        the photos.
+      </p>
+      <h3>Is my story sent to you?</h3>
+      <p>No. The voice and video are made on your device. Only the search words go to the free photo library Openverse.</p>
+    </div>
+  )
+}
+
+function PhotoHelp() {
+  return (
+    <>
       <div className="article mt-14">
         <h2>How to make a video from photos</h2>
         <ol>
