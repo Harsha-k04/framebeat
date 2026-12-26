@@ -4,6 +4,8 @@ import { Link } from "react-router-dom"
 import SEO from "../components/SEO"
 import ghostIcon from "../assets/ghost-hunter-icon.webp"
 import stormIcon from "../assets/stormbreak-icon.webp"
+import neonIcon from "../assets/neon-salvagers-icon.webp"
+import neonArt from "../assets/neon-salvagers-art.webp"
 
 function GhostArt() {
   return (
@@ -74,6 +76,18 @@ function StormArt() {
   )
 }
 
+function NeonArt() {
+  return (
+    <img
+      src={neonArt}
+      alt="Neon Salvagers artwork: Juno facing the giant Foreman robot"
+      width="1280"
+      height="720"
+      className="w-full rounded-3xl border border-neutral-800"
+    />
+  )
+}
+
 // To add an app, add an entry here. To add a store button, add to `stores`.
 const apps = [
   {
@@ -132,6 +146,32 @@ const apps = [
     storeNote: "Coming soon to Google Play.",
     note: "Free, contains ads. For ages 13 and up.",
     privacy: "/stormbreak-privacy.html",
+  },
+  {
+    id: "neon-salvagers",
+    name: "Neon Salvagers",
+    genre: "Sci-fi survival roguelite",
+    Art: NeonArt,
+    icon: neonIcon,
+    video: "ssEGsI5R-O4",
+    status: "Available now",
+    live: true,
+    description:
+      "You are Juno Vale, trapped on a space station whose repair robots have turned hostile. Dodge the swarm, build a new weapon setup each run and take down the Foreman.",
+    features: [
+      "Quick runs of about 10 minutes",
+      "Three weapons that work together",
+      "19 upgrades to mix each run",
+      "Five kinds of bots and a giant boss",
+    ],
+    stores: [],
+    download: {
+      url: "https://github.com/Harsha-k04/framebeat/releases/download/games/NeonSalvagers-0.1.2.apk",
+      details: "Version 0.1.2, 60 MB, Android 7 or newer",
+    },
+    storeNote: "Coming soon to Google Play.",
+    note: "Free, contains ads. For ages 13 and up.",
+    privacy: "/neon-salvagers-privacy.html",
   },
 ]
 
@@ -207,9 +247,13 @@ function AppShowcase({ app, flip }) {
     >
       <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
-          <AutoVideo id={app.video} title={`${app.name} trailer`}>
+          {app.video ? (
+            <AutoVideo id={app.video} title={`${app.name} trailer`}>
+              <Art />
+            </AutoVideo>
+          ) : (
             <Art />
-          </AutoVideo>
+          )}
         </div>
 
         <div className="min-w-0">
@@ -302,8 +346,8 @@ export default function Apps() {
     <>
       <SEO
         title="Apps & Games | Framebeat Labs"
-        description="Android games by Framebeat Labs & Media LLP: Ghost Hunter: The Last Survivor and Last Light: Stormbreak."
-        keywords="Framebeat Labs apps, Ghost Hunter The Last Survivor, Last Light Stormbreak, Android horror game, Android survival game"
+        description="Android games by Framebeat Labs & Media LLP: Ghost Hunter: The Last Survivor, Last Light: Stormbreak and Neon Salvagers."
+        keywords="Framebeat Labs apps, Ghost Hunter The Last Survivor, Last Light Stormbreak, Neon Salvagers, Android horror game, Android survival game"
         url="https://www.framebeatlabs.com/apps"
       />
 
