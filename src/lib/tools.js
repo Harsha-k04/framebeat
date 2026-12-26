@@ -12,6 +12,16 @@ export const tools = [
     read: ["/tools/script-timer", "Script timer: how long your text takes to say"],
   },
   {
+    id: "photo-to-video-maker",
+    name: "Framebeat Video Maker",
+    what: "Photo to video maker with voice",
+    title: "Free Photo to Video Maker With AI Voice, No Watermark",
+    short: "Turn photos and text into a video with an AI voice, captions and music. Download it as MP4, without a watermark.",
+    scene: "content",
+    color: "#8b9cff",
+    read: ["/tools/text-to-speech", "Make only the voice, in 44 languages"],
+  },
+  {
     id: "youtube-monetization-checker",
     name: "Framebeat Monetization Checker",
     what: "YouTube monetization checker",

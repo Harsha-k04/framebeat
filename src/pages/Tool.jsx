@@ -6,6 +6,7 @@ import ServiceMotion from "../components/ServiceMotion"
 import { SITE } from "../lib/company"
 import { tools } from "../lib/tools"
 import { ToolNotice } from "./Terms"
+import PhotoVideo from "./PhotoVideo"
 import Voice from "./Voice"
 import Darts from "./Darts"
 import { Compound, Fixtures, Loan, Pace, RunRate } from "./Calculators"
@@ -319,6 +320,7 @@ const views = {
   "reels-size-checker": ReelsSize,
   "script-timer": Script,
   "text-to-speech": Voice,
+  "photo-to-video-maker": PhotoVideo,
   "beat-maker": () => <ServiceMotion scene="music" />,
   "compound-interest-calculator": Compound,
   "loan-emi-calculator": Loan,

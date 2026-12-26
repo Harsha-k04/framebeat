@@ -143,14 +143,24 @@ export function wav(samples, rate) {
   return new Blob([view], { type: "audio/wav" })
 }
 
+export function save(blob, name) {
+  const a = document.createElement("a")
+  a.href = URL.createObjectURL(blob)
+  a.download = name
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000)
+}
+
+export const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`
+
 const stamp = (s) => {
   const ms = Math.round(s * 1000)
   const two = (n) => String(n).padStart(2, "0")
   return `${two(Math.floor(ms / 3600000))}:${two(Math.floor(ms / 60000) % 60)}:${two(Math.floor(ms / 1000) % 60)},${String(ms % 1000).padStart(3, "0")}`
 }
 
-// Subtitles: short lines, timed by their length inside each piece.
-export function subtitles(list, times, max = 42) {
+// Short lines, timed by their length inside each piece.
+export function cues(list, times, max = 42) {
   const rows = []
   list.forEach((text, i) => {
     const lines = []
@@ -161,13 +171,26 @@ export function subtitles(list, times, max = 42) {
       if (last && (last + space + w).length <= (space ? max : 18) && !/[.!?…।۔؟。！？]["'”’)]*$/.test(last)) lines[lines.length - 1] = last + space + w
       else lines.push(w)
     }
+    // One lonely word at the end shares the words of the line before it.
+    for (let k = 1; k < lines.length; k++) {
+      const both = `${lines[k - 1]} ${lines[k]}`
+      if (!space || lines[k].length * 3 > lines[k - 1].length || /[.!?…।۔؟]["'”’)]*$/.test(lines[k - 1])) continue
+      const cut = both.indexOf(" ", both.length / 2 - 3)
+      lines[k - 1] = both.slice(0, cut)
+      lines[k] = both.slice(cut + 1)
+    }
     const total = lines.reduce((n, l) => n + l.length, 0)
-    let [at] = times[i]
-    for (const l of lines) {
-      const end = at + ((times[i][1] - times[i][0]) * l.length) / total
-      rows.push(`${rows.length + 1}\n${stamp(at)} --> ${stamp(end)}\n${l}\n`)
-      at = end
+    let [from] = times[i]
+    for (const text of lines) {
+      const to = from + ((times[i][1] - times[i][0]) * text.length) / total
+      rows.push({ from, to, text })
+      from = to
     }
   })
-  return rows.join("\n")
+  return rows
 }
+
+export const subtitles = (list, times) =>
+  cues(list, times)
+    .map(({ from, to, text }, i) => `${i + 1}\n${stamp(from)} --> ${stamp(to)}\n${text}\n`)
+    .join("\n")

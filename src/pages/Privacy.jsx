@@ -26,7 +26,7 @@ export default function Privacy() {
             to us.
           </p>
           <p>
-            The text to speech tool makes the voice on your device. The first time, your browser downloads the voice files
+            The text to speech and video tools make the voice on your device. The first time, your browser downloads the voice files
             from two public file services, jsDelivr and Hugging Face. They receive your IP address, but not your text. See
             the <a href="/open-source">open-source software</a> we use.
           </p>

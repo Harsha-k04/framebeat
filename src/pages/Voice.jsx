@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { track } from "../lib/track"
-import { join, languages, LIMIT, pieces, subtitles, wav } from "../lib/voice"
+import { clock, join, languages, LIMIT, pieces, save, subtitles, wav } from "../lib/voice"
 
 const starts = [
   ["Reel or Short", "am_puck", 1.1, 0.1, "Stop scrolling. Your first three seconds decide everything. Here are three hooks that work for any product."],
@@ -9,16 +9,6 @@ const starts = [
   ["Podcast intro", "am_michael", 1, 0.3, "You are listening to the small business hour. One idea, one guest, ten minutes. Let's begin."],
   ["Advert", "af_bella", 1.05, 0.15, "Fresh coffee at your door in thirty minutes. Order before noon and the first cup is free."],
 ]
-
-const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`
-
-function save(blob, name) {
-  const a = document.createElement("a")
-  a.href = URL.createObjectURL(blob)
-  a.download = name
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(a.href), 30000)
-}
 
 export default function Voice() {
   const [code, setCode] = useState("en")
@@ -256,7 +246,7 @@ export default function Voice() {
           <li>Paste your text and choose what it is for. That sets a fitting voice, speed and pause</li>
           <li>Press Make the voice. The first time takes longer, because the voices are saved in your browser</li>
           <li>Listen, change the speed or pause, and download the sound</li>
-          <li>Add the sound to your video in any editor. The subtitle file already has the right times</li>
+          <li><a href="/tools/photo-to-video-maker">Turn photos and this voice into a video</a>, or add the sound in any editor. The subtitle file already has the right times</li>
         </ol>
         <h2>Make it sound natural</h2>
         <div className="table">
