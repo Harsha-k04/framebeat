@@ -15,13 +15,13 @@ const partners = {
   },
   vidiq: {
     name: "vidIQ",
-    link: "",
+    link: "https://vidiq.com/framebeatlabs",
     title: "Want to know what people search for on YouTube?",
     text: "vidIQ is a tool by another company that shows search words and ideas for your channel.",
   },
   metricool: {
     name: "Metricool",
-    link: "",
+    link: "https://i.mtr.cool/framebeatlabs",
     title: "Want your posts to publish themselves?",
     text: "Metricool is a tool by another company that plans and publishes posts for you, and shows how they did.",
   },
