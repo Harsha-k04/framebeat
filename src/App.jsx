@@ -7,6 +7,7 @@ import Home from "./pages/Home"
 import Services from "./pages/Services"
 import About from "./pages/About"
 import CaseStudies from "./pages/CaseStudies"
+import Apps from "./pages/Apps"
 import Contact from "./pages/Contact"
 import Careers from "./pages/Careers"
 import Blog from "./pages/Blog"
@@ -35,6 +36,7 @@ function App() {
             <Route path="/services" element={<Services />} />
             <Route path="/about" element={<About />} />
             <Route path="/case-studies" element={<CaseStudies />} />
+            <Route path="/apps" element={<Apps />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/careers" element={<Careers />} />
 
