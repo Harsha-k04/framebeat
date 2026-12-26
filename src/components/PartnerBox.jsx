@@ -17,7 +17,7 @@ export default function PartnerBox({ tool }) {
       >
         Try {partner.name}
       </a>
-      <p className="mt-4 text-sm text-neutral-400">Partner link: if you buy a plan, {partner.name} pays us a commission.</p>
+      <p className="mt-4 text-sm text-neutral-400">Partner link: we are an independent affiliate. If you buy a plan, {partner.name} pays us a commission.</p>
     </aside>
   )
 }

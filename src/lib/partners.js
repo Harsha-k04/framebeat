@@ -9,7 +9,7 @@ const partners = {
   },
   elevenlabs: {
     name: "ElevenLabs",
-    link: "",
+    link: "https://try.elevenlabs.io/4yk5ildtnlh8",
     title: "Need a more natural voice?",
     text: "Our voices are free. ElevenLabs is a paid AI voice tool by another company, with more lifelike voices.",
   },
