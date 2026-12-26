@@ -72,6 +72,7 @@ export default function Terms() {
           </p>
           <h2>Links and other companies</h2>
           <p>We link to other websites and use services of other companies. We don&apos;t control them and are not responsible for them.</p>
+          <p>Some links are partner links, and we say so next to them. If you buy something there, we can earn a commission.</p>
           <h2>Liability</h2>
           <p>
             As far as the law allows, Framebeat Labs & Media LLP is not liable for losses, damage or claims that come from using

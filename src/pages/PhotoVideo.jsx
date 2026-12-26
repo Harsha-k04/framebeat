@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import PartnerBox from "../components/PartnerBox"
 import PhotoFinder from "../components/PhotoFinder"
 import { findPhotos, getPhoto, photoWords } from "../lib/photos"
 import { track } from "../lib/track"
@@ -547,6 +548,7 @@ export default function PhotoVideo({ story = false }) {
         )}
       </div>
 
+      <PartnerBox place={story ? "story" : "photo"} />
       {story ? <StoryHelp /> : <PhotoHelp />}
     </>
   )
