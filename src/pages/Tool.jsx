@@ -5,6 +5,7 @@ import { TryIt } from "../components/ServiceExtra"
 import ServiceMotion from "../components/ServiceMotion"
 import { SITE } from "../lib/company"
 import { tools } from "../lib/tools"
+import PartnerBox from "../components/PartnerBox"
 import { ToolNotice } from "./Terms"
 import ImageCreator from "./ImageCreator"
 import PhotoVideo from "./PhotoVideo"
@@ -385,6 +386,8 @@ export default function Tool() {
         </h1>
         <p className="mt-4 mb-10 text-lg text-neutral-400">{tool.short}</p>
         <View key={id} scene={tool.scene} />
+        {/* These three show the box above their help text. */}
+        {!["text-to-speech", "text-to-video-maker", "photo-to-video-maker"].includes(id) && <PartnerBox tool={id} />}
         <ToolNotice />
         <p className="mt-10">
           Read more:{" "}

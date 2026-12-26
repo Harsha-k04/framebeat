@@ -548,7 +548,7 @@ export default function PhotoVideo({ story = false }) {
         )}
       </div>
 
-      <PartnerBox place={story ? "story" : "photo"} />
+      <PartnerBox tool={story ? "text-to-video-maker" : "photo-to-video-maker"} />
       {story ? <StoryHelp /> : <PhotoHelp />}
     </>
   )

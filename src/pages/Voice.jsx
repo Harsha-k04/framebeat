@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import PartnerBox from "../components/PartnerBox"
 import { track } from "../lib/track"
 import { clock, join, languages, LIMIT, pieces, save, subtitles, wav } from "../lib/voice"
 
@@ -239,6 +240,8 @@ export default function Voice() {
           </div>
         )}
       </div>
+
+      <PartnerBox tool="text-to-speech" />
 
       <div className="article mt-14">
         <h2>How to make a voice-over</h2>
