@@ -1,0 +1,32 @@
+.article { color: #cfcfcf; font-size: 1.09rem; line-height: 1.8; }
+.article p, .article li { font-size: inherit; line-height: inherit; color: inherit; }
+.article > * + * { margin-top: 1.25rem; }
+.article h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.25; margin-top: 3rem; scroll-margin-top: 6rem; }
+.article h3 { font-size: 1.25rem; margin-top: 2rem; }
+.article strong { color: #fff; font-weight: 600; }
+.article a { color: #8ec5ff; text-decoration: underline; text-underline-offset: 3px; }
+.article a:hover { color: #fff; }
+.article ul, .article ol { padding-left: 1.4rem; }
+.article ul { list-style: disc; } .article ol { list-style: decimal; }
+.article li + li { margin-top: 0.5rem; }
+.article li::marker { color: var(--a); }
+.article blockquote { padding: 1.1rem 1.3rem; border-radius: 1rem; background: color-mix(in srgb, var(--a) 13%, #111); color: #f2f2f2; }
+.article .table { overflow-x: auto; border: 1px solid #2c2c2c; border-radius: 1rem; }
+.article table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
+.article th, .article td { padding: 0.8rem 1rem; text-align: left; vertical-align: top; min-width: 7rem; }
+.article th { color: #fff; font-weight: 600; background: #1a1a1a; }
+.article tr + tr td { border-top: 1px solid #262626; }
+.read-bar { position: fixed; z-index: 60; top: 0; left: 0; right: 0; height: 3px; transform-origin: 0 0; transform: scaleX(0); }
+.cover { position: relative; overflow: hidden; aspect-ratio: 16 / 9; display: grid; place-items: center; color: var(--a); background: radial-gradient(90% 120% at 15% 10%, color-mix(in srgb, var(--a) 42%, #0b0b0b), #0c0c0c 70%); }
+.cover .sm-ic { width: 26%; height: auto; stroke-width: 1.3; }
+
+/* Free tools */
+.tool { border: 1px solid #2a2a2a; border-radius: 1.5rem; background: #111; padding: clamp(1.1rem, 3vw, 2.2rem); }
+.tool label { display: block; font-size: 0.95rem; color: #d4d4d4; }
+.tool input[type="number"], .tool input[type="text"], .tool textarea { width: 100%; margin-top: 0.4rem; padding: 0.8rem 1rem; border-radius: 0.8rem; background: #1c1c1c; border: 1px solid #3a3a3a; font-size: 1.05rem; }
+.tool .btn { display: inline-block; cursor: pointer; padding: 0.8rem 1.4rem; border-radius: 0.8rem; background: #fff; color: #000; font-weight: 600; }
+.tool .btn.dim { background: #262626; color: #fff; }
+.tool .meter { height: 0.6rem; border-radius: 1rem; background: #2a2a2a; overflow: hidden; }
+.tool .meter i { display: block; height: 100%; border-radius: inherit; transition: width 0.4s; }
+.tool input:focus-visible, .tool textarea:focus-visible, .tool .btn:focus-within { outline: 2px solid #8ec5ff; outline-offset: 2px; }
+.pic { position: absolute; opacity: 0; width: 1px; height: 1px; }

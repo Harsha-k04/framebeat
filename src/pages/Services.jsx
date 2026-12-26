@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { motion } from "framer-motion"
 import SEO from "../components/SEO"
-import ServiceCard from "../components/ServiceCard"
+import { ServiceIcon } from "../components/ServiceMotion"
 
 const services = [
   {
@@ -9,48 +9,64 @@ const services = [
     description:
       "Cinematic commercials, corporate films, product videos, ads, and premium brand storytelling.",
     link: "/services/brand-video-production",
+    scene: "brand",
+    color: "#f5b04c",
   },
   {
     title: "AI Video Production",
     description:
       "Scalable AI-powered video workflows for short-form content, ads, and modern marketing campaigns.",
     link: "/services/ai-video-production",
+    scene: "ai",
+    color: "#a78bfa",
   },
   {
     title: "Influencer Marketing",
     description:
       "Strategic influencer campaigns and creator collaborations designed for authentic audience engagement.",
     link: "/services/influencer-marketing",
+    scene: "influencer",
+    color: "#f472b6",
   },
   {
     title: "Social Media Management",
     description:
       "Growth-focused social media management with reels strategy, engagement systems, and analytics.",
     link: "/services/social-media-management",
+    scene: "social",
+    color: "#38bdf8",
   },
   {
     title: "Podcast & Video Podcast Production",
     description:
       "Professional podcast production, editing, branding, and scalable long-form content systems.",
     link: "/services/podcast-production",
+    scene: "podcast",
+    color: "#fb7147",
   },
   {
     title: "Content Creation",
     description:
       "Platform-optimized content, branded storytelling, reels, and digital-first creative campaigns.",
     link: "/services/content-creation",
+    scene: "content",
+    color: "#c4b5fd",
   },
   {
     title: "AI Music & Audio Production",
     description:
       "AI-generated music, sound design, sonic branding, and scalable audio production for modern media.",
     link: "/services/ai-music-audio",
+    scene: "music",
+    color: "#4ade80",
   },
   {
     title: "YouTube Channel Management",
     description:
       "YouTube growth strategy, SEO optimization, Shorts systems, publishing workflows, and audience scaling.",
     link: "/services/youtube-management",
+    scene: "youtube",
+    color: "#ff6b6b",
   },
 ]
 
@@ -145,8 +161,11 @@ export default function Services() {
                     <div className="absolute top-0 right-0 w-40 h-40 bg-neutral-700 opacity-5 blur-3xl rounded-full" />
 
                     <div className="relative z-10">
-                      <div className="w-14 h-14 rounded-2xl bg-white/5 border border-neutral-700 flex items-center justify-center text-xl">
-                        ✦
+                      <div
+                        className="w-14 h-14 rounded-2xl bg-white/5 border border-neutral-700 flex items-center justify-center"
+                        style={{ color: service.color }}
+                      >
+                        <ServiceIcon scene={service.scene} />
                       </div>
 
                       <h3 className="mt-8 text-2xl font-semibold tracking-tight group-hover:text-white transition">

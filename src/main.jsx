@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client"
 import { HelmetProvider } from "react-helmet-async"
 import { BrowserRouter } from "react-router-dom"
 import { AppRoutes } from "./App"
+import { loadText } from "./lib/blog"
 import "./index.css"
 
 const root = document.getElementById("root")
@@ -15,6 +16,10 @@ const app = (
     </HelmetProvider>
   </React.StrictMode>
 )
+
+// An article needs its text before the page starts.
+const article = location.pathname.match(/^\/blog\/([^/]+)/)
+if (article) await loadText(article[1]).catch(() => {})
 
 // Built pages already contain their HTML. The dev server starts empty.
 if (root.hasChildNodes()) {

@@ -71,7 +71,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center gap-5 xl:gap-8 text-sm whitespace-nowrap">
+          <div className="hidden xl:flex items-center gap-5 xl:gap-8 text-sm whitespace-nowrap">
             <Link
               to="/"
               className="text-neutral-400 hover:text-white transition"
@@ -159,6 +159,13 @@ export default function Navbar() {
             </Link>
 
             <Link
+              to="/tools"
+              className="text-neutral-400 hover:text-white transition"
+            >
+              Free Tools
+            </Link>
+
+            <Link
               to="/careers"
               className="text-neutral-400 hover:text-white transition"
             >
@@ -183,7 +190,7 @@ export default function Navbar() {
           {/* Mobile Button */}
           <button
             onClick={() => setOpen(!open)}
-            className="lg:hidden text-neutral-300"
+            className="xl:hidden text-neutral-300"
             aria-label="Toggle Menu"
           >
             <svg
@@ -220,7 +227,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden border-t border-neutral-800 bg-black/95 backdrop-blur-xl"
+            className="xl:hidden border-t border-neutral-800 bg-black/95 backdrop-blur-xl"
           >
             <div className="px-6 py-8 space-y-6">
               <Link
@@ -274,6 +281,13 @@ export default function Navbar() {
                 className="block text-neutral-300 hover:text-white transition"
               >
                 Blog
+              </Link>
+
+              <Link
+                to="/tools"
+                className="block text-neutral-300 hover:text-white transition"
+              >
+                Free Tools
               </Link>
 
               <Link

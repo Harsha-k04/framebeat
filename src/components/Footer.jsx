@@ -30,8 +30,10 @@ const links = [
       ["About", "/about"],
       ["Case Studies", "/case-studies"],
       ["Blog", "/blog"],
+      ["Free Tools", "/tools"],
       ["Careers", "/careers"],
       ["Contact", "/contact"],
+      ["Privacy Policy", "/privacy-policy"],
     ],
   },
 ]
