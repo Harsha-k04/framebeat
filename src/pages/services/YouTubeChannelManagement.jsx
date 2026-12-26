@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import { service } from "../../lib/company"
 
 const services = [
   "YouTube Channel Strategy",
@@ -59,10 +60,17 @@ export default function YouTubeChannelManagement() {
   return (
     <>
       <SEO
-        title="YouTube Channel Management Agency | Framebeat Labs"
+        title="YouTube Channel Management in Kerala, India | Framebeat Labs"
         description="Framebeat Labs helps creators and brands grow through YouTube channel management, SEO optimization, YouTube Shorts strategy, content systems, and audience growth."
-        keywords="YouTube channel management, YouTube growth agency, YouTube SEO services, YouTube Shorts strategy, YouTube content management"
-        url="https://www.framebeatlabs.com/services/youtube-management"
+        path="/services/youtube-management"
+        crumbs={[["Services", "/services"], ["YouTube Channel Management", "/services/youtube-management"]]}
+        schema={[
+          service(
+            "YouTube Channel Management",
+            "Framebeat Labs helps creators and brands grow through YouTube channel management, SEO optimization, YouTube Shorts strategy, content systems, and audience growth.",
+            "/services/youtube-management"
+          ),
+        ]}
       />
 
       <div className="bg-black text-white min-h-screen overflow-hidden">

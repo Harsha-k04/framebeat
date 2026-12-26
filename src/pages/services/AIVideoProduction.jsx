@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import { service } from "../../lib/company"
 
 const benefits = [
   "Faster Content Production",
@@ -43,10 +44,17 @@ export default function AIVideoProduction() {
   return (
     <>
       <SEO
-        title="AI Video Production Agency | Framebeat Labs"
+        title="AI Video Production in Kerala, India | Framebeat Labs"
         description="Framebeat Labs helps brands scale through AI video production, short-form content, AI-generated marketing videos, and cinematic visual storytelling."
-        keywords="AI video production, AI video agency, AI generated videos, AI marketing videos, short form video production"
-        url="https://www.framebeatlabs.com/services/ai-video-production"
+        path="/services/ai-video-production"
+        crumbs={[["Services", "/services"], ["AI Video Production", "/services/ai-video-production"]]}
+        schema={[
+          service(
+            "AI Video Production",
+            "Framebeat Labs helps brands scale through AI video production, short-form content, AI-generated marketing videos, and cinematic visual storytelling.",
+            "/services/ai-video-production"
+          ),
+        ]}
       />
 
       <div className="bg-black text-white min-h-screen overflow-hidden">

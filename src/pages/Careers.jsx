@@ -40,8 +40,8 @@ export default function Careers() {
       <SEO
         title="Careers at Framebeat Labs & Media LLP | Internships & Freelance Opportunities"
         description="Explore internships and freelance opportunities at Framebeat Labs & Media LLP across AI video production, social media, sales, and content creation."
-        keywords="media internships India, AI video internship, video editing internship, social media intern, influencer freelance"
-        url="https://framebeat.vercel.app/careers"
+        path="/careers"
+        crumbs={[["Careers", "/careers"]]}
       />
 
       <div className="max-w-7xl mx-auto px-6 py-24">

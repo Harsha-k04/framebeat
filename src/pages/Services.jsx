@@ -60,8 +60,8 @@ export default function Services() {
       <SEO
         title="Media, AI & Marketing Services | Framebeat Labs"
         description="Explore Framebeat Labs services including AI video production, influencer marketing, social media management, YouTube growth, content creation, podcasts, and cinematic brand videos."
-        keywords="AI video production, influencer marketing agency, YouTube channel management, social media management, content creation agency"
-        url="https://www.framebeatlabs.com/services"
+        path="/services"
+        crumbs={[["Services", "/services"]]}
       />
 
       <div className="bg-black text-white min-h-screen overflow-hidden">

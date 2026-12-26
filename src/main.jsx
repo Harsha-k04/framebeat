@@ -1,13 +1,24 @@
 import React from "react"
 import ReactDOM from "react-dom/client"
 import { HelmetProvider } from "react-helmet-async"
-import App from "./App"
+import { BrowserRouter } from "react-router-dom"
+import { AppRoutes } from "./App"
 import "./index.css"
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root")
+const app = (
   <React.StrictMode>
     <HelmetProvider>
-      <App />
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
     </HelmetProvider>
   </React.StrictMode>
 )
+
+// Built pages already contain their HTML. The dev server starts empty.
+if (root.hasChildNodes()) {
+  ReactDOM.hydrateRoot(root, app)
+} else {
+  ReactDOM.createRoot(root).render(app)
+}

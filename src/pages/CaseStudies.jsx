@@ -59,8 +59,8 @@ export default function CaseStudies() {
       <SEO
         title="Case Studies | Framebeat Labs"
         description="Explore how Framebeat Labs helps brands grow through AI video production, influencer marketing, YouTube management, social media strategy, and content systems."
-        keywords="marketing case studies, influencer marketing campaigns, YouTube growth case study, AI video production agency"
-        url="https://www.framebeatlabs.com/case-studies"
+        path="/case-studies"
+        crumbs={[["Case Studies", "/case-studies"]]}
       />
 
       <div className="bg-black text-white min-h-screen overflow-hidden">

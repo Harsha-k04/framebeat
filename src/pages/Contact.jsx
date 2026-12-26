@@ -1,5 +1,6 @@
 import { useState } from "react"
 import SEO from "../components/SEO"
+import { PHONE } from "../lib/company"
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -50,8 +51,8 @@ export default function Contact() {
       <SEO
         title="Contact Framebeat Labs & Media LLP | Media & Marketing Agency"
         description="Contact Framebeat Labs & Media LLP for video production, AI content, influencer marketing, and digital growth solutions."
-        keywords="contact media company, marketing agency Kerala, video production Kozhikode"
-        url="https://framebeat.vercel.app/contact"
+        path="/contact"
+        crumbs={[["Contact", "/contact"]]}
       />
     <div className="max-w-7xl mx-auto px-6 py-24">
       {/* Heading */}
@@ -128,6 +129,13 @@ export default function Contact() {
           <p className="mt-4 text-neutral-400 leading-relaxed">
             Framebeat Labs & Media LLP<br />
              6th Floor, Sky Tower, D Space Suite No. 31, Mavoor Road Junction, Kozhikode, Kerala 673001
+          </p>
+
+          <p className="mt-4 text-neutral-400">
+            Phone:{" "}
+            <a href={`tel:${PHONE.replace(/ /g, "")}`} className="hover:text-white">
+              {PHONE}
+            </a>
           </p>
 
           <p className="mt-2 text-neutral-500 text-sm">

@@ -35,8 +35,8 @@ export default function Blog() {
       <SEO
         title="Marketing & AI Content Blog | Framebeat Labs"
         description="Explore insights on AI video production, influencer marketing, YouTube growth, social media strategy, and modern content creation."
-        keywords="AI video production blog, YouTube growth tips, influencer marketing insights, content strategy"
-        url="https://www.framebeatlabs.com/blog"
+        path="/blog"
+        crumbs={[["Blog", "/blog"]]}
       />
 
       <div className="bg-black text-white min-h-screen overflow-hidden">

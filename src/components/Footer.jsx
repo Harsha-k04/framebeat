@@ -1,4 +1,40 @@
 import { FaInstagram, FaYoutube, FaFacebook, FaLinkedin } from "react-icons/fa"
+import { Link } from "react-router-dom"
+import { PHONE } from "../lib/company"
+
+const links = [
+  {
+    title: "Services",
+    items: [
+      ["AI Video Production", "/services/ai-video-production"],
+      ["Brand Video Production", "/services/brand-video-production"],
+      ["Influencer Marketing", "/services/influencer-marketing"],
+      ["Social Media Management", "/services/social-media-management"],
+      ["YouTube Management", "/services/youtube-management"],
+      ["Content Creation", "/services/content-creation"],
+      ["Podcast Production", "/services/podcast-production"],
+      ["AI Music & Audio", "/services/ai-music-audio"],
+    ],
+  },
+  {
+    title: "Games",
+    items: [
+      ["Ghost Hunter", "/apps/ghost-hunter"],
+      ["Last Light: Stormbreak", "/apps/stormbreak"],
+      ["Neon Salvagers", "/apps/neon-salvagers"],
+    ],
+  },
+  {
+    title: "Company",
+    items: [
+      ["About", "/about"],
+      ["Case Studies", "/case-studies"],
+      ["Blog", "/blog"],
+      ["Careers", "/careers"],
+      ["Contact", "/contact"],
+    ],
+  },
+]
 
 export default function Footer() {
   return (
@@ -90,8 +126,39 @@ export default function Footer() {
               contact@framebeatlabs.com
             </a>
           </p>
+
+          <p className="mt-2 text-neutral-400 text-sm">
+            Phone:{" "}
+            <a
+              href={`tel:${PHONE.replace(/ /g, "")}`}
+              className="hover:text-white transition"
+            >
+              {PHONE}
+            </a>
+          </p>
         </div>
       </div>
+
+      {/* Page links */}
+      <nav
+        aria-label="Footer"
+        className="max-w-7xl mx-auto px-6 pb-16 grid md:grid-cols-3 gap-10"
+      >
+        {links.map((group) => (
+          <div key={group.title}>
+            <h4 className="text-lg font-semibold">{group.title}</h4>
+            <ul className="mt-4 space-y-2 text-sm text-neutral-400">
+              {group.items.map(([name, to]) => (
+                <li key={to}>
+                  <Link to={to} className="hover:text-white transition">
+                    {name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
 
       {/* Bottom */}
       <div className="text-center text-sm text-neutral-500 pb-6">

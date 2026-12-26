@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import { service } from "../../lib/company"
 
 const services = [
   "Podcast Strategy & Planning",
@@ -59,10 +60,17 @@ export default function PodcastProduction() {
   return (
     <>
       <SEO
-        title="Podcast Production Services | Framebeat Labs"
+        title="Podcast Production in Kerala, India | Framebeat Labs"
         description="Framebeat Labs provides professional podcast production services including recording, editing, audio branding, video podcasts, and distribution support."
-        keywords="podcast production, podcast editing services, video podcast production, audio podcast services, branded podcasts"
-        url="https://www.framebeatlabs.com/services/podcast-production"
+        path="/services/podcast-production"
+        crumbs={[["Services", "/services"], ["Podcast Production", "/services/podcast-production"]]}
+        schema={[
+          service(
+            "Podcast Production",
+            "Framebeat Labs provides professional podcast production services including recording, editing, audio branding, video podcasts, and distribution support.",
+            "/services/podcast-production"
+          ),
+        ]}
       />
 
       <div className="bg-black text-white min-h-screen overflow-hidden">
