@@ -13,7 +13,7 @@ import Apps from "./pages/Apps"
 import AppPage from "./pages/AppPage"
 import Contact from "./pages/Contact"
 import Careers from "./pages/Careers"
-import Blog from "./pages/Blog"
+import Blog, { Topic } from "./pages/Blog"
 import BlogPost from "./pages/BlogPost"
 import Tools from "./pages/Tools"
 import Tool from "./pages/Tool"
@@ -58,6 +58,7 @@ export function AppRoutes() {
 
           {/* Blog pages */}
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/topic/:id" element={<Topic />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
 
           {/* Free tools */}

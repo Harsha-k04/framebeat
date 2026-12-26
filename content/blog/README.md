@@ -17,3 +17,10 @@ Add `updated: YYYY-MM-DD` when you change an old article.
 
 Quality rules: answer the question in the first lines, check every number on an official page and link it,
 never copy text, no invented results or quotes, no two articles on the same question.
+
+More topics since 27 December 2026: Sports, Health, Money, Films, Games, Social Good. Up to five articles a day may
+share one date. New topics also need a line in `topics` and `looks` in src/lib/blog.js.
+
+Never: adult or sexual topics, politics, religion against others, terror, war, violence, weapons, drugs, gambling or betting,
+hate, celebrity gossip, medical treatment, medicine doses, diets for fast weight loss, stock or crypto tips.
+Health and Money: only basics, only with official sources (WHO, CDC, NHS, government sites).

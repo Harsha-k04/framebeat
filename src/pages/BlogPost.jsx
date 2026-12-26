@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { OwnLanguage } from "../components/LanguageMenu"
 import SEO from "../components/SEO"
-import { loadText, look, niceDate, posts, texts } from "../lib/blog"
+import { loadText, look, niceDate, posts, texts, topics } from "../lib/blog"
 import { SITE } from "../lib/company"
 import { track } from "../lib/track"
 import { PostCard } from "./Blog"
@@ -48,10 +48,16 @@ function Share({ title, url }) {
   )
 }
 
+const notes = {
+  Health: "This article gives general information. It does not replace a doctor. If you feel unwell or have a health condition, ask a health professional.",
+  Money: "This article gives general information, not financial advice. Rules and rates differ by country and change over time.",
+}
+
 function Article({ post }) {
   const [html, setHtml] = useState(texts[post.slug])
   const [failed, setFailed] = useState(false)
   const [, color] = look(post.category)
+  const topic = topics.find((t) => t.name === post.category)
   const url = `${SITE}/blog/${post.slug}`
   const end = useRef(null)
 
@@ -110,7 +116,13 @@ function Article({ post }) {
           ← All articles
         </Link>
         <p className="mt-10" style={{ color }}>
-          {post.category}
+          {topic ? (
+            <Link to={`/blog/topic/${topic.id}`} className="hover:underline">
+              {post.category}
+            </Link>
+          ) : (
+            post.category
+          )}
         </p>
         <h1 className="mt-3 text-4xl md:text-5xl leading-tight">{post.title}</h1>
         <p className="mt-6 text-neutral-500">
@@ -142,7 +154,20 @@ function Article({ post }) {
         )}
 
         <div ref={end} />
+        {notes[post.category] && <p className="mt-10 text-sm text-neutral-400">{notes[post.category]}</p>}
         <Share title={post.title} url={url} />
+        <aside className="mt-12 rounded-2xl border border-neutral-800 bg-neutral-900 p-7">
+          <p className="text-xl text-white">Need videos, ads or social media for your brand?</p>
+          <p className="mt-2 text-neutral-400">Framebeat Labs makes AI videos, UGC, podcasts and brand films for clients worldwide.</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link to="/services" className="px-5 py-3 rounded-xl bg-white text-black font-medium">
+              See our services
+            </Link>
+            <Link to="/contact" className="px-5 py-3 rounded-xl border border-neutral-600 hover:border-white transition">
+              Write to us
+            </Link>
+          </div>
+        </aside>
         <p className="mt-10 text-sm text-neutral-500">
           Written by Framebeat Labs with the help of AI and checked against the linked sources. Found a mistake?{" "}
           <Link to="/contact" className="underline">

@@ -5,6 +5,7 @@ import { TryIt } from "../components/ServiceExtra"
 import ServiceMotion from "../components/ServiceMotion"
 import { SITE } from "../lib/company"
 import { tools } from "../lib/tools"
+import { Compound, Fixtures, Loan, Pace, RunRate } from "./Calculators"
 import "./blog.css"
 
 const num = (n) => n.toLocaleString("en-US")
@@ -315,6 +316,11 @@ const views = {
   "reels-size-checker": ReelsSize,
   "script-timer": Script,
   "beat-maker": () => <ServiceMotion scene="music" />,
+  "compound-interest-calculator": Compound,
+  "loan-emi-calculator": Loan,
+  "net-run-rate-calculator": RunRate,
+  "fixture-generator": Fixtures,
+  "running-pace-calculator": Pace,
 }
 
 export default function Tool() {
@@ -350,7 +356,7 @@ export default function Tool() {
             name: tool.name,
             description: tool.short,
             url: `${SITE}/tools/${id}`,
-            applicationCategory: "MultimediaApplication",
+            applicationCategory: tool.group ? "UtilitiesApplication" : "MultimediaApplication",
             operatingSystem: "Any",
             offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
           },

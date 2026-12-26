@@ -1,8 +1,9 @@
 import { useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, useParams } from "react-router-dom"
 import SEO from "../components/SEO"
 import { ServiceIcon } from "../components/ServiceMotion"
-import { look, niceDate, posts } from "../lib/blog"
+import { inTopic, look, niceDate, posts, topics } from "../lib/blog"
+import { tools } from "../lib/tools"
 import "./blog.css"
 
 const STEP = 12
@@ -53,17 +54,35 @@ export default function Blog() {
   return (
     <>
       <SEO
-        title="Creator Blog: YouTube, Instagram & AI Video Tips | Framebeat Labs"
-        description="A new article every day on YouTube, Instagram, AI video, UGC and podcasts. Clear answers for creators and small businesses, with sources."
+        title="Blog: Sports, Health, Money, Films, Games & YouTube | Framebeat"
+        description="New articles every day on sports rules, health habits, money basics, films, games, YouTube and AI video. Simple words, with sources."
         path="/blog"
         crumbs={[["Blog", "/blog"]]}
       />
 
       <div className="max-w-7xl mx-auto px-6 pt-32 pb-24">
-        <h1 className="text-4xl md:text-6xl tracking-tight">The creator blog</h1>
+        <h1 className="text-4xl md:text-6xl tracking-tight">The Framebeat blog</h1>
         <p className="mt-5 text-lg text-neutral-400 max-w-2xl">
-          Clear answers about YouTube, Instagram, AI video and earning as a creator. New article every day.
+          Clear answers about sports, health, money, films, games and making videos. New articles every day.
         </p>
+
+        <nav aria-label="Topics" className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          {topics
+            .filter((t) => inTopic(t).length)
+            .slice(0, 6)
+            .map((t) => (
+              <Link
+                key={t.id}
+                to={`/blog/topic/${t.id}`}
+                className="rounded-2xl border border-neutral-800 bg-neutral-900 hover:border-neutral-600 transition p-5"
+              >
+                <span style={{ color: look(t.name)[1] }}>
+                  <ServiceIcon scene={look(t.name)[0]} />
+                </span>
+                <span className="mt-3 block text-lg">{t.name}</span>
+              </Link>
+            ))}
+        </nav>
 
         {plain && posts[0] && (
           <div className="mt-12">
@@ -119,11 +138,69 @@ export default function Blog() {
           to="/tools"
           className="mt-16 block rounded-3xl border border-neutral-800 bg-neutral-900 hover:border-neutral-600 transition p-8 md:p-12"
         >
-          <h2 className="text-2xl md:text-3xl">Free tools for creators</h2>
+          <h2 className="text-2xl md:text-3xl">Free tools</h2>
           <p className="mt-3 text-neutral-400">
-            Check your YouTube monetization, test a thumbnail or title, write a hook or an AI video prompt. No sign up.
+            Net run rate, match fixtures, savings, loans, running pace, YouTube monetization, AI video prompts and more. No
+            sign up.
           </p>
         </Link>
+      </div>
+    </>
+  )
+}
+
+export function Topic() {
+  const { id } = useParams()
+  const topic = topics.find((t) => t.id === id)
+  const list = topic ? inTopic(topic) : []
+
+  if (!list.length) {
+    return (
+      <div className="min-h-[70vh] flex flex-col items-center justify-center px-6">
+        <SEO title="Topic not found" noindex />
+        <h1 className="text-4xl">Topic not found</h1>
+        <Link to="/blog" className="mt-8 px-6 py-3 bg-white text-black rounded-xl">
+          See all articles
+        </Link>
+      </div>
+    )
+  }
+
+  const [, color] = look(topic.name)
+  const help = tools.filter((t) => t.group === topic.name)
+  return (
+    <>
+      <SEO
+        title={topic.title}
+        description={topic.description}
+        path={`/blog/topic/${id}`}
+        crumbs={[
+          ["Blog", "/blog"],
+          [topic.name, `/blog/topic/${id}`],
+        ]}
+      />
+      <div className="max-w-7xl mx-auto px-6 pt-32 pb-24">
+        <Link to="/blog" className="text-sm text-neutral-400 hover:text-white transition">
+          ← All articles
+        </Link>
+        <h1 className="mt-8 text-4xl md:text-6xl tracking-tight" style={{ color }}>
+          {topic.name}
+        </h1>
+        <p className="mt-5 text-lg text-neutral-400 max-w-2xl">{topic.text}</p>
+        {help.length > 0 && (
+          <div className="mt-8 flex flex-wrap gap-3">
+            {help.map((t) => (
+              <Link key={t.id} to={`/tools/${t.id}`} className="rounded-xl bg-neutral-900 border border-neutral-700 px-5 py-3 hover:border-neutral-400 transition">
+                {t.name}
+              </Link>
+            ))}
+          </div>
+        )}
+        <div className="mt-12 grid md:grid-cols-2 xl:grid-cols-3 gap-7">
+          {list.map((post) => (
+            <PostCard key={post.slug} post={post} />
+          ))}
+        </div>
       </div>
     </>
   )

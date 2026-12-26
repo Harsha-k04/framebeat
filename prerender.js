@@ -42,9 +42,14 @@ export default function prerender() {
       const blog = articles().map(
         ({ meta }) => `  <url><loc>https://www.framebeatlabs.com/blog/${meta.slug}</loc><lastmod>${meta.updated ?? meta.date}</lastmod></url>\n`
       )
+      // A topic gets its own page as soon as it has an article.
+      const used = new Set(articles().map(({ meta }) => meta.category))
+      const topicPages = [...fs.readFileSync(path.join(root, "src/lib/blog.js"), "utf8").matchAll(/^ {2}\["([a-z-]+)", "([^"]+)", "/gm)]
+        .filter(([, , name]) => used.has(name))
+        .map(([, id]) => `  <url><loc>https://www.framebeatlabs.com/blog/topic/${id}</loc></url>\n`)
       const sitemap = fs
         .readFileSync(path.join(root, "public/sitemap.xml"), "utf8")
-        .replace("</urlset>", () => `${blog.join("")}</urlset>`)
+        .replace("</urlset>", () => `${blog.join("")}${topicPages.join("")}</urlset>`)
       fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap)
       const routes = [...sitemap.matchAll(/<loc>https:\/\/www\.framebeatlabs\.com(.*?)<\/loc>/g)].map((m) => m[1])
       for (const route of routes) {

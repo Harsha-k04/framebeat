@@ -167,7 +167,7 @@ export default function Home() {
         {/* TOOLS AND BLOG */}
         <section className="px-6 md:px-20 py-24 border-t border-neutral-900">
           <div className="max-w-7xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">Free tools for creators</h2>
+            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">Free tools</h2>
             <p className="mt-5 text-lg text-neutral-400">Try them now. No sign up.</p>
             <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {["ai-video-prompt-generator", "youtube-monetization-checker", "hook-generator", "beat-maker"].map((id) => {

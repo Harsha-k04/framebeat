@@ -437,6 +437,50 @@ export default function ServiceMotion({ scene }) {
 }
 
 const small = {
+  sports: (
+    <>
+      <path d="M7 3h10v6a5 5 0 0 1-10 0zM12 14v4M8 21h8M9 18h6" />
+      <path d="M7 5H3c0 4 1.5 6 4.5 6M17 5h4c0 4-1.5 6-4.5 6" />
+      <circle className="x1 fl" cx="12" cy="8" r="1.8" />
+    </>
+  ),
+  health: (
+    <>
+      <path d="M12 20S3 14.5 3 8.700A4.7 4.7 0 0 1 12 6.500a4.7 4.7 0 0 1 9 2.200C21 14.5 12 20 12 20z" />
+      <path d="M6 12h3l1.5-3 3 5.5 1.5-2.500h3" />
+    </>
+  ),
+  money: (
+    <>
+      <path d="M3 20h18" />
+      <rect className="y1 fl" x="4" y="13" width="4" height="5" rx="1" />
+      <rect className="y2 fl" x="10" y="9" width="4" height="9" rx="1" />
+      <rect className="y3 fl" x="16" y="4" width="4" height="14" rx="1" />
+    </>
+  ),
+  film: (
+    <>
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M6 5v14M18 5v14M2 10h4M2 14h4M18 10h4M18 14h4" />
+      <path className="x1 fl" d="M10 9l5 3-5 3z" />
+    </>
+  ),
+  games: (
+    <>
+      <path d="M7 7h10a5 5 0 0 1 5 5.500c0 3-1 5.5-3 5.5-1.8 0-2.5-3-4-3H9c-1.5 0-2.2 3-4 3-2 0-3-2.5-3-5.500A5 5 0 0 1 7 7z" />
+      <path d="M8 9.500v4M6 11.500h4" />
+      <circle className="x1 fl" cx="15" cy="12.5" r="1.2" />
+      <circle className="x2 fl" cx="18" cy="10.5" r="1.2" />
+    </>
+  ),
+  good: (
+    <>
+      <circle className="x1 fl" cx="12" cy="6" r="2.6" />
+      <circle className="x2 fl" cx="5" cy="9" r="2" />
+      <circle className="x3 fl" cx="19" cy="9" r="2" />
+      <path d="M7 20v-4a5 5 0 0 1 10 0v4M2 19v-2a3 3 0 0 1 3-3M22 19v-2a3 3 0 0 0-3-3" />
+    </>
+  ),
   brand: (
     <>
       <path className="rk" d="M3 9l17-4M3 9l17 0" />

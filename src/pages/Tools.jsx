@@ -7,13 +7,13 @@ export default function Tools() {
   return (
     <>
       <SEO
-        title="13 Free Tools for YouTube & Instagram Creators | Framebeat Labs"
-        description="Free AI video prompt generator, hook generator, YouTube title and monetization checker, thumbnail tester, teleprompter, content calendar and more."
+        title={`${tools.length} Free Online Tools for Creators, Sports & Money | Framebeat`}
+        description="Free AI video prompt generator, YouTube checkers, net run rate and fixture tools, compound interest, loan EMI and running pace calculators."
         path="/tools"
         crumbs={[["Free Tools", "/tools"]]}
       />
       <div className="max-w-7xl mx-auto px-6 pt-32 pb-24">
-        <h1 className="text-4xl md:text-6xl tracking-tight">Free tools for creators</h1>
+        <h1 className="text-4xl md:text-6xl tracking-tight">Free online tools</h1>
         <p className="mt-5 text-lg text-neutral-400 max-w-2xl">
           They work in your browser. No sign up, and your files never leave your device.
         </p>
