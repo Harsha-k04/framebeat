@@ -31,7 +31,7 @@ export default function Privacy() {
             the <a href="/open-source">open-source software</a> we use.
           </p>
           <p>
-            When you search for a free photo, your browser sends the search words to the photo library Openverse. Openverse
+            When you search for a free photo, your browser sends the search words to the photo library Wikimedia Commons. It
             receives your IP address too.
           </p>
           <h2>Visitor statistics</h2>

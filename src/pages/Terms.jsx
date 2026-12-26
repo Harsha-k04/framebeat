@@ -62,8 +62,8 @@ export default function Terms() {
           </p>
           <h2>Free photos</h2>
           <p>
-            The photo search shows photos that Openverse lists as public domain. We don&apos;t check them. Make sure yourself that
-            you may use a photo, above all when it shows a person, a brand or a work of art.
+            The photo search shows photos that Wikimedia Commons lists as free for any use (CC0). We don&apos;t check them. Make sure
+            yourself that you may use a photo, above all when it shows a person, a brand or a work of art.
           </p>
           <h2>Articles and calculators are not advice</h2>
           <p>

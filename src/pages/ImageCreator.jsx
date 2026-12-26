@@ -284,7 +284,7 @@ export default function ImageCreator() {
         <h3>Is this an AI image generator?</h3>
         <p>No. It uses real photos and your own text. So there are no strange hands or wrong letters, and no daily credits.</p>
         <h3>Do you save my picture?</h3>
-        <p>No. The picture is made on your device. Only the words of a photo search are sent, to the free photo library Openverse.</p>
+        <p>No. The picture is made on your device. Only the words of a photo search are sent, to the free photo library Wikimedia Commons.</p>
         <h3>How do I turn it into a video?</h3>
         <p>
           Download two or three pictures and add them to our <a href="/tools/photo-to-video-maker">photo to video maker</a>.

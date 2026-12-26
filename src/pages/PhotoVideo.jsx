@@ -284,11 +284,11 @@ export default function PhotoVideo({ story = false }) {
               {photos.length ? "Find new photos" : "Find photos for my story"}
             </button>
             <p className="mt-3 text-sm text-neutral-400">
-              Free public domain photos, found using{" "}
-              <a className="underline" href="https://openverse.org" target="_blank" rel="noreferrer">
-                Openverse
+              Free photos from{" "}
+              <a className="underline" href="https://commons.wikimedia.org" target="_blank" rel="noreferrer">
+                Wikimedia Commons
               </a>
-              , which does not endorse this tool.
+              , marked as free for any use.
             </p>
           </div>
         )}
@@ -598,7 +598,7 @@ function StoryHelp() {
         the photos.
       </p>
       <h3>Is my story sent to you?</h3>
-      <p>No. The voice and video are made on your device. Only the search words go to the free photo library Openverse.</p>
+      <p>No. The voice and video are made on your device. Only the search words go to the free photo library Wikimedia Commons.</p>
     </div>
   )
 }

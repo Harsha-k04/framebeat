@@ -76,11 +76,11 @@ export default function PhotoFinder({ start = "", pick, close }) {
         </div>
       )}
       <p className="mt-3 text-sm text-neutral-400">
-        Free public domain photos, found using{" "}
-        <a className="underline" href="https://openverse.org" target="_blank" rel="noreferrer">
-          Openverse
+        Free photos from{" "}
+        <a className="underline" href="https://commons.wikimedia.org" target="_blank" rel="noreferrer">
+          Wikimedia Commons
         </a>
-        . Openverse does not endorse this tool. Don&apos;t suggest that a person or brand in a photo supports you.
+        , marked as free for any use. Don&apos;t suggest that a person or brand in a photo supports you.
       </p>
     </div>
   )

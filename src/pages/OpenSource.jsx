@@ -11,7 +11,7 @@ const parts = [
   ["Reads Chinese signs", "pinyin-pro", "https://github.com/zh-lx/pinyin-pro", "MIT", "https://github.com/zh-lx/pinyin-pro/blob/main/LICENSE"],
   ["Writes the video file", "Mediabunny by Vanilagy", "https://github.com/Vanilagy/mediabunny", "MPL 2.0", "https://www.mozilla.org/MPL/2.0/"],
   ["Writes the sound in some browsers", "AAC encoder of FFmpeg, in Mediabunny", "https://github.com/Vanilagy/mediabunny/tree/main/packages/aac-encoder", "LGPL 2.1", "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html"],
-  ["Finds public domain photos", "Openverse by WordPress", "https://openverse.org", "Terms", "https://docs.openverse.org/terms_of_service.html"],
+  ["Free photos", "Wikimedia Commons", "https://commons.wikimedia.org", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/"],
   ["Turns text into sounds", "eSpeak NG", "https://github.com/espeak-ng/espeak-ng", "GPL 3.0", "https://www.gnu.org/licenses/gpl-3.0.html"],
 ]
 

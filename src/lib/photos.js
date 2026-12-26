@@ -1,23 +1,41 @@
-// Free photos in the public domain, found with Openverse. No key is needed:
-// each visitor's browser asks Openverse itself.
-const API = "https://api.openverse.org/v1/images/"
+// Free photos (CC0) from Wikimedia Commons. No key is needed: each visitor's
+// browser asks Commons itself.
 const kept = {}
+const adult = /\b(nud|naked|sex|porn|erotic|penis|vagina|breast|nipple|genital|corpse|gore)/i
 
 export async function findPhotos(words) {
-  const q = words.trim().toLowerCase().slice(0, 100)
-  if (!q) return []
+  const q = words.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, " ").trim().slice(0, 100)
+  if (!q || adult.test(q)) return []
   if (kept[q]) return kept[q]
-  const r = await fetch(
-    `${API}?page_size=20&license=cc0,pdm&category=photograph&source=stocksnap,rawpixel,nappy,wordpress&q=${encodeURIComponent(q)}`
-  )
+  const search = `${q} filemime:image/jpeg filew:>1300 haswbstatement:P275=Q6938433 -painting -map -drawing -nude -naked -sex -erotic`
+  const ask = new URLSearchParams({
+    action: "query",
+    format: "json",
+    formatversion: 2,
+    origin: "*",
+    generator: "search",
+    gsrnamespace: 6,
+    gsrlimit: 20,
+    gsrsearch: search,
+    prop: "imageinfo",
+    iiprop: "url",
+    iiurlwidth: 1280,
+  })
+  const r = await fetch(`https://commons.wikimedia.org/w/api.php?${ask}`)
   if (r.status === 429) throw new Error("busy")
   if (!r.ok) throw new Error("search")
-  const { results } = await r.json()
-  return (kept[q] = results.map((p) => ({ id: p.id, title: p.title ?? "", small: `${API}${p.id}/thumb/` })))
+  const { query } = await r.json()
+  return (kept[q] = (query?.pages ?? [])
+    .filter((p) => p.imageinfo?.[0].thumburl && !adult.test(p.title))
+    .sort((a, b) => a.index - b.index)
+    .map((p) => {
+      const big = p.imageinfo[0].thumburl
+      return { id: p.pageid, title: p.title.replace(/^File:|\.\w+$/g, ""), big, small: big.replace("/1280px-", "/330px-") }
+    }))
 }
 
 export async function getPhoto(photo) {
-  const r = await fetch(`${API}${photo.id}/thumb/?full_size=true&compressed=true`)
+  const r = await fetch(photo.big)
   if (!r.ok) throw new Error("photo")
   return r.blob()
 }
