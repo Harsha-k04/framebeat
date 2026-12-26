@@ -128,9 +128,13 @@ export default function PhotoVideo({ story = false }) {
     const fresh = []
     let plain = 0
     let busyLine = false
+    const wanted = scenes.map((text, i) => (terms.length ? terms[i % terms.length] : photoWords(text)))
+    setState({ step: "finding", done: 0, of: scenes.length })
+    // Three searches at a time. The results are kept for the loop below.
+    for (let i = 0; i < wanted.length; i += 3) await Promise.all(wanted.slice(i, i + 3).map((q) => findPhotos(q).catch(() => {})))
     for (const [i, text] of scenes.entries()) {
       setState({ step: "finding", done: i, of: scenes.length })
-      let term = terms.length ? terms[i % terms.length] : photoWords(text)
+      let term = wanted[i]
       let blob
       // Two words can be too special, so each one is tried alone as well.
       for (const q of new Set([term, ...(terms.length ? [] : term.split(" ").reverse())])) {
@@ -140,16 +144,22 @@ export default function PhotoVideo({ story = false }) {
           if (found) {
             used.add(found.id)
             term = q
-            blob = await getPhoto(found)
+            // All photos load at the same time, while the next scene is searched.
+            blob = getPhoto(found).catch(() => null)
           }
         } catch (e) {
           busyLine ||= e.message === "busy"
         }
       }
       if (stop.current) return setState({ step: "idle" })
-      if (!blob) plain++
-      fresh.push(await card(blob ?? (await plainPhoto(i)), "", text, term))
+      fresh.push({ blob, text, term })
     }
+    for (const [i, { blob, text, term }] of fresh.entries()) {
+      const photo = await blob
+      if (!photo) plain++
+      fresh[i] = await card(photo ?? (await plainPhoto(i)), "", text, term)
+    }
+    if (stop.current) return setState({ step: "idle" })
     setPhotos((old) => {
       old.forEach((p) => URL.revokeObjectURL(p.url))
       return fresh
