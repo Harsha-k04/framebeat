@@ -138,7 +138,12 @@ const apps = [
       "Build bridges, raise shield walls, drop decoys",
       "Outfits and emotes to earn, no paid weapon advantages",
     ],
-    stores: [],
+    stores: [
+      {
+        label: "Get it on Xiaomi GetApps",
+        url: "https://global.app.mi.com/details?id=com.lastlight.stormbreak",
+      },
+    ],
     download: {
       url: "https://github.com/Harsha-k04/framebeat/releases/download/games/Stormbreak-1.0.4.apk",
       details: "Version 1.0.4, 4.5 MB, Android 8 or newer",
