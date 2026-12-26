@@ -1,48 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
->
-  <url>
-    <loc>https://www.framebeatlabs.com/</loc>
-  </url>
-
-  <url>
-    <loc>https://www.framebeatlabs.com/services</loc>
-  </url>
-
-  <url>
-    <loc>https://www.framebeatlabs.com/services/ai-video-production</loc>
-  </url>
-
-  <url>
-    <loc>https://www.framebeatlabs.com/services/influencer-marketing</loc>
-  </url>
-
-  <url>
-    <loc>https://www.framebeatlabs.com/services/content-creation</loc>
-  </url>
-
-  <url>
-    <loc>https://www.framebeatlabs.com/services/youtube-management</loc>
-  </url>
-
-  <url>
-    <loc>https://www.framebeatlabs.com/services/social-media-management</loc>
-  </url>
-
-  <url>
-    <loc>https://www.framebeatlabs.com/services/brand-video-production</loc>
-  </url>
-
-  <url>
-    <loc>https://www.framebeatlabs.com/services/podcast-production</loc>
-  </url>
-
-  <url>
-    <loc>https://www.framebeatlabs.com/services/ai-music-audio</loc>
-  </url>
-
-  <url>
-    <loc>https://www.framebeatlabs.com/apps</loc>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.framebeatlabs.com/</loc></url>
+  <url><loc>https://www.framebeatlabs.com/about</loc></url>
+  <url><loc>https://www.framebeatlabs.com/services</loc></url>
+  <url><loc>https://www.framebeatlabs.com/services/ai-video-production</loc></url>
+  <url><loc>https://www.framebeatlabs.com/services/influencer-marketing</loc></url>
+  <url><loc>https://www.framebeatlabs.com/services/content-creation</loc></url>
+  <url><loc>https://www.framebeatlabs.com/services/youtube-management</loc></url>
+  <url><loc>https://www.framebeatlabs.com/services/social-media-management</loc></url>
+  <url><loc>https://www.framebeatlabs.com/services/brand-video-production</loc></url>
+  <url><loc>https://www.framebeatlabs.com/services/podcast-production</loc></url>
+  <url><loc>https://www.framebeatlabs.com/services/ai-music-audio</loc></url>
+  <url><loc>https://www.framebeatlabs.com/case-studies</loc></url>
+  <url><loc>https://www.framebeatlabs.com/apps</loc></url>
+  <url><loc>https://www.framebeatlabs.com/apps/ghost-hunter</loc></url>
+  <url><loc>https://www.framebeatlabs.com/apps/stormbreak</loc></url>
+  <url><loc>https://www.framebeatlabs.com/apps/neon-salvagers</loc></url>
+  <url><loc>https://www.framebeatlabs.com/blog</loc></url>
+  <url><loc>https://www.framebeatlabs.com/blog/grow-youtube-channel-2026</loc></url>
+  <url><loc>https://www.framebeatlabs.com/blog/ai-video-production-vs-traditional</loc></url>
+  <url><loc>https://www.framebeatlabs.com/blog/short-form-content-social-media</loc></url>
+  <url><loc>https://www.framebeatlabs.com/careers</loc></url>
+  <url><loc>https://www.framebeatlabs.com/contact</loc></url>
 </urlset>

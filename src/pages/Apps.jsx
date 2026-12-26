@@ -89,7 +89,7 @@ function NeonArt() {
 }
 
 // To add an app, add an entry here. To add a store button, add to `stores`.
-const apps = [
+export const apps = [
   {
     id: "ghost-hunter",
     name: "Ghost Hunter: The Last Survivor",
@@ -187,7 +187,9 @@ function AutoVideo({ id, title, children }) {
   const frame = useRef(null)
   const [loaded, setLoaded] = useState(false)
   const [autoplay] = useState(
-    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    () =>
+      typeof window !== "undefined" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   )
 
   useEffect(() => {
@@ -242,8 +244,9 @@ function AutoVideo({ id, title, children }) {
   )
 }
 
-function AppShowcase({ app, flip }) {
+export function AppShowcase({ app, flip, page }) {
   const { Art } = app
+  const Name = page ? "h1" : "h2"
 
   return (
     <section
@@ -283,9 +286,13 @@ function AppShowcase({ app, flip }) {
               height="144"
               className="h-16 w-16 shrink-0 rounded-2xl border border-neutral-800 md:h-24 md:w-24"
             />
-            <h2 className="min-w-0 text-3xl md:text-5xl leading-tight">
-              {app.name}
-            </h2>
+            <Name className="min-w-0 text-3xl md:text-5xl leading-tight">
+              {page ? (
+                app.name
+              ) : (
+                <Link to={`/apps/${app.id}`}>{app.name}</Link>
+              )}
+            </Name>
           </div>
 
           <p className="mt-5 text-lg text-neutral-400">{app.description}</p>
@@ -352,8 +359,8 @@ export default function Apps() {
       <SEO
         title="Apps & Games | Framebeat Labs"
         description="Android games by Framebeat Labs & Media LLP: Ghost Hunter: The Last Survivor, Last Light: Stormbreak and Neon Salvagers."
-        keywords="Framebeat Labs apps, Ghost Hunter The Last Survivor, Last Light Stormbreak, Neon Salvagers, Android horror game, Android survival game"
-        url="https://www.framebeatlabs.com/apps"
+        path="/apps"
+        crumbs={[["Apps & Games", "/apps"]]}
       />
 
       <div className="bg-black text-white min-h-screen overflow-hidden">
@@ -379,6 +386,15 @@ export default function Apps() {
           <AppShowcase key={app.id} app={app} flip={index % 2 === 1} />
         ))}
 
+        <AppHelp />
+      </div>
+    </>
+  )
+}
+
+export function AppHelp() {
+  return (
+    <>
         <section
           id="install"
           className="max-w-7xl mx-auto px-6 py-20 border-t border-neutral-900 scroll-mt-20"
@@ -414,7 +430,6 @@ export default function Apps() {
             .
           </p>
         </section>
-      </div>
     </>
   )
 }

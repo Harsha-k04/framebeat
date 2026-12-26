@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import { service } from "../../lib/company"
 
 const offerings = [
   "Custom AI-generated background music",
@@ -52,10 +53,17 @@ export default function AIMusicAudioProduction() {
   return (
     <>
       <SEO
-        title="AI Music & Audio Production Agency | Framebeat Labs"
+        title="AI Music & Audio Production in Kerala, India | Framebeat Labs"
         description="Framebeat Labs provides AI-powered music and audio production services including sound design, audio branding, jingles, podcast audio, and cinematic soundtracks."
-        keywords="AI music production, AI audio production, audio branding, sound design services, AI generated music"
-        url="https://www.framebeatlabs.com/services/ai-music-audio"
+        path="/services/ai-music-audio"
+        crumbs={[["Services", "/services"], ["AI Music & Audio Production", "/services/ai-music-audio"]]}
+        schema={[
+          service(
+            "AI Music & Audio Production",
+            "Framebeat Labs provides AI-powered music and audio production services including sound design, audio branding, jingles, podcast audio, and cinematic soundtracks.",
+            "/services/ai-music-audio"
+          ),
+        ]}
       />
 
       <div className="bg-black text-white min-h-screen overflow-hidden">

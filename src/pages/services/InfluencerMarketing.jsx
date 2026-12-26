@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import { service } from "../../lib/company"
 
 const services = [
   "Influencer Discovery & Vetting",
@@ -59,10 +60,17 @@ export default function InfluencerMarketing() {
   return (
     <>
       <SEO
-        title="Influencer Marketing Agency | Framebeat Labs"
+        title="Influencer Marketing in Kerala, India | Framebeat Labs"
         description="Framebeat Labs helps brands grow through influencer marketing campaigns, creator collaborations, social media partnerships, and platform-native content strategies."
-        keywords="influencer marketing agency, creator marketing agency, influencer campaigns, influencer marketing india, social media creators"
-        url="https://www.framebeatlabs.com/services/influencer-marketing"
+        path="/services/influencer-marketing"
+        crumbs={[["Services", "/services"], ["Influencer Marketing", "/services/influencer-marketing"]]}
+        schema={[
+          service(
+            "Influencer Marketing",
+            "Framebeat Labs helps brands grow through influencer marketing campaigns, creator collaborations, social media partnerships, and platform-native content strategies.",
+            "/services/influencer-marketing"
+          ),
+        ]}
       />
 
       <div className="bg-black text-white min-h-screen overflow-hidden">

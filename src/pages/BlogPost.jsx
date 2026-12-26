@@ -1,5 +1,6 @@
 import { useParams, Link } from "react-router-dom"
 import SEO from "../components/SEO"
+import { SITE } from "../lib/company"
 
 const blogPosts = {
   "grow-youtube-channel-2026": {
@@ -122,6 +123,7 @@ export default function BlogPost() {
   if (!post) {
     return (
       <div className="min-h-screen bg-black text-white flex items-center justify-center px-6">
+        <SEO title="Article not found" noindex />
         <div className="text-center">
           <h1 className="text-4xl font-semibold">Article Not Found</h1>
 
@@ -141,8 +143,24 @@ export default function BlogPost() {
       <SEO
         title={post.title}
         description={post.description}
-        keywords={`${post.category}, Framebeat Labs blog`}
-        url={`https://www.framebeatlabs.com/blog/${slug}`}
+        path={`/blog/${slug}`}
+        type="article"
+        crumbs={[
+          ["Blog", "/blog"],
+          [post.title, `/blog/${slug}`],
+        ]}
+        schema={[
+          {
+            "@type": "BlogPosting",
+            headline: post.title,
+            description: post.description,
+            datePublished: "2026-05",
+            image: `${SITE}/og-image.jpg`,
+            url: `${SITE}/blog/${slug}`,
+            author: { "@id": `${SITE}/#organization` },
+            publisher: { "@id": `${SITE}/#organization` },
+          },
+        ]}
       />
 
       <div className="bg-black text-white min-h-screen overflow-hidden">
@@ -183,18 +201,20 @@ export default function BlogPost() {
           <div className="rounded-[2rem] border border-neutral-800 bg-gradient-to-br from-neutral-900 to-neutral-950 p-8 md:p-14">
             <div className="prose prose-invert prose-neutral max-w-none prose-headings:text-white prose-p:text-neutral-300 prose-p:leading-relaxed prose-h2:mt-12 prose-h2:text-3xl prose-h2:font-semibold prose-h3:text-2xl">
               {post.content
-                .split("\n")
-                .filter(Boolean)
-                .map((line, index) => {
-                  if (line.startsWith("## ")) {
-                    return (
-                      <h2 key={index}>
-                        {line.replace("## ", "")}
-                      </h2>
-                    )
-                  }
+                .trim()
+                .split(/\n\s*\n/)
+                .map((block, index) => {
+                  const text = block.replace(/\s+/g, " ").trim()
 
-                  return <p key={index}>{line}</p>
+                  return text.startsWith("## ") ? (
+                    <h2 key={index} className="mt-12 mb-4 text-2xl md:text-3xl">
+                      {text.slice(3)}
+                    </h2>
+                  ) : (
+                    <p key={index} className="mt-4">
+                      {text}
+                    </p>
+                  )
                 })}
             </div>
           </div>

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import { service } from "../../lib/company"
 
 const services = [
   "Cinematic Brand Films",
@@ -50,10 +51,17 @@ export default function BrandVideoProduction() {
   return (
     <>
       <SEO
-        title="Brand Video Production Agency | Framebeat Labs"
+        title="Brand Video Production in Kerala, India | Framebeat Labs"
         description="Framebeat Labs creates cinematic brand videos, commercials, product films, and campaign visuals designed to strengthen brand identity and audience engagement."
-        keywords="brand video production, commercial video production, corporate video production, cinematic brand films, product videos"
-        url="https://www.framebeatlabs.com/services/brand-video-production"
+        path="/services/brand-video-production"
+        crumbs={[["Services", "/services"], ["Brand Video Production", "/services/brand-video-production"]]}
+        schema={[
+          service(
+            "Brand Video Production",
+            "Framebeat Labs creates cinematic brand videos, commercials, product films, and campaign visuals designed to strengthen brand identity and audience engagement.",
+            "/services/brand-video-production"
+          ),
+        ]}
       />
 
       <div className="bg-black text-white min-h-screen overflow-hidden">

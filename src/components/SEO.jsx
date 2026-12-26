@@ -1,49 +1,53 @@
 import { Helmet } from "react-helmet-async"
+import { SITE, organization } from "../lib/company"
 
+// Sets everything Google and social apps read about a page.
+// path:   the page address without the domain, for example "/apps"
+// crumbs: [[name, path], ...] from the home page down to this page
+// schema: extra schema.org objects that describe this page
 export default function SEO({
   title,
   description,
-  keywords,
-  url,
-  image = "https://www.framebeatlabs.com/og-image.jpg",
+  path = "/",
+  image = `${SITE}/og-image.jpg`,
   type = "website",
+  crumbs = [],
+  schema = [],
+  noindex = false,
 }) {
   const siteName = "Framebeat Labs"
-  const fullTitle = title.includes(siteName)
-    ? title
-    : `${title} | ${siteName}`
+  const fullTitle = title.includes("Framebeat") ? title : `${title} | ${siteName}`
+  const url = `${SITE}${path}`
 
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Framebeat Labs",
-    url: "https://www.framebeatlabs.com",
-    logo: "https://www.framebeatlabs.com/logo.png",
-    sameAs: [
-      "https://www.instagram.com/",
-      "https://www.linkedin.com/",
-      "https://www.youtube.com/",
-    ],
-    description,
+  const graph = [organization, ...schema]
+  if (crumbs.length) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: [["Home", "/"], ...crumbs].map(([name, to], i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name,
+        item: `${SITE}${to}`,
+      })),
+    })
+  }
+
+  if (noindex) {
+    return (
+      <Helmet>
+        <title>{fullTitle}</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
+    )
   }
 
   return (
-    <Helmet prioritizeSeoTags>
-      {/* Primary SEO */}
+    <Helmet>
       <title>{fullTitle}</title>
-
-      <meta name="title" content={fullTitle} />
       <meta name="description" content={description} />
-      <meta name="keywords" content={keywords} />
-
-      <meta name="robots" content="index, follow" />
-      <meta name="language" content="English" />
-      <meta name="author" content="Framebeat Labs" />
-
-      {/* Canonical */}
+      <meta name="robots" content="index, follow, max-image-preview:large" />
       <link rel="canonical" href={url} />
 
-      {/* Open Graph */}
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content={siteName} />
       <meta property="og:title" content={fullTitle} />
@@ -51,24 +55,13 @@ export default function SEO({
       <meta property="og:url" content={url} />
       <meta property="og:image" content={image} />
 
-      {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
 
-      {/* Theme */}
-      <meta name="theme-color" content="#000000" />
-
-      {/* Mobile */}
-      <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1"
-      />
-
-      {/* Schema Markup */}
       <script type="application/ld+json">
-        {JSON.stringify(schemaData)}
+        {JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}
       </script>
     </Helmet>
   )

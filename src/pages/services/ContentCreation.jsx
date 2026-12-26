@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import { service } from "../../lib/company"
 
 const services = [
   "Short-Form Video Content",
@@ -59,10 +60,17 @@ export default function ContentCreation() {
   return (
     <>
       <SEO
-        title="Content Creation Agency | Framebeat Labs"
+        title="Content Creation in Kerala, India | Framebeat Labs"
         description="Framebeat Labs creates short-form videos, branded content, reels, visual campaigns, and digital storytelling content designed for modern platforms and audience engagement."
-        keywords="content creation agency, short form video production, reels content creation, branded content agency, social media content"
-        url="https://www.framebeatlabs.com/services/content-creation"
+        path="/services/content-creation"
+        crumbs={[["Services", "/services"], ["Content Creation", "/services/content-creation"]]}
+        schema={[
+          service(
+            "Content Creation",
+            "Framebeat Labs creates short-form videos, branded content, reels, visual campaigns, and digital storytelling content designed for modern platforms and audience engagement.",
+            "/services/content-creation"
+          ),
+        ]}
       />
 
       <div className="bg-black text-white min-h-screen overflow-hidden">

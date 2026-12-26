@@ -5,18 +5,22 @@ import ReviewsCarousel from "../components/ReviewsCarousel"
 const services = [
   {
     title: "UGC Video Production",
+    link: "/services/content-creation",
     desc: "High-converting user generated content designed for paid ads, reels, and social growth.",
   },
   {
     title: "Influencer Marketing",
+    link: "/services/influencer-marketing",
     desc: "Creator collaborations and influencer campaigns that increase reach and brand trust.",
   },
   {
     title: "AI Video Production",
+    link: "/services/ai-video-production",
     desc: "AI-powered video workflows for scalable, fast, and modern content creation.",
   },
   {
     title: "YouTube Channel Management",
+    link: "/services/youtube-management",
     desc: "Content strategy, editing, thumbnails, SEO, and audience growth for creators and brands.",
   },
 ]
@@ -32,10 +36,9 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="Framebeat Labs | AI Video Production & Influencer Marketing Agency"
-        description="Framebeat Labs helps brands grow through AI video production, UGC content, influencer marketing, YouTube management, and short-form video strategies."
-        keywords="ugc video agency india, influencer marketing agency, ai video production, youtube channel management, short form video agency"
-        url="https://www.framebeatlabs.com/"
+        title="Framebeat Labs | AI Video & Influencer Marketing Agency, Kerala"
+        description="Framebeat Labs & Media LLP in Kozhikode, Kerala: AI video production, UGC, influencer marketing, YouTube management and our own Android games."
+        path="/"
       />
 
       <div className="bg-black text-white overflow-hidden">
@@ -169,10 +172,10 @@ export default function Home() {
                   </p>
 
                   <a
-                    href="/services"
+                    href={service.link}
                     className="inline-block mt-6 text-sm text-neutral-300 hover:text-white transition"
                   >
-                    Learn More →
+                    More about {service.title} →
                   </a>
                 </motion.div>
               ))}

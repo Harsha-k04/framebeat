@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import { service } from "../../lib/company"
 
 const services = [
   "Content Planning & Strategy",
@@ -59,10 +60,17 @@ export default function SocialMediaManagement() {
   return (
     <>
       <SEO
-        title="Social Media Management Agency | Framebeat Labs"
+        title="Social Media Management in Kerala, India | Framebeat Labs"
         description="Framebeat Labs helps brands grow through strategic social media management, reels content, short-form video strategy, audience engagement, and platform-focused growth."
-        keywords="social media management agency, instagram marketing agency, reels marketing, short form content strategy, social media growth"
-        url="https://www.framebeatlabs.com/services/social-media-management"
+        path="/services/social-media-management"
+        crumbs={[["Services", "/services"], ["Social Media Management", "/services/social-media-management"]]}
+        schema={[
+          service(
+            "Social Media Management",
+            "Framebeat Labs helps brands grow through strategic social media management, reels content, short-form video strategy, audience engagement, and platform-focused growth.",
+            "/services/social-media-management"
+          ),
+        ]}
       />
 
       <div className="bg-black text-white min-h-screen overflow-hidden">
