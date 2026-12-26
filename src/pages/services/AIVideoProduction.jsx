@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import ServiceExtra from "../../components/ServiceExtra"
 import ServiceMotion from "../../components/ServiceMotion"
 import { service } from "../../lib/company"
 
@@ -45,8 +46,8 @@ export default function AIVideoProduction() {
   return (
     <>
       <SEO
-        title="AI Video Production in Kerala, India | Framebeat Labs"
-        description="Framebeat Labs helps brands scale through AI video production, short-form content, AI-generated marketing videos, and cinematic visual storytelling."
+        title="AI Video Production Company in India | Framebeat Labs"
+        description="AI video production for brands: ads, Reels, explainers and AI presenters, from the first idea to the finished video. Try our free AI video prompt generator."
         path="/services/ai-video-production"
         crumbs={[["Services", "/services"], ["AI Video Production", "/services/ai-video-production"]]}
         schema={[
@@ -58,7 +59,7 @@ export default function AIVideoProduction() {
         ]}
       />
 
-      <div className="bg-black text-white min-h-screen overflow-hidden">
+      <div className="svc svc-ai min-h-screen overflow-hidden">
         {/* HERO */}
         <section className="relative max-w-7xl mx-auto px-6 pt-28 pb-24">
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-neutral-950 via-black to-neutral-900" />
@@ -113,6 +114,8 @@ export default function AIVideoProduction() {
 
           <ServiceMotion scene="ai" />
         </section>
+
+        <ServiceExtra scene="ai" />
 
         {/* WHO THIS IS FOR */}
         <section className="max-w-7xl mx-auto px-6 py-24 border-t border-neutral-900">

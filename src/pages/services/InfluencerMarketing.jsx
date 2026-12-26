@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import ServiceExtra from "../../components/ServiceExtra"
 import ServiceMotion from "../../components/ServiceMotion"
 import { service } from "../../lib/company"
 
@@ -61,8 +62,8 @@ export default function InfluencerMarketing() {
   return (
     <>
       <SEO
-        title="Influencer Marketing in Kerala, India | Framebeat Labs"
-        description="Framebeat Labs helps brands grow through influencer marketing campaigns, creator collaborations, social media partnerships, and platform-native content strategies."
+        title="Influencer Marketing Agency in Kerala, India | Framebeat Labs"
+        description="We find the right creators and run influencer campaigns for brands. Compare the price and engagement of two influencers with our free calculator."
         path="/services/influencer-marketing"
         crumbs={[["Services", "/services"], ["Influencer Marketing", "/services/influencer-marketing"]]}
         schema={[
@@ -74,7 +75,7 @@ export default function InfluencerMarketing() {
         ]}
       />
 
-      <div className="bg-black text-white min-h-screen overflow-hidden">
+      <div className="svc svc-influencer min-h-screen overflow-hidden">
         {/* HERO */}
         <section className="relative max-w-7xl mx-auto px-6 pt-28 pb-24">
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-neutral-950 via-black to-neutral-900" />
@@ -129,6 +130,8 @@ export default function InfluencerMarketing() {
 
           <ServiceMotion scene="influencer" />
         </section>
+
+        <ServiceExtra scene="influencer" />
 
         {/* INTRO */}
         <section className="max-w-7xl mx-auto px-6 py-24 border-t border-neutral-900">

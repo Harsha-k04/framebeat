@@ -357,7 +357,7 @@ export default function Apps() {
   return (
     <>
       <SEO
-        title="Apps & Games | Framebeat Labs"
+        title="Free Android Games: Horror, Survival, Roguelite | Framebeat Labs"
         description="Android games by Framebeat Labs & Media LLP: Ghost Hunter: The Last Survivor, Last Light: Stormbreak and Neon Salvagers."
         path="/apps"
         crumbs={[["Apps & Games", "/apps"]]}

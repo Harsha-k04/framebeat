@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Link, useLocation } from "react-router-dom"
 import logo from "../assets/logo.png"
+import LanguageMenu from "./LanguageMenu"
 
 const services = [
   {
@@ -66,12 +67,12 @@ export default function Navbar() {
             <img
               src={logo}
               alt="Framebeat Labs"
-              className="h-10 w-auto max-w-none transition duration-300 group-hover:opacity-90"
+              className="h-8 sm:h-10 w-auto max-w-none transition duration-300 group-hover:opacity-90"
             />
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden xl:flex items-center gap-5 xl:gap-8 text-sm whitespace-nowrap">
+          <div className="hidden xl:flex items-center gap-5 2xl:gap-7 text-sm whitespace-nowrap">
             <Link
               to="/"
               className="text-neutral-400 hover:text-white transition"
@@ -187,7 +188,8 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Button */}
+          {/* Language and Mobile Button */}
+          <LanguageMenu className="ml-auto mr-4 xl:ml-6 xl:mr-0 text-sm text-neutral-300" />
           <button
             onClick={() => setOpen(!open)}
             className="xl:hidden text-neutral-300"

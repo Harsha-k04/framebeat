@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import SEO from "../../components/SEO"
+import ServiceExtra from "../../components/ServiceExtra"
 import ServiceMotion from "../../components/ServiceMotion"
 import { service } from "../../lib/company"
 
@@ -52,8 +53,8 @@ export default function BrandVideoProduction() {
   return (
     <>
       <SEO
-        title="Brand Video Production in Kerala, India | Framebeat Labs"
-        description="Framebeat Labs creates cinematic brand videos, commercials, product films, and campaign visuals designed to strengthen brand identity and audience engagement."
+        title="Video Production Company in Kerala, India | Framebeat Labs"
+        description="Brand films, product videos, commercials and corporate videos for companies in Kerala, across India and abroad. Plan your shot list here for free."
         path="/services/brand-video-production"
         crumbs={[["Services", "/services"], ["Brand Video Production", "/services/brand-video-production"]]}
         schema={[
@@ -65,7 +66,7 @@ export default function BrandVideoProduction() {
         ]}
       />
 
-      <div className="bg-black text-white min-h-screen overflow-hidden">
+      <div className="svc svc-brand min-h-screen overflow-hidden">
         {/* HERO */}
         <section className="relative max-w-7xl mx-auto px-6 pt-28 pb-24">
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-neutral-950 via-black to-neutral-900" />
@@ -120,6 +121,8 @@ export default function BrandVideoProduction() {
 
           <ServiceMotion scene="brand" />
         </section>
+
+        <ServiceExtra scene="brand" />
 
         {/* INTRO */}
         <section className="max-w-7xl mx-auto px-6 py-24 border-t border-neutral-900">

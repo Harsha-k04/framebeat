@@ -74,7 +74,7 @@ export default function Services() {
   return (
     <>
       <SEO
-        title="Media, AI & Marketing Services | Framebeat Labs"
+        title="AI Video, UGC & Digital Marketing Services | Framebeat Labs"
         description="Explore Framebeat Labs services including AI video production, influencer marketing, social media management, YouTube growth, content creation, podcasts, and cinematic brand videos."
         path="/services"
         crumbs={[["Services", "/services"]]}

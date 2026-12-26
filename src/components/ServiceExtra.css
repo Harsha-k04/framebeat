@@ -1,0 +1,59 @@
+/* A colour theme for each service page. The page keeps its normal classes;
+   inside .svc they take the colours of the service. */
+.svc { --bg: #0b0b0b; --card: #171717; --line: #333; --text: #cfcfcf; --soft: #a3a3a3; --head: #fff; --a: #fff; --on: #0b0b0b; background: var(--bg); color: var(--text); }
+.svc-brand { --bg: #140c05; --card: #23170b; --line: #503617; --text: #ecdcc6; --soft: #c9b08e; --a: #f5b04c; }
+.svc-ai { --bg: #0e0a1f; --card: #1b1438; --line: #42337c; --text: #dcd4f5; --soft: #aea2d8; --a: #a78bfa; }
+.svc-influencer { --bg: #1b0715; --card: #2f1025; --line: #6a2350; --text: #f3d5e6; --soft: #d09bb9; --a: #f472b6; }
+.svc-social { --bg: #041622; --card: #0a2839; --line: #184d69; --text: #cfe8f5; --soft: #93bdd2; --a: #38bdf8; }
+.svc-podcast { --bg: #1a0b06; --card: #2e150d; --line: #64301e; --text: #f3dbd1; --soft: #cda596; --a: #fb7147; }
+.svc-content { --bg: #f4edff; --card: #fff; --line: #d8c7fb; --text: #43306b; --soft: #67558f; --head: #1e1138; --a: #6d3fd1; --on: #fff; }
+.svc-music { --bg: #06150d; --card: #0d2618; --line: #1d5434; --text: #cdeeda; --soft: #92c4a6; --a: #4ade80; }
+.svc-youtube { --bg: #170707; --card: #2a0f0f; --line: #672424; --text: #f3d8d8; --soft: #cf9f9f; --a: #ff5c5c; }
+
+.svc h1, .svc h2, .svc h3 { color: var(--head); }
+.svc p, .svc .text-neutral-300, .svc .text-neutral-400 { color: var(--text); }
+.svc h1 .text-neutral-300, .svc .text-neutral-500 { color: var(--a); }
+.svc .border-neutral-900, .svc .border-neutral-800, .svc .border-neutral-700 { border-color: var(--line); }
+.svc .bg-neutral-900, .svc .bg-gradient-to-br { background: var(--card); }
+.svc section > .bg-gradient-to-br { background: radial-gradient(80% 70% at 85% 0, color-mix(in srgb, var(--a) 26%, var(--bg)), var(--bg)); }
+.svc .blur-3xl { background: var(--a); opacity: 0.12; }
+.svc .bg-white { background: var(--a); color: var(--on); }
+.svc .bg-white:hover { background: color-mix(in srgb, var(--a) 82%, var(--head)); color: var(--on); }
+.svc .bg-white\/5 { background: color-mix(in srgb, var(--a) 16%, transparent); color: var(--a); }
+.svc a:hover { color: var(--head); }
+.svc a.bg-white:hover { color: var(--on); }
+.svc .sm p, .svc .sm h3 { color: inherit; }
+.svc .sm-note { color: var(--soft); }
+
+/* Something to try, and tips */
+.xt { max-width: 80rem; margin: 0 auto; padding: 5rem 1.5rem; }
+.xt-box { margin-top: 2.2rem; padding: clamp(1.2rem, 3.4vw, 2.6rem); border-radius: 1.8rem; border: 1px solid var(--line); background: var(--card); }
+.xt label { display: block; color: var(--text); font-size: 0.95rem; }
+.xt input[type="text"], .xt input[type="number"], .xt select { width: 100%; margin-top: 0.4rem; padding: 0.8rem 0.95rem; border-radius: 0.8rem; border: 1px solid var(--line); background: var(--bg); color: var(--head); font-size: 1.05rem; }
+.xt input::placeholder { color: var(--soft); }
+.xt-grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.xt-row { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+.xt-btn { padding: 0.75rem 1.25rem; border-radius: 0.8rem; background: var(--a); color: var(--on); font-weight: 600; }
+.xt-btn.dim { background: transparent; color: var(--head); border: 1px solid var(--line); }
+.xt-btn:focus-visible, .xt input:focus-visible, .xt select:focus-visible, .xt summary:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+.xt-out { margin-top: 1.6rem; }
+.xt-item { padding: 0.95rem 1.1rem; border-radius: 0.9rem; background: var(--bg); color: var(--head); }
+.xt-item small { display: block; margin-bottom: 0.2rem; color: var(--a); font-size: 0.85rem; }
+.xt-list { display: grid; gap: 0.7rem; }
+.xt-big { font-size: clamp(1.4rem, 3.6vw, 2.2rem); line-height: 1.3; font-weight: 600; color: var(--head); }
+.xt-tips { display: grid; gap: 1rem; margin-top: 2.2rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); align-items: start; }
+.xt details { border-radius: 1.1rem; border: 1px solid var(--line); background: var(--card); }
+.xt summary { cursor: pointer; padding: 1.15rem 1.3rem; color: var(--head); font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.xt summary::-webkit-details-marker { display: none; }
+.xt summary::after { content: "+"; color: var(--a); font-size: 1.3rem; line-height: 1.1; }
+.xt details[open] summary::after { content: "\2212"; }
+.xt details p { padding: 0 1.3rem 1.3rem; }
+.xt-cal { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(9.2rem, 1fr)); }
+.xt-check { display: flex !important; gap: 0.8rem; align-items: flex-start; padding: 0.55rem 0; cursor: pointer; }
+.xt-check input { margin-top: 0.25rem; width: 1.1rem; height: 1.1rem; accent-color: var(--a); }
+.xt-check input:checked + span { opacity: 0.55; text-decoration: line-through; }
+.xt a.more { color: var(--a); text-decoration: underline; text-underline-offset: 3px; }
+
+/* On its own tool page */
+.svc.xt-alone { border-radius: 1.8rem; border: 1px solid var(--line); }
+.svc.xt-alone .xt { padding: clamp(1.2rem, 3.4vw, 2.6rem); }

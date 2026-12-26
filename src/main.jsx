@@ -4,6 +4,8 @@ import { HelmetProvider } from "react-helmet-async"
 import { BrowserRouter } from "react-router-dom"
 import { AppRoutes } from "./App"
 import { loadText } from "./lib/blog"
+import { currentLanguage, prepareTranslation } from "./lib/language"
+import { startTracking } from "./lib/track"
 import "./index.css"
 
 const root = document.getElementById("root")
@@ -16,6 +18,9 @@ const app = (
     </HelmetProvider>
   </React.StrictMode>
 )
+
+prepareTranslation()
+startTracking(currentLanguage())
 
 // An article needs its text before the page starts.
 const article = location.pathname.match(/^\/blog\/([^/]+)/)

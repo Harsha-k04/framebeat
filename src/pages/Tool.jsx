@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import SEO from "../components/SEO"
+import { TryIt } from "../components/ServiceExtra"
 import ServiceMotion from "../components/ServiceMotion"
 import { SITE } from "../lib/company"
 import { tools } from "../lib/tools"
@@ -61,7 +62,7 @@ function Monetization() {
               <div className="meter mt-4">
                 <i style={{ width: `${done}%`, background: left.length ? "#ff6b6b" : "#4ade80" }} />
               </div>
-              <p className="mt-3">
+              <p className="mt-3" key={left.map(String).join()}>
                 {left.length
                   ? `Still needed: ${left.map(([have, need, what]) => `${num(need - have)} ${what}`).join(" and ")}.`
                   : "You reach these numbers. YouTube still checks your channel before it says yes."}
@@ -203,7 +204,7 @@ function ReelsSize() {
             </button>
           ))}
         </div>
-        <p className="mt-6" aria-live="polite">
+        <p className="mt-6" key={info ? `${info.w}${info.h}` : ""}>
           {info ? `${info.w} x ${info.h} pixels${info.s ? `, ${Math.round(info.s)} seconds` : ""}. ${advice}` : "The best size for Reels, Shorts and Stories is 1080 x 1920 pixels (9:16)."}
         </p>
         <p className="mt-4 text-neutral-400">
@@ -281,11 +282,11 @@ function Script() {
         ))}
         <span className="text-neutral-400">{speed} words a minute</span>
       </div>
-      <p className="mt-7 text-2xl text-white" aria-live="polite">
+      <p className="mt-7 text-2xl text-white" key={`${words}-${seconds}`}>
         {words} words, about {clock(seconds)}
       </p>
       {words > 0 && (
-        <p className="mt-2 text-neutral-400">
+        <p className="mt-2 text-neutral-400" key={fit}>
           {fit ? `Fits in a ${fit < 120 ? `${fit} second` : "3 minute"} video.` : "Longer than 3 minutes, so it is too long for a YouTube Short."}
         </p>
       )}
@@ -332,7 +333,7 @@ export default function Tool() {
     )
   }
 
-  const View = views[id]
+  const View = tool.tryIt ? TryIt : views[id]
   return (
     <>
       <SEO
@@ -361,7 +362,7 @@ export default function Tool() {
         </Link>
         <h1 className="mt-8 text-4xl md:text-5xl">{tool.name}</h1>
         <p className="mt-4 mb-10 text-lg text-neutral-400">{tool.short}</p>
-        <View key={id} />
+        <View key={id} scene={tool.scene} />
         <p className="mt-10">
           Read more:{" "}
           <Link to={tool.read[0]} className="underline text-white">

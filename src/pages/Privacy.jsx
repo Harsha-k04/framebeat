@@ -25,6 +25,18 @@ export default function Privacy() {
             Pictures, videos, scripts and numbers you put into our free tools stay on your own device. They are not sent
             to us.
           </p>
+          <h2>Visitor statistics</h2>
+          <p>
+            We use Google Analytics to count visits and see which pages and tools people use, from which country and on
+            which kind of device. Google Analytics uses cookies for this. In the European Economic Area, the United Kingdom
+            and Switzerland it works without cookies on our website. We never send your name, your email address or what you
+            type to Google Analytics.
+          </p>
+          <h2>Other languages</h2>
+          <p>
+            When you choose another language, the page opens through Google Translate. Google then handles the page
+            request under its own privacy policy.
+          </p>
           <h2>Ads and cookies</h2>
           <p>
             This website loads Google AdSense. Google and other ad companies may use cookies to show ads based on your
