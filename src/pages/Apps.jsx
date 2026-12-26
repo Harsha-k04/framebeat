@@ -99,6 +99,10 @@ const apps = [
         url: "https://global.app.mi.com/details?id=com.ghosthunter.lastsurvivor",
       },
     ],
+    download: {
+      url: "https://github.com/Harsha-k04/framebeat/releases/download/games/GhostHunter-0.9.5.apk",
+      details: "Version 0.9.5, 84 MB, Android 10 or newer",
+    },
     storeNote: "Coming soon to Google Play.",
     note: "Free, contains ads. Sign in with Google or play as a guest. Scary scenes, not for young children.",
     privacy: "/privacy.html",
@@ -110,8 +114,8 @@ const apps = [
     Art: StormArt,
     icon: stormIcon,
     video: "cP3KnY6NTAg",
-    status: "Coming soon",
-    live: false,
+    status: "Available now",
+    live: true,
     description:
       "Glide onto a chain of floating islands as a supernatural storm closes in. Bridges fall, new routes open, and only the last light is safe.",
     features: [
@@ -121,8 +125,13 @@ const apps = [
       "Outfits and emotes to earn, no paid weapon advantages",
     ],
     stores: [],
+    download: {
+      url: "https://github.com/Harsha-k04/framebeat/releases/download/games/Stormbreak-1.0.3.apk",
+      details: "Version 1.0.3, 4.5 MB, Android 8 or newer",
+    },
     storeNote: "Coming soon to Google Play.",
-    note: "For ages 13 and up.",
+    note: "Free, contains ads. For ages 13 and up.",
+    privacy: "https://sites.google.com/view/last-light-stormbreak-privacy",
   },
 ]
 
@@ -244,19 +253,32 @@ function AppShowcase({ app, flip }) {
           </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a
+              href={app.download.url}
+              className="px-8 py-4 bg-white text-black hover:text-black rounded-xl font-medium hover:bg-neutral-200 transition"
+            >
+              Download Now
+            </a>
             {app.stores.map((store) => (
               <a
                 key={store.url}
                 href={store.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-4 bg-white text-black hover:text-black rounded-xl font-medium hover:bg-neutral-200 transition"
+                className="px-8 py-4 border border-neutral-700 rounded-xl hover:border-neutral-400 transition"
               >
                 {store.label}
               </a>
             ))}
             <span className="text-neutral-300">{app.storeNote}</span>
           </div>
+
+          <p className="mt-4 text-neutral-400">
+            {app.download.details}.{" "}
+            <a href="#install" className="underline">
+              How to install
+            </a>
+          </p>
 
           <p className="mt-6 text-neutral-400">
             {app.note}
@@ -307,6 +329,27 @@ export default function Apps() {
         {apps.map((app, index) => (
           <AppShowcase key={app.id} app={app} flip={index % 2 === 1} />
         ))}
+
+        <section
+          id="install"
+          className="max-w-7xl mx-auto px-6 py-20 border-t border-neutral-900 scroll-mt-20"
+        >
+          <h2 className="text-3xl md:text-4xl">How to install from this website</h2>
+          <ol className="mt-6 max-w-3xl list-decimal space-y-3 pl-5 text-neutral-300">
+            <li>On your Android phone, tap Download Now and wait for the file.</li>
+            <li>
+              Open the file. If your phone asks, allow your browser to install
+              apps.
+            </li>
+            <li>Tap Install, then open the game.</li>
+          </ol>
+          <p className="mt-6 max-w-3xl text-neutral-400">
+            Only download our games from this page or an official app store.
+            Website versions do not update by themselves, so check here for new
+            versions. To move to the Google Play version later, uninstall this
+            one first. That removes progress saved on your phone.
+          </p>
+        </section>
 
         <section className="max-w-7xl mx-auto px-6 py-20 border-t border-neutral-900">
           <h2 className="text-3xl md:text-4xl">Need help with a game?</h2>
