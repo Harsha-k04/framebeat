@@ -10,6 +10,9 @@ const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" 
 const esc = (s) => s.replace(/&(?!#?\w+;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 const id = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "")
 
+// Links that pay us a commission. Google asks for rel="sponsored" on them.
+const paid = /^https:\/\/(fliki\.ai\/\?via=|try\.elevenlabs\.io\/|vidiq\.com\/framebeatlabs|i\.mtr\.cool\/)/
+
 const inline = (s) =>
   esc(s)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
@@ -17,7 +20,7 @@ const inline = (s) =>
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+|\/[^)\s]*)\)/g, (_, text, to) =>
       to.startsWith("/")
         ? `<a href="${to}">${text}</a>`
-        : `<a href="${to}" target="_blank" rel="noopener noreferrer">${text}</a>`
+        : `<a href="${to}" target="_blank" rel="${paid.test(to) ? "sponsored noopener" : "noopener noreferrer"}">${text}</a>`
     )
 
 // Headings, paragraphs, lists, tables, > tips, **bold**, *italic* and [links](address)

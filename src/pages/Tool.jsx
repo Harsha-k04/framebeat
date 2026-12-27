@@ -276,6 +276,7 @@ function Script() {
   }, [reading, seconds])
 
   return (
+    <>
     <div className="tool">
       <label>
         Your script
@@ -313,6 +314,41 @@ function Script() {
         </div>
       )}
     </div>
+    <div className="article mt-14">
+      <h2>How long does it take to say 500, 1,000 or 2,000 words?</h2>
+      <div className="table">
+        <table>
+          <thead>
+            <tr>
+              <th>Words</th>
+              {speeds.map(([name, s]) => (
+                <th key={s}>{name}, {s} a minute</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {[100, 250, 500, 800, 1000, 1200, 2000, 3000].map((n) => (
+              <tr key={n}>
+                <td>{n.toLocaleString("en-US")}</td>
+                {speeds.map(([, s]) => (
+                  <td key={s}>{clock(Math.round((n / s) * 60))}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h2>Words to minutes: how to work it out</h2>
+      <p>
+        Divide the number of words by your speed. 600 words at 150 words a minute take 4 minutes. To find your own speed, read a text
+        of 300 words aloud with a stopwatch. If it takes 2 minutes, you speak 150 words a minute.
+      </p>
+      <h3>What makes a speech longer than the number says?</h3>
+      <p>
+        Pauses, laughter, pictures and questions from the audience. For a speech in front of people, plan about 10% less text than fits.
+      </p>
+    </div>
+    </>
   )
 }
 
@@ -370,7 +406,7 @@ export default function Tool() {
             url: `${SITE}/tools/${id}`,
             applicationCategory: tool.group ? "UtilitiesApplication" : "MultimediaApplication",
             operatingSystem: "Any",
-            offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           },
         ]}
       />
