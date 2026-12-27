@@ -2,10 +2,14 @@ name: Daily blog
 
 # Every morning at about 6:37 Indian time. If an article in content/blog has
 # today's date, this saves a small note, and the website builds itself again
-# with the new article in it.
+# with the new article in it. GitHub sometimes skips a start, so there are
+# later tries; they do nothing if the day's articles are already out.
 on:
   schedule:
     - cron: "7 1 * * *"
+    - cron: "41 2 * * *"
+    - cron: "23 4 * * *"
+    - cron: "52 6 * * *"
   workflow_dispatch:
 
 permissions:
