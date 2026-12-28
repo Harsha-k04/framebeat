@@ -27,7 +27,7 @@ export default function AppPage() {
     <>
       <SEO
         title={`${app.name} – Free Android Game`}
-        description={`${app.name}: ${app.genre.toLowerCase()} game for Android by Framebeat Labs. ${app.features[0]}. Free download.`}
+        description={`${app.name}: ${app.genre.toLowerCase()} game for Android by Framebeat Labs. ${app.features[0]}. ${app.download ? "Free download" : "Coming soon"}.`}
         path={path}
         crumbs={[
           ["Apps & Games", "/apps"],
@@ -45,8 +45,10 @@ export default function AppPage() {
             operatingSystem: "Android",
             applicationCategory: "GameApplication",
             gamePlatform: "Android",
-            downloadUrl: app.download.url,
-            offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+            ...(app.download && {
+              downloadUrl: app.download.url,
+              offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+            }),
             author: { "@id": `${SITE}/#organization` },
             publisher: { "@id": `${SITE}/#organization` },
           },
@@ -61,7 +63,7 @@ export default function AppPage() {
         </div>
 
         <AppShowcase app={app} page />
-        <AppHelp />
+        <AppHelp install={Boolean(app.download)} />
 
         <section className="max-w-7xl mx-auto px-6 py-20 border-t border-neutral-900">
           <h2 className="text-3xl md:text-4xl">More games by Framebeat Labs</h2>
