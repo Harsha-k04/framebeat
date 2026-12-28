@@ -6,6 +6,7 @@ import ghostIcon from "../assets/ghost-hunter-icon.webp"
 import stormIcon from "../assets/stormbreak-icon.webp"
 import neonIcon from "../assets/neon-salvagers-icon.webp"
 import neonArt from "../assets/neon-salvagers-art.webp"
+import dhaariIcon from "../assets/ustad-dhaari-icon.svg"
 
 function GhostArt() {
   return (
@@ -88,8 +89,53 @@ function NeonArt() {
   )
 }
 
+function DhaariArt() {
+  return (
+    <svg viewBox="0 0 800 450" role="img" aria-label="Ustad Dhaari artwork: a tiger mechanic in front of tiger stripes" className="w-full rounded-3xl border border-neutral-800">
+      <defs>
+        <radialGradient id="ud-bg" cx="70%" cy="50%" r="80%">
+          <stop offset="0" stopColor="#f0922b" />
+          <stop offset="0.55" stopColor="#c4491f" />
+          <stop offset="1" stopColor="#4a1424" />
+        </radialGradient>
+        <clipPath id="ud-clip">
+          <circle cx="585" cy="225" r="150" />
+        </clipPath>
+      </defs>
+      <rect width="800" height="450" fill="url(#ud-bg)" />
+      <path d="M0 0 H120 L250 95Z M210 0 H300 L330 70Z M0 110 V170 L190 140Z M0 330 V400 L210 340Z M90 450 H200 L280 375Z M330 450 H410 L400 390Z M800 60 V0 H720Z M800 450 V380 L735 450Z" fill="#2a1016" />
+      <circle cx="585" cy="225" r="158" fill="#f6e7cf" />
+      <image href={dhaariIcon} x="435" y="75" width="300" height="300" clipPath="url(#ud-clip)" />
+      <text x="48" y="215" fill="#fff6e6" fontSize="66" fontWeight="800" fontFamily="sans-serif">USTAD</text>
+      <text x="48" y="285" fill="#fff6e6" fontSize="66" fontWeight="800" fontFamily="sans-serif">DHAARI</text>
+      <text x="50" y="325" fill="#fff6e6" fontSize="26" fontFamily="sans-serif">City of Legends</text>
+    </svg>
+  )
+}
+
 // To add an app, add an entry here. To add a store button, add to `stores`.
 export const apps = [
+  {
+    id: "ustad-dhaari",
+    name: "Ustad Dhaari: City of Legends",
+    genre: "3D action and racing",
+    Art: DhaariArt,
+    icon: dhaariIcon,
+    status: "Coming soon",
+    live: false,
+    description:
+      "Ustad Dhaari is a tiger mechanic who just wants to drink his tea in peace. When the Foreman's crew tries to take over his street, he and his son Tadka fight back.",
+    features: [
+      "Fight crowds and a giant rhino boss",
+      "Chase a runaway auto-rickshaw and race five rivals",
+      "Explore the city and find 15 hidden radio tapes",
+      "Hindi and English voices, with subtitles in both",
+    ],
+    stores: [],
+    storeNote: "Coming soon to Google Play, Xiaomi GetApps and PhonePe Appstore.",
+    note: "Free, contains ads. For ages 13 and up.",
+    privacy: "/ustad-dhaari-privacy.html",
+  },
   {
     id: "ghost-hunter",
     name: "Ghost Hunter: The Last Survivor",
@@ -314,12 +360,14 @@ export function AppShowcase({ app, flip, page }) {
           </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a
-              href={app.download.url}
-              className="px-8 py-4 bg-white text-black hover:text-black rounded-xl font-medium hover:bg-neutral-200 transition"
-            >
-              Download Now
-            </a>
+            {app.download && (
+              <a
+                href={app.download.url}
+                className="px-8 py-4 bg-white text-black hover:text-black rounded-xl font-medium hover:bg-neutral-200 transition"
+              >
+                Download Now
+              </a>
+            )}
             {app.stores.map((store) => (
               <a
                 key={store.url}
@@ -334,12 +382,14 @@ export function AppShowcase({ app, flip, page }) {
             <span className="text-neutral-300">{app.storeNote}</span>
           </div>
 
-          <p className="mt-4 text-neutral-400">
-            {app.download.details}.{" "}
-            <a href="#install" className="underline">
-              How to install
-            </a>
-          </p>
+          {app.download && (
+            <p className="mt-4 text-neutral-400">
+              {app.download.details}.{" "}
+              <a href="#install" className="underline">
+                How to install
+              </a>
+            </p>
+          )}
 
           <p className="mt-6 text-neutral-400">
             {app.note}
@@ -363,7 +413,7 @@ export default function Apps() {
     <>
       <SEO
         title="Free Android Games: Horror, Survival, Roguelite | Framebeat Labs"
-        description="Android games by Framebeat Labs & Media LLP: Ghost Hunter: The Last Survivor, Last Light: Stormbreak and Neon Salvagers."
+        description="Android games by Framebeat Labs & Media LLP: Ustad Dhaari: City of Legends, Ghost Hunter: The Last Survivor, Last Light: Stormbreak and Neon Salvagers."
         path="/apps"
         crumbs={[["Apps & Games", "/apps"]]}
       />
@@ -397,10 +447,10 @@ export default function Apps() {
   )
 }
 
-export function AppHelp() {
+export function AppHelp({ install = true }) {
   return (
     <>
-        <section
+        {install && <section
           id="install"
           className="max-w-7xl mx-auto px-6 py-20 border-t border-neutral-900 scroll-mt-20"
         >
@@ -419,7 +469,7 @@ export function AppHelp() {
             versions. To move to the Google Play version later, uninstall this
             one first. That removes progress saved on your phone.
           </p>
-        </section>
+        </section>}
 
         <section className="max-w-7xl mx-auto px-6 py-20 border-t border-neutral-900">
           <h2 className="text-3xl md:text-4xl">Need help with a game?</h2>
