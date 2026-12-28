@@ -122,6 +122,10 @@ export const apps = [
     Art: DhaariArt,
     icon: dhaariIcon,
     video: "kXF-24HCrQ8",
+    trailers: [
+      { label: "English", id: "kXF-24HCrQ8" },
+      { label: "Hindi", id: "4EVNuoKCCWw" },
+    ],
     status: "Coming soon",
     live: false,
     description:
@@ -298,6 +302,7 @@ function AutoVideo({ id, title, children }) {
 
 export function AppShowcase({ app, flip, page }) {
   const { Art } = app
+  const [video, setVideo] = useState(app.video)
   const Name = page ? "h1" : "h2"
 
   return (
@@ -307,12 +312,32 @@ export function AppShowcase({ app, flip, page }) {
     >
       <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className={`min-w-0 ${flip ? "lg:order-2" : ""}`}>
-          {app.video ? (
-            <AutoVideo id={app.video} title={`${app.name} trailer`}>
+          {video ? (
+            <AutoVideo key={video} id={video} title={`${app.name} trailer`}>
               <Art />
             </AutoVideo>
           ) : (
             <Art />
+          )}
+          {app.trailers && (
+            <div className="mt-4 flex items-center gap-3">
+              <span className="text-neutral-400">Trailer language</span>
+              {app.trailers.map((trailer) => (
+                <button
+                  key={trailer.id}
+                  type="button"
+                  aria-pressed={video === trailer.id}
+                  onClick={() => setVideo(trailer.id)}
+                  className={`px-4 py-2 rounded-xl border transition ${
+                    video === trailer.id
+                      ? "border-white bg-white text-black"
+                      : "border-neutral-700 text-neutral-300 hover:border-neutral-400"
+                  }`}
+                >
+                  {trailer.label}
+                </button>
+              ))}
+            </div>
           )}
         </div>
 
