@@ -138,8 +138,8 @@ export const apps = [
     ],
     stores: [],
     download: {
-      url: "https://github.com/Harsha-k04/framebeat/releases/download/games/UstadDhaari-1.0.0.apk",
-      details: "Version 1.0.0, 56 MB, Android 8 or newer",
+      url: "https://github.com/Harsha-k04/framebeat/releases/download/games/UstadDhaari-1.0.1.apk",
+      details: "Version 1.0.1, 56 MB, Android 8 or newer",
     },
     play: {
       url: "/play/ustad-dhaari",
