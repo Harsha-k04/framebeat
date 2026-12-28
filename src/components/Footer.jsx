@@ -18,6 +18,7 @@ const links = [
   {
     title: "Games",
     items: [
+      ["Ustad Dhaari", "/apps/ustad-dhaari"],
       ["Ghost Hunter", "/apps/ghost-hunter"],
       ["Last Light: Stormbreak", "/apps/stormbreak"],
       ["Neon Salvagers", "/apps/neon-salvagers"],
