@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/play/ustad-dhaari/">
+<link rel="canonical" href="https://framebeatlabs.com/apps/ustad-dhaari">
+<title>Play Ustad Dhaari: City of Legends in your browser | Framebeat Labs</title>
+<meta name="description" content="Play Ustad Dhaari: City of Legends free in your browser on iPhone, iPad or computer. Nothing to install.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ustad Dhaari">
+<meta name="theme-color" content="#2a1016">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#2a1016;color:#fff6e6;font:17px/1.5 system-ui,-apple-system,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;background:#2a1016}
+.cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#c4491f,#4a1424 70%,#2a1016)}
+.cover img{width:112px;height:112px;border-radius:24px}.cover h1{margin:0;font-size:28px;line-height:1.2}.cover p{margin:0;max-width:34em}
+#track{width:min(320px,70vw);height:10px;border-radius:5px;background:#2a1016;overflow:hidden}#bar{width:0;height:100%;background:#f0a92b}
+button,.link{font:600 18px/1 system-ui,-apple-system,sans-serif;padding:16px 28px;border:0;border-radius:12px;background:#fff6e6;color:#2a1016;text-decoration:none}
+#turn,#fail{display:none}#turn{z-index:3}#fail{z-index:4}
+@media (orientation:portrait) and (pointer:coarse){#turn{display:flex}}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="-1"></canvas>
+<div id="load" class="cover">
+  <img src="icon-180.png" alt="">
+  <h1>Ustad Dhaari: City of Legends</h1>
+  <div id="track" role="progressbar" aria-label="Loading the game" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div></div>
+  <p id="note">Loading the game. The first time takes longest, so good internet helps.</p>
+  <p id="home" hidden>For a bigger picture, tap Share in Safari, then Add to Home Screen, and open the game from there.</p>
+</div>
+<div id="turn" class="cover"><h1>Turn your phone sideways</h1><p>The game is played in landscape. If it does not turn, switch off the rotation lock.</p></div>
+<div id="fail" class="cover"><h1>The game could not start</h1><p id="why"></p><button type="button" onclick="location.reload()">Try again</button><a class="link" href="/apps/ustad-dhaari">Back to the website</a></div>
+<script>try{delete WebAssembly.promising;delete WebAssembly.Suspending}catch(e){}/* touch handling in this Unity version breaks with it; Unity runs fine without */</script>
+<script src="Build/69d2bea2708c831772e37d9fb27482c6.loader.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)},canvas=$("game"),unity=null,started=false;
+function fail(m){$("why").textContent=m;$("fail").style.display="flex"}
+var phone=matchMedia("(pointer:coarse)").matches,alone=navigator.standalone||matchMedia("(display-mode:standalone)").matches;
+if(phone&&!alone&&/iPhone|iPad|Macintosh/.test(navigator.userAgent))$("home").hidden=false;
+window.dhaariExit=function(){var go=function(){location.href="/apps/ustad-dhaari"};if(unity)unity.Quit().then(go,go);else go()};
+document.addEventListener("gesturestart",function(e){e.preventDefault()});
+document.addEventListener("contextmenu",function(e){e.preventDefault()});
+var parts=[["66769a6bd9d24acd69974987b0255f13.data.gz", 9437184], ["62fe866a5027363cf170170da26b2399.data.gz", 9437184], ["7d44c1f7602908b76c47f12e3282900d.data.gz", 9437184], ["235e3285e73de681eec8756a79e7d7c8.data.gz", 6809818]],total=35121370,got=0;
+function show(p){$("bar").style.width=100*p+"%";$("track").setAttribute("aria-valuenow",Math.round(100*p))}
+function part(p,tries){var n=0;return fetch("Build/"+p[0]).then(function(r){if(!r.ok)throw new Error(r.status+" "+p[0]);var rd=r.body.getReader(),a=[];return rd.read().then(function f(x){if(x.done){if(n!==p[1])throw new Error("short "+p[0]);return new Blob(a)}a.push(x.value);n+=x.value.length;got+=x.value.length;show(.7*got/total);return rd.read().then(f)})}).catch(function(e){got-=n;if(tries>0)return part(p,tries-1);throw e})}
+var config={arguments:[],dataUrl:"",cacheControl:function(){return "no-store"},frameworkUrl:"Build/9d6d2327c924fe819ab84d8403c6871b.framework.js.gz",codeUrl:"Build/01a3039e3e323cf9e743c652d799795e.wasm.gz",streamingAssetsUrl:"StreamingAssets",companyName:"Framebeat Labs",productName:"Ustad Dhaari",productVersion:"1.0.1",matchWebGLToCanvasSize:true,autoSyncPersistentDataPath:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,phone?1.5:1.5),showBanner:function(m,t){if(t==="error"&&!started)fail("This browser or device may not have enough memory. Close other tabs and try again.");console.log(t,m)}};
+if(!document.createElement("canvas").getContext("webgl2"))fail("This browser is too old for the game. Update it, or try Safari or Chrome.");
+else if(typeof createUnityInstance!=="function")fail("The game files did not load. Check your internet.");
+else Promise.all(parts.map(function(p){return part(p,2)})).then(function(b){config.dataUrl=URL.createObjectURL(new Blob(b));return createUnityInstance(canvas,config,function(p){show(.7+.3*p);if(p>=.9)$("note").textContent="Starting the game..."})}).then(function(u){URL.revokeObjectURL(config.dataUrl);unity=u;started=true;$("load").style.display="none";canvas.focus()}).catch(function(m){fail("Close other tabs, check your internet and try again.");console.error(m)});
+</script>
+</body>
+</html>
