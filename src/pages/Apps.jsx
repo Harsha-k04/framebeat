@@ -141,8 +141,13 @@ export const apps = [
       url: "https://github.com/Harsha-k04/framebeat/releases/download/games/UstadDhaari-1.0.0.apk",
       details: "Version 1.0.0, 56 MB, Android 8 or newer",
     },
+    play: {
+      url: "/play/ustad-dhaari",
+      details:
+        "On iPhone, iPad or computer, play in your browser with nothing to install. The first load is about 40 MB and can take a minute or two",
+    },
     storeNote: "Coming soon to Google Play, Xiaomi GetApps and PhonePe Appstore.",
-    note: "Free, contains ads. For ages 13 and up.",
+    note: "Free. The Android version contains ads. For ages 13 and up.",
     privacy: "/ustad-dhaari-privacy.html",
   },
   {
@@ -395,7 +400,15 @@ export function AppShowcase({ app, flip, page }) {
                 href={app.download.url}
                 className="px-8 py-4 bg-white text-black hover:text-black rounded-xl font-medium hover:bg-neutral-200 transition"
               >
-                Download Now
+                {app.play ? "Download for Android" : "Download Now"}
+              </a>
+            )}
+            {app.play && (
+              <a
+                href={app.play.url}
+                className="px-8 py-4 border border-neutral-700 rounded-xl hover:border-neutral-400 transition"
+              >
+                Play on iPhone or computer
               </a>
             )}
             {app.stores.map((store) => (
@@ -419,6 +432,10 @@ export function AppShowcase({ app, flip, page }) {
                 How to install
               </a>
             </p>
+          )}
+
+          {app.play && (
+            <p className="mt-4 text-neutral-400">{app.play.details}.</p>
           )}
 
           <p className="mt-6 text-neutral-400">
@@ -486,7 +503,7 @@ export function AppHelp({ install = true }) {
         >
           <h2 className="text-3xl md:text-4xl">How to install from this website</h2>
           <ol className="mt-6 max-w-3xl list-decimal space-y-3 pl-5 text-neutral-300">
-            <li>On your Android phone, tap Download Now and wait for the file.</li>
+            <li>On your Android phone, tap the download button and wait for the file.</li>
             <li>
               Open the file. If your phone asks, allow your browser to install
               apps.
