@@ -126,8 +126,8 @@ export const apps = [
       { label: "English", id: "kXF-24HCrQ8" },
       { label: "Hindi", id: "4EVNuoKCCWw" },
     ],
-    status: "Coming soon",
-    live: false,
+    status: "Available now",
+    live: true,
     description:
       "Ustad Dhaari is a tiger mechanic who just wants to drink his tea in peace. When the Foreman's crew tries to take over his street, he and his son Tadka fight back.",
     features: [
@@ -137,6 +137,10 @@ export const apps = [
       "Hindi and English voices, with subtitles in both",
     ],
     stores: [],
+    download: {
+      url: "https://github.com/Harsha-k04/framebeat/releases/download/games/UstadDhaari-1.0.0.apk",
+      details: "Version 1.0.0, 56 MB, Android 8 or newer",
+    },
     storeNote: "Coming soon to Google Play, Xiaomi GetApps and PhonePe Appstore.",
     note: "Free, contains ads. For ages 13 and up.",
     privacy: "/ustad-dhaari-privacy.html",
