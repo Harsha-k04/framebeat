@@ -169,7 +169,12 @@ export const apps = [
       "19 upgrades to mix each run",
       "Five kinds of bots and a giant boss",
     ],
-    stores: [],
+    stores: [
+      {
+        label: "Get it on Xiaomi GetApps",
+        url: "https://global.app.mi.com/details?id=com.framebeatlabs.neonsalvagers",
+      },
+    ],
     download: {
       url: "https://github.com/Harsha-k04/framebeat/releases/download/games/NeonSalvagers-0.1.2.apk",
       details: "Version 0.1.2, 60 MB, Android 7 or newer",
