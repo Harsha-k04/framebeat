@@ -75,8 +75,9 @@ export default function Privacy() {
           <h2>Our games</h2>
           <p>
             Our Android games have their own policies: <a href="/privacy.html">Ghost Hunter</a>,{" "}
-            <a href="/stormbreak-privacy.html">Last Light: Stormbreak</a> and{" "}
-            <a href="/neon-salvagers-privacy.html">Neon Salvagers</a>.
+            <a href="/stormbreak-privacy.html">Last Light: Stormbreak</a>,{" "}
+            <a href="/neon-salvagers-privacy.html">Neon Salvagers</a> and{" "}
+            <a href="/ustad-dhaari-privacy.html">Ustad Dhaari</a>.
           </p>
           <h2>Contact</h2>
           <p>
