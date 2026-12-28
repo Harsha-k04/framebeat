@@ -62,7 +62,7 @@ export default function AppPage() {
           </Link>
         </div>
 
-        <AppShowcase app={app} page />
+        <AppShowcase key={app.id} app={app} page />
         <AppHelp install={Boolean(app.download)} />
 
         <section className="max-w-7xl mx-auto px-6 py-20 border-t border-neutral-900">
