@@ -121,6 +121,7 @@ export const apps = [
     genre: "3D action and racing",
     Art: DhaariArt,
     icon: dhaariIcon,
+    video: "kXF-24HCrQ8",
     status: "Coming soon",
     live: false,
     description:
