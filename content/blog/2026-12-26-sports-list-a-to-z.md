@@ -1,7 +1,8 @@
 ---
-title: Sports List A to Z: 45 Sports, Team Sizes and How You Win
-description: A sports list from A to Z with players on each side and how to win, in one line per sport. Includes ball, racket, water and winter sports.
+title: List of Sports A-Z: 45 Sports With Players and How to Win
+description: All 45 sports from A to Z in one table: players on each side and how to win. Plus sports by letter, even the hard ones: Q, X and Z.
 category: Sports
+updated: 2026-12-30
 ---
 Here are **45 sports from A to Z**, with how many people play on each side and what you need to do to win. "Players" means the people on the field at the same time, without substitutes.
 
@@ -56,6 +57,22 @@ Here are **45 sports from A to Z**, with how many people play on each side and w
 | Weightlifting | 1 | Heaviest total of two lifts |
 
 Many sports also have shorter versions with smaller teams, such as basketball 3x3, rugby sevens and beach soccer with five players.
+
+## Sports by first letter
+
+Playing a word game or a quiz? Here are the letters with the most choice in our list.
+
+| Letter | Sports |
+|---|---|
+| A | American football, archery, athletics, Australian rules football |
+| B | Badminton, baseball, basketball, beach volleyball, boxing |
+| C | Cricket, curling, cycling |
+| F | Fencing, field hockey, figure skating, football, futsal |
+| P | Padel, pickleball, polo |
+| S | Sepak takraw, snooker, softball, squash, surfing, swimming |
+| T | Table tennis, tennis, triathlon |
+
+No common sport starts with X. For Q, there is quadball, the sport that used to be called quidditch. For Z, people often say zorbing, which means rolling downhill inside a big plastic ball. It is more a fun activity than a sport with a league.
 
 ## Sports grouped by type
 
