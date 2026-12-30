@@ -72,14 +72,8 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden xl:flex items-center gap-5 2xl:gap-7 text-sm whitespace-nowrap">
-            <Link
-              to="/"
-              className="text-neutral-400 hover:text-white transition"
-            >
-              Home
-            </Link>
-
+          <div className="hidden xl:flex items-center gap-5 text-sm whitespace-nowrap">
+            {/* The logo is the way home. */}
             <Link
               to="/about"
               className="text-neutral-400 hover:text-white transition"
@@ -150,6 +144,13 @@ export default function Navbar() {
               className="text-neutral-400 hover:text-white transition"
             >
               Apps
+            </Link>
+
+            <Link
+              to="/episovo"
+              className="text-neutral-400 hover:text-white transition"
+            >
+              Episovo
             </Link>
 
             <Link
@@ -276,6 +277,13 @@ export default function Navbar() {
                 className="block text-neutral-300 hover:text-white transition"
               >
                 Apps
+              </Link>
+
+              <Link
+                to="/episovo"
+                className="block text-neutral-300 hover:text-white transition"
+              >
+                Episovo: watch videos
               </Link>
 
               <Link
