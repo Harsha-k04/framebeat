@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
 import SEO from "./components/SEO"
 import { translated } from "./lib/language"
+import { own, writtenIn } from "./lib/blog-languages"
 
 import Home from "./pages/Home"
 import Services from "./pages/Services"
@@ -14,7 +15,7 @@ import Apps from "./pages/Apps"
 import AppPage from "./pages/AppPage"
 import Contact from "./pages/Contact"
 import Careers from "./pages/Careers"
-import Blog, { GermanBlog, Topic } from "./pages/Blog"
+import Blog, { GermanBlog, LanguageBlog, Topic } from "./pages/Blog"
 import BlogPost from "./pages/BlogPost"
 import Tools from "./pages/Tools"
 import Tool from "./pages/Tool"
@@ -44,7 +45,7 @@ export function AppRoutes() {
   }, [pathname, hash, action])
 
   useEffect(() => {
-    if (!translated()) document.documentElement.lang = pathname.startsWith("/de/") ? "de" : "en"
+    if (!translated()) document.documentElement.lang = writtenIn(pathname)
   }, [pathname])
 
   return (
@@ -67,6 +68,12 @@ export function AppRoutes() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/de/blog" element={<GermanBlog />} />
           <Route path="/de/blog/:slug" element={<BlogPost language="de" />} />
+          {Object.keys(own).map((code) => (
+            <Route key={code} path={`/${code}/blog`} element={<LanguageBlog key={code} language={code} />} />
+          ))}
+          {Object.keys(own).map((code) => (
+            <Route key={code} path={`/${code}/blog/:slug`} element={<BlogPost language={code} />} />
+          ))}
           <Route path="/blog/topic/:id" element={<Topic />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
 
