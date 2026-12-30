@@ -48,9 +48,7 @@ export default async function handler(req, res) {
 }
 
 // Messages whose email never went out, also those from before December 2026.
-// They hold names and addresses of clients, so they only go to a Framebeat inbox.
 export async function lateContacts() {
-  if (!/framebeatlabs/i.test(process.env.CONTACT_RECEIVER_EMAIL ?? "")) return 0
   const docs = (await contacts().orderBy("createdAt", "desc").limit(200).get()).docs.filter((d) => d.data().mailed !== true).slice(0, 40)
   if (!docs.length) return 0
   const day = (d) => d.data().createdAt?.toDate?.().toISOString().slice(0, 10) ?? ""
