@@ -1,5 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
+import { own } from "./src/lib/blog-languages.js"
 
 // The blog. Each article is one file: content/blog/YYYY-MM-DD-page-address.md
 // An article goes online on the date in its file name (Indian time), at the
@@ -8,7 +9,7 @@ const DIR = path.resolve("content/blog")
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date())
 
 const esc = (s) => s.replace(/&(?!#?\w+;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-const id = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "")
+const id = (s) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\u200c\u200d]+/gu, "-").replace(/^-|-$/g, "")
 
 // Links that pay us a commission. Google asks for rel="sponsored" on them.
 const paid = /^https:\/\/(fliki\.ai\/\?via=|try\.elevenlabs\.io\/|vidiq\.com\/framebeatlabs|i\.mtr\.cool\/)/
@@ -56,6 +57,8 @@ function read(file) {
   for (const key of ["title", "description", "category"]) {
     if (!meta[key]) throw new Error(`content/blog/${file}: "${key}:" is missing at the top`)
   }
+  const language = meta.language ?? "en"
+  if (!["en", "de"].includes(language) && !own[language]) throw new Error(`content/blog/${file}: unknown language "${language}"`)
   return {
     file,
     html: toHtml(body),
@@ -65,7 +68,7 @@ function read(file) {
       title: meta.title,
       description: meta.description,
       category: meta.category,
-      language: meta.language ?? "en",
+      language,
       updated: meta.updated,
       minutes: Math.max(1, Math.round(body.split(/\s+/).length / 200)),
     },
