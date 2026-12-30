@@ -1,6 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
+  "functions": {
+    "api/comments.js": { "includeFiles": "content/blog/**" },
+    "api/newsletter-send.js": { "includeFiles": "content/blog/**", "maxDuration": 60 }
+  },
+  "crons": [{ "path": "/api/newsletter-send", "schedule": "30 13 * * *" }],
   "headers": [
     {
       "source": "/play/:game/Build/:file(.*\\.data\\.gz)",
