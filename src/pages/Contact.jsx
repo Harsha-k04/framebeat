@@ -1,52 +1,7 @@
-import { useState } from "react"
 import SEO from "../components/SEO"
-import { track } from "../lib/track"
+import LeadForm from "../components/LeadForm"
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  })
-
-  const [loading, setLoading] = useState(false)
-  const [success, setSuccess] = useState(false)
-  const [error, setError] = useState("")
-
-  function handleChange(e) {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    })
-  }
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    setLoading(true)
-    setError("")
-    setSuccess(false)
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      })
-
-      if (!res.ok) {
-        throw new Error("Failed to send message")
-      }
-
-      setSuccess(true)
-      track("generate_lead", { method: "contact form" })
-      setFormData({ name: "", email: "", message: "" })
-    } catch (err) {
-      setError("Something went wrong. Please try again.")
-    } finally {
-      setLoading(false)
-    }
-  }
-
   return (
     <>
       <SEO
@@ -69,57 +24,7 @@ export default function Contact() {
       {/* Layout */}
       <div className="mt-20 grid md:grid-cols-2 gap-16 items-start">
         {/* Contact Form */}
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <input
-            type="text"
-            name="name"
-            required
-            placeholder="Your Name"
-            value={formData.name}
-            onChange={handleChange}
-            className="w-full rounded-lg border border-neutral-800 bg-neutral-950 p-4 text-white focus:outline-none focus:ring-2 focus:ring-white"
-          />
-
-          <input
-            type="email"
-            name="email"
-            required
-            placeholder="Email Address"
-            value={formData.email}
-            onChange={handleChange}
-            className="w-full rounded-lg border border-neutral-800 bg-neutral-950 p-4 text-white focus:outline-none focus:ring-2 focus:ring-white"
-          />
-
-          <textarea
-            name="message"
-            rows="5"
-            required
-            placeholder="Tell us about your project"
-            value={formData.message}
-            onChange={handleChange}
-            className="w-full rounded-lg border border-neutral-800 bg-neutral-950 p-4 text-white focus:outline-none focus:ring-2 focus:ring-white"
-          />
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="rounded-lg bg-white px-6 py-3 text-black transition hover:bg-neutral-200 disabled:opacity-60"
-          >
-            {loading ? "Sending..." : "Send Message"}
-          </button>
-
-          {success && (
-            <p className="text-sm text-green-400">
-              Thanks! Your message has been sent successfully.
-            </p>
-          )}
-
-          {error && (
-            <p className="text-sm text-red-400">
-              {error}
-            </p>
-          )}
-        </form>
+        <LeadForm />
 
         {/* Office Info + Map */}
         <div>

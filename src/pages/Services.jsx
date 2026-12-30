@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import { motion } from "framer-motion"
 import SEO from "../components/SEO"
 import { ServiceIcon } from "../components/ServiceMotion"
+import { Mark } from "./Episovo"
 
 const services = [
   {
@@ -67,6 +68,14 @@ const services = [
     link: "/services/youtube-management",
     scene: "youtube",
     color: "#ff6b6b",
+  },
+  {
+    title: "Episovo Video Platform",
+    description:
+      "Our own video platform. Watch songs and stories for free, or ask for your own channel and publish real and AI-made videos.",
+    link: "/episovo",
+    scene: "episovo",
+    color: "#7cc8f8",
   },
 ]
 
@@ -165,7 +174,7 @@ export default function Services() {
                         className="w-14 h-14 rounded-2xl bg-white/5 border border-neutral-700 flex items-center justify-center"
                         style={{ color: service.color }}
                       >
-                        <ServiceIcon scene={service.scene} />
+                        {service.scene === "episovo" ? <Mark size={30} /> : <ServiceIcon scene={service.scene} />}
                       </div>
 
                       <h3 className="mt-8 text-2xl font-semibold tracking-tight group-hover:text-white transition">

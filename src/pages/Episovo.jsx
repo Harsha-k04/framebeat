@@ -23,9 +23,9 @@ const stories = [
 
 const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
 
-function Mark() {
+export function Mark({ size = 40 }) {
   return (
-    <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
       <rect x="4" y="6" width="19" height="52" rx="4" fill="#1668dc" />
       <rect x="29" y="6" width="31" height="23" rx="4" fill="#1668dc" />
       <rect x="29" y="35" width="31" height="23" rx="4" fill="#7cc8f8" />
@@ -53,6 +53,23 @@ function Video({ video: [id, title, seconds, kind], place, lang, eager }) {
   )
 }
 
+// Real examples on the service pages for AI video and AI music.
+export function Samples({ place }) {
+  return (
+    <section className="ep ep-strip px-6 md:px-20 py-20" aria-label="Examples of our work">
+      <div className="max-w-7xl mx-auto">
+        <h2 className="text-3xl md:text-5xl">Watch what we made with AI</h2>
+        <p className="ep-dim mt-4 max-w-2xl">Music videos from our own channel. They play free on Episovo, our video platform.</p>
+        <div className="mt-10 grid sm:grid-cols-3 gap-6">
+          {[songs[0], songs[3], songs[2]].map((v) => (
+            <Video key={v[0]} video={v} place={place} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // A short version for the home page.
 export function EpisovoStrip() {
   return (
@@ -69,7 +86,7 @@ export function EpisovoStrip() {
           </a>
         </div>
         <div className="mt-10 grid sm:grid-cols-3 gap-6">
-          {[songs[0], songs[3], songs[1]].map((v) => (
+          {[songs[0], songs[3], songs[2]].map((v) => (
             <Video key={v[0]} video={v} place="home" />
           ))}
         </div>
