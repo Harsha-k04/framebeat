@@ -2,7 +2,8 @@ import { useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import SEO from "../components/SEO"
 import { ServiceIcon } from "../components/ServiceMotion"
-import { address, german, inTopic, look, nameOf, niceDate, posts, topics } from "../lib/blog"
+import { address, german, inTopic, look, nameOf, niceDate, posts, postsIn, topics } from "../lib/blog"
+import { own } from "../lib/blog-languages"
 import { tools } from "../lib/tools"
 import "./blog.css"
 
@@ -11,6 +12,7 @@ const STEP = 12
 export function PostCard({ post, big }) {
   const [scene, color] = look(post.category)
   const de = post.language === "de"
+  const t = own[post.language]?.words
 
   return (
     <Link
@@ -31,8 +33,8 @@ export function PostCard({ post, big }) {
         <h2 className={`mt-3 leading-tight ${big ? "text-3xl md:text-4xl" : "text-xl"}`}>{post.title}</h2>
         <p className="mt-4 text-neutral-400">{post.description}</p>
         <p className={`text-sm text-neutral-500 ${big ? "mt-8" : "mt-auto pt-6"}`}>
-          {post.updated ? `${de ? "Aktualisiert am" : "Updated"} ${niceDate(post.updated, post.language)}` : niceDate(post.date, post.language)}, {post.minutes}{" "}
-          {de ? "Min. Lesezeit" : "min read"}
+          {post.updated ? `${t?.updated ?? (de ? "Aktualisiert am" : "Updated")} ${niceDate(post.updated, post.language)}` : niceDate(post.date, post.language)}, {post.minutes}{" "}
+          {t?.minutes ?? (de ? "Min. Lesezeit" : "min read")}
         </p>
       </div>
     </Link>
@@ -72,6 +74,15 @@ export default function Blog() {
             Artikel auf Deutsch lesen
           </Link>
         )}
+        <div translate="no" className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+          {Object.entries(own)
+            .filter(([code]) => postsIn(code).length)
+            .map(([code, { read }]) => (
+              <Link key={code} to={`/${code}/blog`} lang={code} className="underline text-neutral-300 hover:text-white">
+                {read}
+              </Link>
+            ))}
+        </div>
 
         <nav aria-label="Topics" className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
           {topics
@@ -232,6 +243,34 @@ export function GermanBlog() {
         </p>
         <div className="mt-12 grid md:grid-cols-2 xl:grid-cols-3 gap-7">
           {german.map((post) => (
+            <PostCard key={post.slug} post={post} />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function LanguageBlog({ language }) {
+  const t = own[language]
+  const list = postsIn(language)
+  return (
+    <div lang={language}>
+      <SEO
+        title={t.title}
+        description={t.description}
+        path={`/${language}/blog`}
+        crumbs={[[t.crumb, `/${language}/blog`]]}
+        noindex={!list.length}
+      />
+      <div className="max-w-7xl mx-auto px-6 pt-32 pb-24">
+        <Link to="/blog" lang="en" className="text-sm text-neutral-400 hover:text-white transition">
+          ← Blog in English
+        </Link>
+        <h1 className="mt-8 text-4xl md:text-6xl leading-tight">{t.heading}</h1>
+        <p className="mt-5 text-lg text-neutral-400 max-w-2xl">{t.intro}</p>
+        <div className="mt-12 grid md:grid-cols-2 xl:grid-cols-3 gap-7">
+          {list.map((post) => (
             <PostCard key={post.slug} post={post} />
           ))}
         </div>

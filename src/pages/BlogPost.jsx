@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { OwnLanguage } from "../components/LanguageMenu"
 import SEO from "../components/SEO"
-import { address, german, loadText, look, nameOf, niceDate, posts, texts, topics } from "../lib/blog"
+import { address, loadText, look, nameOf, niceDate, postsIn, texts, topics } from "../lib/blog"
+import { own, prefix } from "../lib/blog-languages"
 import { SITE } from "../lib/company"
 import { track } from "../lib/track"
 import { PostCard } from "./Blog"
@@ -82,10 +83,12 @@ function Article({ post }) {
   const [failed, setFailed] = useState(false)
   const [, color] = look(post.category)
   const de = post.language === "de"
-  const t = words[post.language]
-  const list = de ? german : posts
-  const note = (de ? germanNotes : notes)[post.category]
-  const topic = !de && topics.find((t) => t.name === post.category)
+  const mine = own[post.language]
+  const t = mine?.words ?? words[post.language]
+  const list = postsIn(post.language)
+  const home = `${prefix(post.language)}/blog`
+  const note = (mine?.notes ?? (de ? germanNotes : notes))[post.category]
+  const topic = post.language === "en" && topics.find((t) => t.name === post.category)
   const url = `${SITE}${address(post)}`
   const end = useRef(null)
 
@@ -119,7 +122,7 @@ function Article({ post }) {
         path={address(post)}
         type="article"
         crumbs={[
-          de ? ["Blog auf Deutsch", "/de/blog"] : ["Blog", "/blog"],
+          [mine?.crumb ?? (de ? "Blog auf Deutsch" : "Blog"), home],
           [post.title, address(post)],
         ]}
         schema={[
@@ -141,7 +144,7 @@ function Article({ post }) {
       <ReadBar color={color} />
 
       <article lang={post.language} className="max-w-3xl mx-auto px-6 pt-32 pb-16" style={{ "--a": color }}>
-        <Link to={de ? "/de/blog" : "/blog"} className="text-sm text-neutral-400 hover:text-white transition">
+        <Link to={home} className="text-sm text-neutral-400 hover:text-white transition">
           {t.all}
         </Link>
         <p className="mt-10" style={{ color }}>
@@ -222,7 +225,7 @@ function Article({ post }) {
 
 export default function BlogPost({ language = "en" }) {
   const { slug } = useParams()
-  const post = (language === "de" ? german : posts).find((p) => p.slug === slug)
+  const post = postsIn(language).find((p) => p.slug === slug)
 
   if (post) return <Article key={slug} post={post} />
 
