@@ -26,9 +26,9 @@ const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
 function Mark() {
   return (
     <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
-      <rect x="4" y="6" width="19" height="52" rx="4" fill="#ff6a45" />
-      <rect x="29" y="6" width="31" height="23" rx="4" fill="#f6efe2" />
-      <rect x="29" y="35" width="31" height="23" rx="4" fill="#ffc857" />
+      <rect x="4" y="6" width="19" height="52" rx="4" fill="#1668dc" />
+      <rect x="29" y="6" width="31" height="23" rx="4" fill="#1668dc" />
+      <rect x="29" y="35" width="31" height="23" rx="4" fill="#7cc8f8" />
     </svg>
   )
 }
