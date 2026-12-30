@@ -1,3 +1,5 @@
+import { writtenIn as written } from "./blog-languages"
+
 // Other languages: Google Translate shows any page of this website, new
 // articles too, at www-framebeatlabs-com.translate.goog.
 const HOME = "https://www.framebeatlabs.com"
@@ -33,16 +35,13 @@ export const languages = [
 
 export const translated = () => location.hostname === HOST
 
-// Pages under /de/ are written in German. All others are written in English.
-const written = (path) => (path.startsWith("/de/") ? "de" : "en")
-
 export function currentLanguage() {
   return (translated() && new URLSearchParams(location.search).get("_x_tr_tl")) || written(location.pathname)
 }
 
 export function addressIn(code, path = location.pathname) {
   if (code === "de" && path === "/blog") return `${HOME}/de/blog`
-  if (code === "en" && path === "/de/blog") return `${HOME}/blog`
+  if (code === "en" && path !== "/blog" && path.endsWith("/blog")) return `${HOME}/blog`
   const from = written(path)
   return code === from ? `${HOME}${path}` : `https://${HOST}${path}?_x_tr_sl=${from}&_x_tr_tl=${code}&_x_tr_hl=${code}`
 }
