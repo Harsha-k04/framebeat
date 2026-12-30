@@ -1,7 +1,8 @@
 ---
-title: Film Genres List: 20 Movie Genres With Examples
-description: A clear list of film genres with what each one promises the viewer, one example, and how to pick a genre for your own short film.
+title: Movie Genres List: 20 Types of Movies With Examples
+description: All 20 main movie genres in one table, each with a famous example, plus subgenres like heist and film noir and the cheapest ones to film.
 category: Films
+updated: 2026-12-30
 ---
 A film genre tells you **what kind of feeling the film promises**. A horror film promises fear, a comedy promises laughs. Here are 20 genres with an example for each, and a simple way to choose one for your own film.
 
