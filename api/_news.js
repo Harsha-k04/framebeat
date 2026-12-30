@@ -8,7 +8,7 @@ import { esc, HOME } from "./_html.js"
 // The newsletter. It needs, besides the database, two settings in Vercel:
 //   NEWS_RESEND_KEY  a key of the Resend account where the domain is verified
 //   NEWS_FROM        Framebeat Labs <news@framebeatlabs.com>
-// The contact form uses another Resend account, with RESEND_API_KEY.
+// Emails to the owner use the same key first, see _mail.js.
 // Collections:
 //   blogSubscribers/HASH  { email, language, status, last, day }
 //   blogNews/state        { known: { ARTICLE: day it was first seen } }

@@ -17,7 +17,7 @@ export default function Privacy() {
           <p>This website is run by Framebeat Labs & Media LLP. This page explains what information the website uses.</p>
           <h2>When you write to us</h2>
           <p>
-            The contact form asks for your name, email address and message. We store them with Google Firebase and send
+            The contact form asks for your name, email address, message, what you need and your budget. We store them with Google Firebase and send
             them to our inbox with Resend. We use them only to answer you. Write to us if you want them deleted.
           </p>
           <h2>Likes and comments</h2>

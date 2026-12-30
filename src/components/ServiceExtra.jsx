@@ -1,6 +1,8 @@
 import { useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import { ToolNotice } from "../pages/Terms"
+import { Samples } from "../pages/Episovo"
+import LeadForm from "./LeadForm"
 import { track } from "../lib/track"
 import "./ServiceExtra.css"
 
@@ -466,6 +468,9 @@ const extras = {
   },
 }
 
+// What the form on each service page starts with. The names are in LeadForm.jsx
+const wants = { brand: "Brand video or ad", ai: "AI video", influencer: "Influencer marketing", social: "Social media", podcast: "Podcast", content: "Short videos and UGC", music: "AI music and audio", youtube: "YouTube channel" }
+
 // The same tool on its own page, see src/lib/tools.js
 export function TryIt({ scene }) {
   const [, , Try] = extras[scene].try
@@ -490,6 +495,8 @@ export default function ServiceExtra({ scene }) {
   }
 
   return (
+    <>
+    {(scene === "ai" || scene === "music") && <Samples place={`service-${scene}`} />}
     <section className="xt border-t border-neutral-900" onInput={use} onClick={(e) => e.target.closest(".xt-box button") && use()}>
       <h2 className="text-3xl md:text-5xl tracking-tight">{title}</h2>
       <p className="mt-4 text-lg">{text}</p>
@@ -513,5 +520,13 @@ export default function ServiceExtra({ scene }) {
         </Link>
       </p>
     </section>
+    <section id="start" className="xt lead-start border-t border-neutral-900">
+      <h2 className="text-3xl md:text-5xl tracking-tight">Tell us what you need</h2>
+      <p className="mt-4 text-lg">It costs nothing to ask. We read your message and answer by email.</p>
+      <div className="xt-box">
+        <LeadForm service={wants[scene]} />
+      </div>
+    </section>
+    </>
   )
 }

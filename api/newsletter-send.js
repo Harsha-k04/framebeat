@@ -1,3 +1,4 @@
+import { lateContacts } from "./contact.js"
 import { canSend, sendNews } from "./_news.js"
 import { ready } from "./_store.js"
 
@@ -5,6 +6,7 @@ import { ready } from "./_store.js"
 // time. A second call on the same day does nothing.
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store")
+  if (ready()) await lateContacts().catch((e) => console.error("late contacts", e.message))
   if (!ready() || !canSend()) return res.status(200).json({ off: true })
   try {
     const done = await sendNews()

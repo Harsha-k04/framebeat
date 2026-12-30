@@ -1,5 +1,5 @@
 /* The colours of episovo.com */
-.ep { --ink: #0d2440; --dim: #4a5f79; --hot: #1668dc; background: #fff; color: var(--ink); }
+.ep { --ink: #0d2440; --head: #0d2440; --dim: #4a5f79; --hot: #1668dc; background: #fff; color: var(--ink); }
 .ep h1, .ep h2 { color: var(--ink); font-weight: 700; text-wrap: balance; }
 .ep .ep-dim { color: var(--dim); }
 .ep-dim a { color: var(--hot); text-decoration: underline; }

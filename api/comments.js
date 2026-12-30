@@ -1,8 +1,8 @@
 import fs from "node:fs"
 import path from "node:path"
-import { Resend } from "resend"
 import { esc, HOME } from "./_html.js"
 import { check, clean } from "./_filter.js"
+import { mailOwner } from "./_mail.js"
 import { addComment, allowed, readPage, ready, setLike, sign, tidy } from "./_store.js"
 
 // GET  /api/comments?slug=ARTICLE           likes and approved comments
@@ -27,12 +27,8 @@ export const listToken = (days = 30) => {
 }
 
 async function tellOwner(id, c) {
-  const to = process.env.CONTACT_RECEIVER_EMAIL
-  if (!process.env.RESEND_API_KEY || !to) return
   const one = `${HOME}/api/moderate?id=${id}&t=${sign(`one:${id}`)}`
-  const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
-    from: "Framebeat blog <onboarding@resend.dev>",
-    to,
+  const sent = await mailOwner({
     subject: `${c.reason ? "Check: " : ""}New comment on ${c.slug}`,
     html: `<p><b>${esc(c.name)}</b> wrote on <a href="${HOME}${esc(c.path)}">${esc(c.slug)}</a>:</p>
 <blockquote style="white-space:pre-wrap">${esc(c.text)}</blockquote>
@@ -41,7 +37,7 @@ ${c.reason ? `<p>Automatic check: <b>${esc(c.reason)}</b></p>` : "<p>Automatic c
 <p><a href="${HOME}/api/moderate?list=${listToken()}">See all comments</a> (link works for 30 days)</p>
 <p>Nothing is shown on the website before you approve it. Don't forward this email: its links work for everyone.</p>`,
   })
-  if (error) throw new Error(error.message)
+  if (!sent) throw new Error("not sent")
 }
 
 export default async function handler(req, res) {
