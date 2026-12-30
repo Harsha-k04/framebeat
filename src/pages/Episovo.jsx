@@ -79,7 +79,7 @@ export function EpisovoStrip() {
           <div>
             <Mark />
             <h2 className="mt-5 text-4xl md:text-5xl">Watch free on Episovo, our video platform</h2>
-            <p className="ep-dim mt-4 max-w-2xl">Songs, stories and short films, real and AI-made. You don&apos;t need an account to watch. Episovo is still in beta.</p>
+            <p className="ep-dim mt-4 max-w-2xl">Songs, stories and short films, real and AI-made. Preview any video, and join free to watch it all. Episovo is still in beta.</p>
           </div>
           <a className="ep-line" href="/episovo">
             More about Episovo
@@ -100,7 +100,7 @@ export default function Episovo() {
     <div className="ep">
       <SEO
         title="Episovo: Watch Free AI Videos, Songs and Stories Online"
-        description="Episovo is a free video platform for real and AI-made videos. Watch songs, stories and short films without an account, or join and upload your own."
+        description="Episovo is a free video platform for real and AI-made videos. Preview songs, stories and short films, then join free to watch in full or upload your own."
         path="/episovo"
         crumbs={[["Episovo", "/episovo"]]}
         schema={[
