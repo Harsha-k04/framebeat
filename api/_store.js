@@ -2,21 +2,24 @@ import crypto from "node:crypto"
 import { cert, getApps, initializeApp } from "firebase-admin/app"
 import { FieldValue, getFirestore } from "firebase-admin/firestore"
 
-// Needs one setting in Vercel: FIREBASE_SERVICE_ACCOUNT, the whole JSON key
-// file of the Firebase project. Without it likes and comments stay hidden.
+// Needs three settings in Vercel: FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL
+// and FIREBASE_PRIVATE_KEY, from the key file of the Firebase project. Without
+// them likes and comments stay hidden.
 // Collections:
 //   blogPages/ARTICLE     { likes, comments: [approved, newest first] }
 //   blogComments/ID       every waiting or approved comment
 //   blogLikes/HASH        one per visitor and article
 //   blogLimits/DAY_HASH   counts per visitor and day, against spam
 
-const setting = process.env.FIREBASE_SERVICE_ACCOUNT
-export const ready = () => Boolean(setting)
+const { FIREBASE_PROJECT_ID: projectId, FIREBASE_CLIENT_EMAIL: clientEmail } = process.env
+// Vercel can keep the key in one line, in quotes, with \\n for a new line.
+const privateKey = process.env.FIREBASE_PRIVATE_KEY?.trim().replace(/^"|"$/g, "").replace(/\\n/g, "\n")
+export const ready = () => Boolean(projectId && clientEmail && privateKey)
 
 let db
 export function store() {
   if (!db) {
-    const app = getApps().find((a) => a.name === "blog") ?? initializeApp({ credential: cert(JSON.parse(setting)) }, "blog")
+    const app = getApps().find((a) => a.name === "blog") ?? initializeApp({ credential: cert({ projectId, clientEmail, privateKey }) }, "blog")
     db = getFirestore(app)
   }
   return db
@@ -25,7 +28,7 @@ export function useStore(other) {
   db = other
 }
 
-const secret = () => crypto.createHash("sha256").update(`framebeat-comments:${setting}`).digest()
+const secret = () => crypto.createHash("sha256").update(`framebeat-comments:${privateKey}`).digest()
 export const sign = (text) => crypto.createHmac("sha256", secret()).update(text).digest("base64url")
 export const same = (a, b) => {
   const [x, y] = [Buffer.from(String(a)), Buffer.from(String(b))]

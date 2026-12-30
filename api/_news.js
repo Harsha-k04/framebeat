@@ -6,9 +6,9 @@ import { sign, store, today } from "./_store.js"
 import { esc, HOME } from "./_html.js"
 
 // The newsletter. It needs, besides the database, two settings in Vercel:
-//   RESEND_API_KEY   the key of the Resend account
-//   NEWS_FROM        for example  Framebeat Labs <news@framebeatlabs.com>
-// The domain in NEWS_FROM must be verified in that Resend account.
+//   NEWS_RESEND_KEY  a key of the Resend account where the domain is verified
+//   NEWS_FROM        Framebeat Labs <news@framebeatlabs.com>
+// The contact form uses another Resend account, with RESEND_API_KEY.
 // Collections:
 //   blogSubscribers/HASH  { email, language, status, last, day }
 //   blogNews/state        { known: { ARTICLE: day it was first seen } }
@@ -18,8 +18,8 @@ const LEGAL = "Framebeat Labs & Media LLP, 6th Floor, Sky Tower, D Space Suite N
 // form and comments. People left out get the same articles the next day.
 const PER_DAY = Number(process.env.NEWS_PER_DAY) || 50
 
-export const canSend = () => Boolean(process.env.NEWS_FROM && process.env.RESEND_API_KEY)
-const mail = () => new Resend(process.env.RESEND_API_KEY)
+export const canSend = () => Boolean(process.env.NEWS_FROM && process.env.NEWS_RESEND_KEY)
+const mail = () => new Resend(process.env.NEWS_RESEND_KEY)
 const people = () => store().collection("blogSubscribers")
 const state = () => store().collection("blogNews").doc("state")
 
