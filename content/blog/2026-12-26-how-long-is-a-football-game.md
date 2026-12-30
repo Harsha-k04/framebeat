@@ -1,7 +1,8 @@
 ---
-title: How Long Is a Football Game? NFL, College & High School
-description: An NFL game takes about 3 hours 12 minutes for 60 minutes on the clock. See college and high school times, and when you'll get home.
+title: What Time Does a Football Game End? NFL & College Times
+description: Kickoff at 1:00? An NFL game ends about 4:12 p.m. See end times for every kickoff, plus college, high school and overtime.
 category: Sports
+updated: 2026-12-30
 ---
 An NFL game takes about **3 hours and 12 minutes** on TV, although the clock shows only 60 minutes of play. College games are usually a little longer, and high school games take about two and a half hours.
 
@@ -25,6 +26,21 @@ The ball is really moving for only about 11 to 18 minutes. The rest is:
 - **Timeouts.** Each team has three in each half
 - **The two-minute warning** before the end of each half
 - **Reviews, injuries and commercials**
+
+## What time does the football game end?
+
+Find your kickoff time and read across. The NFL column adds 3 hours 12 minutes, the college column 3 hours 25 minutes. Overtime comes on top.
+
+| Kickoff | NFL game ends about | College game ends about |
+|---|---|---|
+| 12:00 noon | 3:12 p.m. | 3:25 p.m. |
+| 1:00 p.m. | 4:12 p.m. | 4:25 p.m. |
+| 3:30 p.m. | 6:42 p.m. | 6:55 p.m. |
+| 4:25 p.m. | 7:37 p.m. | 7:50 p.m. |
+| 7:30 p.m. | 10:42 p.m. | 10:55 p.m. |
+| 8:15 p.m. | 11:27 p.m. | 11:40 p.m. |
+
+Watching now? When halftime of an NFL game starts, count on about 1 hour 40 minutes more.
 
 ## When will I get home?
 
