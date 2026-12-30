@@ -12,13 +12,34 @@ export default function Privacy() {
       />
       <div className="max-w-3xl mx-auto px-6 pt-32 pb-24">
         <h1 className="text-4xl md:text-5xl">Privacy policy</h1>
-        <p className="mt-4 text-neutral-500">For framebeatlabs.com. Last updated 26 December 2026.</p>
+        <p className="mt-4 text-neutral-500">For framebeatlabs.com. Last updated 30 December 2026.</p>
         <div className="article mt-10">
           <p>This website is run by Framebeat Labs & Media LLP. This page explains what information the website uses.</p>
           <h2>When you write to us</h2>
           <p>
             The contact form asks for your name, email address and message. We store them with Google Firebase and send
             them to our inbox with Resend. We use them only to answer you. Write to us if you want them deleted.
+          </p>
+          <h2>Likes and comments</h2>
+          <p>
+            When you write a comment, we store your name or nickname, the text and the date with Google Firebase, and send
+            them to our inbox with Resend. A program checks the comment first, then a person decides if it appears. Name and
+            comment are then public. We don&apos;t ask for your email address. Comments we don&apos;t accept are deleted.
+          </p>
+          <p>
+            When you press Like, your browser saves a random number, so that you are counted once. We store only a scrambled
+            form of it. Against spam we also count likes and comments per IP address and day. We store this only in scrambled
+            form and delete it later.
+          </p>
+          <p>
+            You want a comment deleted? Write to us with the article and the name you used.
+          </p>
+          <h2>Newsletter</h2>
+          <p>
+            When you subscribe to new articles, we store your email address, your language and the date with Google Firebase.
+            Resend delivers the emails. We send nothing until you confirm in the first email. We use the address only for the
+            newsletter. Every email has an unsubscribe link. When you use it, we delete your address. Addresses that are not
+            confirmed are deleted after about a week.
           </p>
           <h2>Free tools</h2>
           <p>

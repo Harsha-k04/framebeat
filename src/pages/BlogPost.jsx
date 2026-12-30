@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router-dom"
+import Comments from "../components/Comments"
+import Newsletter from "../components/Newsletter"
 import { OwnLanguage } from "../components/LanguageMenu"
 import SEO from "../components/SEO"
 import { address, loadText, look, nameOf, niceDate, postsIn, texts, topics } from "../lib/blog"
@@ -188,6 +190,8 @@ function Article({ post }) {
         <div ref={end} />
         {note && <p className="mt-10 text-sm text-neutral-400">{note}</p>}
         <Share title={post.title} url={url} t={t} />
+        <Newsletter language={post.language} />
+        <Comments post={post} color={color} />
         <aside className="mt-12 rounded-2xl border border-neutral-800 bg-neutral-900 p-7">
           <p className="text-xl text-white">{t.brand}</p>
           <p className="mt-2 text-neutral-400">{t.offer}</p>
