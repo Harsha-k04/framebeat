@@ -1,12 +1,14 @@
 import all from "virtual:blog"
+import { own, prefix } from "./blog-languages"
 
 export const posts = all.filter((p) => p.language === "en")
 export const german = all.filter((p) => p.language === "de")
-export const address = (post) => `${post.language === "de" ? "/de" : ""}/blog/${post.slug}`
+export const postsIn = (language) => all.filter((p) => p.language === language)
+export const address = (post) => `${prefix(post.language)}/blog/${post.slug}`
 
 // German names of the categories
 const names = { Sports: "Sport", Health: "Gesundheit", Money: "Geld", Films: "Filme", Games: "Spiele", "Social Good": "Miteinander", "AI Video": "KI-Video", "Creator Income": "Creator", "Video Editing": "Videoschnitt", Music: "Musik", "Brand Growth": "Marketing" }
-export const nameOf = (post) => (post.language === "de" && names[post.category]) || post.category
+export const nameOf = (post) => (post.language === "de" ? names : own[post.language]?.names)?.[post.category] || post.category
 
 // Text of the articles opened so far. The build fills in all of them.
 export const texts = {}
@@ -38,7 +40,7 @@ const looks = {
 export const look = (category) => looks[category] ?? looks["Brand Growth"]
 
 export const niceDate = (date, language = "en") =>
-  new Date(`${date}T00:00:00Z`).toLocaleDateString(language === "de" ? "de-DE" : "en-GB", {
+  new Date(`${date}T00:00:00Z`).toLocaleDateString(language === "de" ? "de-DE" : own[language]?.date ?? "en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",

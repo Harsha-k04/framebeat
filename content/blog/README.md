@@ -31,3 +31,8 @@ Languages: English is the normal language. For a German article add `language: d
 Readers: advertisers pay most for visitors from the USA, then Australia, Canada, the UK, New Zealand, Switzerland, Germany,
 Austria and Norway (lists differ, checked in December 2026). English articles reach the first group, so give US dollars first and
 mention the UK, Canada or Australia where rules differ. German articles are for Germany, Austria and Switzerland.
+
+More languages since 30 December 2026: `language: hi` (Hindi), `ml` (Malayalam), `ta` (Tamil), `te` (Telugu), `kn` (Kannada),
+`bn` (Bengali) and `fr` (French). They appear at /hi/blog, /ml/blog and so on. Names and texts are in src/lib/blog-languages.js.
+Write them in that language from the start, on questions those readers search for. Never translate an article that is already here.
+The page address uses only a-z, 0-9 and hyphens.

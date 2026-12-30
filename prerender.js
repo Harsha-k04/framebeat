@@ -2,6 +2,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { build } from "vite"
 import { articles } from "./blog-plugin.js"
+import { prefix, writtenIn } from "./src/lib/blog-languages.js"
 
 // After the normal build, saves every page listed in public/sitemap.xml as its
 // own HTML file, so Google and social apps can read it without JavaScript.
@@ -31,7 +32,8 @@ export default function prerender() {
       const template = fs.readFileSync(path.join(dist, "index.html"), "utf8")
       const save = (route, file) => {
         const { html, head } = render(route)
-        const page = (route.startsWith("/de/") ? template.replace('<html lang="en">', '<html lang="de">') : template)
+        const page = template
+          .replace('<html lang="en">', `<html lang="${writtenIn(route)}">`)
           .replace(/<title>[^]*?<\/title>/, () => head)
           .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`)
         fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true })
@@ -40,15 +42,15 @@ export default function prerender() {
       }
 
       const blog = articles().map(
-        ({ meta }) => `  <url><loc>https://www.framebeatlabs.com${meta.language === "de" ? "/de" : ""}/blog/${meta.slug}</loc><lastmod>${meta.updated ?? meta.date}</lastmod></url>\n`
+        ({ meta }) => `  <url><loc>https://www.framebeatlabs.com${prefix(meta.language)}/blog/${meta.slug}</loc><lastmod>${meta.updated ?? meta.date}</lastmod></url>\n`
       )
       // A topic gets its own page as soon as it has an article.
-      const used = new Set(articles().flatMap(({ meta }) => (meta.language === "de" ? [] : meta.category)))
+      const used = new Set(articles().flatMap(({ meta }) => (meta.language === "en" ? meta.category : [])))
       const topicPages = [...fs.readFileSync(path.join(root, "src/lib/blog.js"), "utf8").matchAll(/^ {2}\["([a-z-]+)", "([^"]+)", "/gm)]
         .filter(([, , name]) => used.has(name))
         .map(([, id]) => `  <url><loc>https://www.framebeatlabs.com/blog/topic/${id}</loc></url>\n`)
-      if (articles().some(({ meta }) => meta.language === "de")) {
-        topicPages.push("  <url><loc>https://www.framebeatlabs.com/de/blog</loc></url>\n")
+      for (const code of new Set(articles().map(({ meta }) => meta.language))) {
+        if (code !== "en") topicPages.push(`  <url><loc>https://www.framebeatlabs.com/${code}/blog</loc></url>\n`)
       }
       const sitemap = fs
         .readFileSync(path.join(root, "public/sitemap.xml"), "utf8")
