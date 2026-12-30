@@ -28,7 +28,7 @@ export default function Terms() {
       />
       <div className="max-w-3xl mx-auto px-6 pt-32 pb-24">
         <h1 className="text-4xl md:text-5xl">Terms of use</h1>
-        <p className="mt-4 text-neutral-500">For framebeatlabs.com. Last updated 26 December 2026.</p>
+        <p className="mt-4 text-neutral-500">For framebeatlabs.com. Last updated 30 December 2026.</p>
         <div className="article mt-10">
           <p>
             This website is run by Framebeat Labs & Media LLP. By using the website, its articles or its free tools, you agree
@@ -53,6 +53,19 @@ export default function Terms() {
               anything illegal.
             </li>
             <li>Say that a voice or video is made with AI where the law or the platform asks for it.</li>
+          </ul>
+          <h2>Comments</h2>
+          <ul>
+            <li>Be kind and stay on the topic. Write only what is true and what you may publish.</li>
+            <li>
+              Not allowed: insults, hate, threats, sexual content, advertising, links, private details of anyone, copied text and
+              anything illegal.
+            </li>
+            <li>We read every comment first. We can refuse or delete a comment at any time, without giving a reason.</li>
+            <li>You allow us to show your comment on this website for free. Comments are the opinion of the person who wrote them.</li>
+            <li>
+              Is a comment wrong or harmful? <Link to="/contact">Tell us</Link> and we will check it.
+            </li>
           </ul>
           <h2>AI voices</h2>
           <p>

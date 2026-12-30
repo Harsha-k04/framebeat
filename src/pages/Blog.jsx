@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import SEO from "../components/SEO"
+import Newsletter from "../components/Newsletter"
 import { ServiceIcon } from "../components/ServiceMotion"
 import { address, german, inTopic, look, nameOf, niceDate, posts, postsIn, topics } from "../lib/blog"
 import { own } from "../lib/blog-languages"
@@ -152,6 +153,8 @@ export default function Blog() {
           </button>
         )}
 
+        <Newsletter />
+
         <Link
           to="/tools"
           className="mt-16 block rounded-3xl border border-neutral-800 bg-neutral-900 hover:border-neutral-600 transition p-8 md:p-12"
@@ -246,6 +249,7 @@ export function GermanBlog() {
             <PostCard key={post.slug} post={post} />
           ))}
         </div>
+        <Newsletter language="de" />
       </div>
     </div>
   )
@@ -274,6 +278,7 @@ export function LanguageBlog({ language }) {
             <PostCard key={post.slug} post={post} />
           ))}
         </div>
+        <Newsletter language={language} />
       </div>
     </div>
   )
