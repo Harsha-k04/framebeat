@@ -72,7 +72,7 @@ const services = [
   {
     title: "Episovo Video Platform",
     description:
-      "Our own video platform. Watch songs and stories for free, or ask for your own channel and publish real and AI-made videos.",
+      "Our own video platform. Watch songs and stories for free, or ask for your own channel and publish real and AI-made videos. Now in beta; earning has not started yet.",
     link: "/episovo",
     scene: "episovo",
     color: "#7cc8f8",

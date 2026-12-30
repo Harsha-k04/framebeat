@@ -79,7 +79,7 @@ export function EpisovoStrip() {
           <div>
             <Mark />
             <h2 className="mt-5 text-4xl md:text-5xl">Watch free on Episovo, our video platform</h2>
-            <p className="ep-dim mt-4 max-w-2xl">Songs, stories and short films, real and AI-made. You don&apos;t need an account to watch.</p>
+            <p className="ep-dim mt-4 max-w-2xl">Songs, stories and short films, real and AI-made. You don&apos;t need an account to watch. Episovo is still in beta.</p>
           </div>
           <a className="ep-line" href="/episovo">
             More about Episovo
@@ -125,6 +125,9 @@ export default function Episovo() {
           <p className="ep-dim mt-6 max-w-2xl text-lg">
             Episovo is our video platform for real and AI-made videos. Watch songs, stories and short films from creators, and
             choose the languages you want to see.
+          </p>
+          <p className="ep-dim mt-4 max-w-2xl">
+            Episovo is still in beta. Earning for creators has not started yet. We will tell everyone when it starts.
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <a className="ep-hot" href={to("/", "page")} target="_blank" rel="noopener">
@@ -175,8 +178,8 @@ export default function Episovo() {
           <div>
             <h2 className="text-3xl md:text-4xl">For creators</h2>
             <p className="ep-dim mt-6">
-              AI videos are welcome when they are original and carry the AI label. Ads and earnings have not started yet. The rules
-              are already public, so you can see what a channel will need.
+              AI videos are welcome when they are original and carry the AI label. Episovo is still in beta, so ads
+              and earning have not started yet. We will tell everyone when they start. The rules are already public, so you can see what a channel will need.
             </p>
             <div className="mt-7 flex flex-wrap gap-4">
               <a className="ep-hot" href={to("/creators", "creators")} target="_blank" rel="noopener">
