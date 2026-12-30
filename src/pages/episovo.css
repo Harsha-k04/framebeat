@@ -1,17 +1,17 @@
 /* The colours of episovo.com */
-.ep { --ink: #f6efe2; --dim: #a9c0c2; --hot: #ff6a45; --sun: #ffc857; background: #0b2026; color: var(--ink); }
+.ep { --ink: #0d2440; --dim: #4a5f79; --hot: #1668dc; background: #fff; color: var(--ink); }
 .ep h1, .ep h2 { color: var(--ink); font-weight: 700; text-wrap: balance; }
-.ep-dim { color: var(--dim); }
-.ep-dim a { color: var(--sun); text-decoration: underline; }
-.ep-night { background: #071418; }
+.ep .ep-dim { color: var(--dim); }
+.ep-dim a { color: var(--hot); text-decoration: underline; }
+.ep-night { background: #f1f6fd; }
 .ep-hot, .ep-line { display: inline-block; padding: 0.95rem 1.6rem; border-radius: 0.8rem; font-weight: 600; transition: background 0.2s, border-color 0.2s; }
-.ep-hot { background: var(--hot); color: #1c0a05; }
-.ep-hot:hover { background: #ff8263; }
-.ep-line { border: 1px solid #3a6672; color: var(--ink); }
+.ep-hot { background: var(--hot); color: #fff; }
+.ep-hot:hover { background: #0f55bb; }
+.ep-line { border: 1px solid #9db6d6; color: var(--ink); }
 .ep-line:hover { border-color: var(--ink); }
-.ep a:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+.ep a:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
 .ep-list { list-style: none; }
-.ep-list li { padding: 0.9rem 0; border-top: 1px solid #28505c; }
+.ep-list li { padding: 0.9rem 0; border-top: 1px solid #cddbec; }
 
 .ep-wall { display: grid; gap: 1.5rem; }
 @media (min-width: 640px) { .ep-wall { grid-template-columns: 1fr 1fr; } }
@@ -22,11 +22,11 @@
   .ep-wall > :last-child { display: none; }
 }
 .ep-video { display: block; min-width: 0; }
-.ep-frame { position: relative; display: block; overflow: hidden; border-radius: 1rem; aspect-ratio: 16 / 9; background: #12303a; }
+.ep-frame { position: relative; display: block; overflow: hidden; border-radius: 1rem; aspect-ratio: 16 / 9; background: #dfebfb; }
 .ep-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
 .ep-video:hover img { transform: scale(1.04); }
-.ep-play { position: absolute; left: 0.8rem; bottom: 0.8rem; display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: var(--hot); color: #1c0a05; }
-.ep-time { position: absolute; right: 0.8rem; bottom: 0.8rem; padding: 0.1rem 0.5rem; border-radius: 0.4rem; background: rgb(7 20 24 / 0.85); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.ep-play { position: absolute; left: 0.8rem; bottom: 0.8rem; display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: var(--hot); color: #fff; }
+.ep-time { position: absolute; right: 0.8rem; bottom: 0.8rem; padding: 0.1rem 0.5rem; border-radius: 0.4rem; background: rgb(7 20 24 / 0.85); color: #fff; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 .ep-title { display: block; margin-top: 0.8rem; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
 .ep-kind { display: block; margin-top: 0.15rem; font-size: 0.95rem; color: var(--dim); }
 @media (prefers-reduced-motion: reduce) { .ep-frame img { transition: none; } .ep-video:hover img { transform: none; } }
