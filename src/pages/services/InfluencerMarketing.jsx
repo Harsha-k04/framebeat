@@ -113,7 +113,7 @@ export default function InfluencerMarketing() {
 
             <div className="mt-10 flex flex-wrap gap-4">
               <a
-                href="/contact"
+                href="#start"
                 className="px-8 py-4 bg-white text-black rounded-xl font-medium hover:bg-neutral-200 transition"
               >
                 Launch an Influencer Campaign
@@ -339,7 +339,7 @@ export default function InfluencerMarketing() {
               </p>
 
               <a
-                href="/contact"
+                href="#start"
                 className="inline-block mt-10 px-8 py-4 bg-white text-black rounded-xl font-medium hover:bg-neutral-200 transition"
               >
                 Launch an Influencer Campaign
