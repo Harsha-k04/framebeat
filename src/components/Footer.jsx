@@ -13,6 +13,7 @@ const links = [
       ["Content Creation", "/services/content-creation"],
       ["Podcast Production", "/services/podcast-production"],
       ["AI Music & Audio", "/services/ai-music-audio"],
+      ["Episovo Video Platform", "/episovo"],
     ],
   },
   {
@@ -29,7 +30,6 @@ const links = [
     items: [
       ["About", "/about"],
       ["Case Studies", "/case-studies"],
-      ["Episovo video platform", "/episovo"],
       ["Blog", "/blog"],
       ["Free Tools", "/tools"],
       ["Careers", "/careers"],

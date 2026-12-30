@@ -1,0 +1,11 @@
+/* Inside a service page (.svc) the form takes the colours of the service. */
+.lead { display: grid; gap: 1.1rem; }
+.lead label { display: block; font-size: 0.95rem; color: var(--text, #d4d4d4); }
+.lead input, .lead select, .lead textarea { width: 100%; margin-top: 0.4rem; padding: 0.85rem 0.95rem; border-radius: 0.8rem; border: 1px solid var(--line, #404040); background: var(--bg, #0a0a0a); color: var(--head, #fff); font-size: 1.05rem; }
+.lead input:focus-visible, .lead select:focus-visible, .lead textarea:focus-visible, .lead button:focus-visible { outline: 2px solid var(--a, #fff); outline-offset: 2px; }
+.lead-two { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.lead .lead-trap { position: absolute; left: -9999px; width: 1px; }
+.lead button { justify-self: start; padding: 0.95rem 1.7rem; border-radius: 0.8rem; background: var(--a, #fff); color: var(--on, #0a0a0a); font-weight: 600; }
+.lead button:disabled { opacity: 0.6; }
+.lead-say { font-size: 1.05rem; color: var(--head, #fff); }
+.lead-start { scroll-margin-top: 6rem; }

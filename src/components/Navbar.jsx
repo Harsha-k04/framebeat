@@ -29,6 +29,10 @@ const services = [
     name: "Podcast Production",
     link: "/services/podcast-production",
   },
+  {
+    name: "Episovo Video Platform",
+    link: "/episovo",
+  },
 ]
 
 export default function Navbar() {
