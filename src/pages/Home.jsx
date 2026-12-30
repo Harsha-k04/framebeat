@@ -6,6 +6,7 @@ import { posts } from "../lib/blog"
 import { SITE } from "../lib/company"
 import { tools } from "../lib/tools"
 import { PostCard } from "./Blog"
+import { EpisovoStrip } from "./Episovo"
 
 const services = [
   {
@@ -163,6 +164,8 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        <EpisovoStrip />
 
         {/* TOOLS AND BLOG */}
         <section className="px-6 md:px-20 py-24 border-t border-neutral-900">

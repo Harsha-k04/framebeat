@@ -29,6 +29,7 @@ const links = [
     items: [
       ["About", "/about"],
       ["Case Studies", "/case-studies"],
+      ["Episovo video platform", "/episovo"],
       ["Blog", "/blog"],
       ["Free Tools", "/tools"],
       ["Careers", "/careers"],
