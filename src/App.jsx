@@ -14,6 +14,7 @@ import CaseStudies from "./pages/CaseStudies"
 import Apps from "./pages/Apps"
 import AppPage from "./pages/AppPage"
 import Contact from "./pages/Contact"
+import Episovo from "./pages/Episovo"
 import Careers from "./pages/Careers"
 import Blog, { GermanBlog, LanguageBlog, Topic } from "./pages/Blog"
 import BlogPost from "./pages/BlogPost"
@@ -62,6 +63,7 @@ export function AppRoutes() {
           <Route path="/apps" element={<Apps />} />
           <Route path="/apps/:id" element={<AppPage />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/episovo" element={<Episovo />} />
           <Route path="/careers" element={<Careers />} />
 
           {/* Blog pages */}
