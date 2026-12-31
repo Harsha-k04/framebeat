@@ -208,6 +208,10 @@ export const apps = [
         label: "Get it on Xiaomi GetApps",
         url: "https://global.app.mi.com/details?id=com.lastlight.stormbreak",
       },
+      {
+        label: "Get it on PhonePe Appstore",
+        url: "https://indusapp.store/pts9sxr6",
+      },
     ],
     download: {
       url: "https://github.com/Harsha-k04/framebeat/releases/download/games/Stormbreak-1.0.4.apk",
