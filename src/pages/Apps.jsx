@@ -136,7 +136,12 @@ export const apps = [
       "Explore the city and find 15 hidden radio tapes",
       "Hindi and English voices, with subtitles in both",
     ],
-    stores: [],
+    stores: [
+      {
+        label: "Get it on Xiaomi GetApps",
+        url: "https://global.app.mi.com/details?id=com.framebeatlabs.ustaddhaari",
+      },
+    ],
     download: {
       url: "https://github.com/Harsha-k04/framebeat/releases/download/games/UstadDhaari-1.0.1.apk",
       details: "Version 1.0.1, 56 MB, Android 8 or newer",
@@ -146,7 +151,7 @@ export const apps = [
       details:
         "On iPhone, iPad or computer, play in your browser with nothing to install. The first load is about 40 MB and can take a minute or two",
     },
-    storeNote: "Coming soon to Google Play, Xiaomi GetApps and PhonePe Appstore.",
+    storeNote: "Coming soon to Google Play and PhonePe Appstore.",
     note: "Free. The Android version contains ads. For ages 13 and up.",
     privacy: "/ustad-dhaari-privacy.html",
   },
